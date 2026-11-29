@@ -6,6 +6,19 @@ tags: [ai, ai-tooling]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: claude-tools
+    resource: https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+    title: Claude tool definitions
+  - id: openai-functions
+    resource: https://developers.openai.com/api/docs/guides/function-calling
+    title: OpenAI function calling
+  - id: claude-skills
+    resource: https://code.claude.com/docs/en/skills
+    title: Claude Code skills
+  - id: mcp-tools
+    resource: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+    title: MCP tools specification
 ---
 
 # Create AI tools for Claude and Codex
@@ -40,7 +53,7 @@ Do not start by exposing every backend endpoint. Start with the user job and des
 
 ## Claude API tools
 
-Claude API tools are passed in the `tools` parameter. For client tools, Claude emits `tool_use` blocks, your application executes the function, and you send back a `tool_result`.
+Claude API tools are passed in the `tools` parameter. For client tools, Claude emits `tool_use` blocks, your application executes the function, and you send back a `tool_result`.[^claude-tools]
 
 ### Define a Claude client tool
 
@@ -120,6 +133,21 @@ What it does: executes the client tool in application code and returns the resul
 
 Use `auto` for most workflows. Use forced tool calls only when the user explicitly needs fresh external data or the application contract requires a tool result.
 
+## Function tool results across APIs
+
+Keep the same validation and authorization around the underlying function.
+Translate the request and result at the API boundary.[^claude-tools][^openai-functions]
+
+| API | Call item | Result item | Correlation |
+| --- | --- | --- | --- |
+| Claude Messages | `tool_use` | `tool_result` in the next user message | Set `tool_use_id` to the call block's `id`. |
+| OpenAI Responses | `function_call` | `function_call_output` | Copy `call_id` from the call item. |
+
+For a local test, return a fixed result from a harmless function, such as
+looking up the title of a public document. Check that the model receives the
+result for the same call. If the model requests multiple calls, keep each
+output paired with its own identifier.[^claude-tools][^openai-functions]
+
 ## Claude Code tools and skills
 
 Claude Code can use project memory, skills, commands, subagents, permissions, and MCP servers.
@@ -149,7 +177,7 @@ description: Summarizes uncommitted changes and flags risky edits. Use when the 
 Summarize the changes in two or three bullets. Then list risks such as missing validation, missing tests, hardcoded values, or unsafe operations. If the diff is empty, say there are no uncommitted changes.
 ```
 
-What it does: defines a Markdown skill that injects live Git diff context before Claude reads the instructions.
+What it does: defines a Markdown skill that injects live Git diff context before Claude reads the instructions.[^claude-skills]
 
 > [!IMPORTANT]
 > Keep `SKILL.md` focused. Put long reference material in supporting files and link to it so the agent loads details only when needed.
@@ -200,7 +228,7 @@ What it does: gives Codex durable project rules that apply before editing.
 
 ## MCP for Claude and Codex
 
-MCP is the best shared integration layer when both Claude and Codex need the same external tools.
+MCP provides a shared protocol for discovering and calling tools. Consider it when multiple clients need the same integration.[^mcp-tools]
 
 Recommended server shape:
 
@@ -237,7 +265,7 @@ Recommended server shape:
 
 - Official documentation: [Claude tool use](https://platform.claude.com/docs/claude/docs/tool-use)
 - Official documentation: [Claude define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
-- Official documentation: [Claude Code skills](https://code.claude.com/docs/en/slash-commands)
+- Official documentation: [Claude Code skills](https://code.claude.com/docs/en/skills)
 - Official documentation: [Codex customization](https://learn.chatgpt.com/docs/customization/overview)
 - Official documentation: [OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling)
 - Official documentation: [OpenAI skills guide](https://developers.openai.com/plugins/build/skills)
@@ -247,3 +275,8 @@ Recommended server shape:
 - [Back to AI tooling](index.md)
 - [Back to AI index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^claude-tools]: [Claude tool definitions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+[^openai-functions]: [OpenAI function calling](https://developers.openai.com/api/docs/guides/function-calling)
+[^claude-skills]: [Claude Code skills](https://code.claude.com/docs/en/skills)
+[^mcp-tools]: [MCP tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
