@@ -2545,7 +2545,12 @@
       "description": "Use this page when you made a mistake and need the safest command for the situation.",
       "maintainer": "unassigned",
       "path": "knowledge/git/commands/solve-issues.md",
-      "source_ids": [],
+      "source_ids": [
+        "git-restore",
+        "git-reset",
+        "git-clean",
+        "git-revert"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

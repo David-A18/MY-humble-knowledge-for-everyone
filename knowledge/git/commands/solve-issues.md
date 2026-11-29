@@ -6,6 +6,19 @@ tags: [git, solve-issues]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: git-restore
+    resource: https://git-scm.com/docs/git-restore
+    title: Git restore manual
+  - id: git-reset
+    resource: https://git-scm.com/docs/git-reset
+    title: Git reset manual
+  - id: git-clean
+    resource: https://git-scm.com/docs/git-clean
+    title: Git clean manual
+  - id: git-revert
+    resource: https://git-scm.com/docs/git-revert
+    title: Git revert manual
 ---
 
 # Solve Git issues
@@ -32,7 +45,8 @@ Use this page when you made a mistake and need the safest command for the situat
 git restore --staged README.md
 ```
 
-What it does: removes the file from the index but keeps your working tree change.
+What it does: resets the index entry to its state in `HEAD` and leaves the
+working file intact.[^git-restore]
 
 ### Discard local file edits
 
@@ -78,17 +92,24 @@ What it does: replaces the last commit with a new one. This rewrites history, so
 git revert abc1234
 ```
 
-What it does: creates a new commit that reverses the selected commit. This is the safest default for public history.
+What it does: creates a new commit that reverses the selected commit. To
+review a range before reverting it, run `git log --oneline <old>..<new>`.
+The lower endpoint is excluded.[^git-revert]
 
 ### Reset local commits
 
-```bash
-git reset --soft HEAD~1
-git reset HEAD~1
-git reset --hard origin/main
-```
+Save the current tip with a branch if you might need the commits again.
+Save uncommitted edits separately. Then choose one mode.[^git-reset]
 
-What it does: `--soft` keeps changes staged, mixed reset keeps changes unstaged, and `--hard` discards tracked file changes. Use `--hard` only after saving anything important.
+| Mode | Index | Working tree |
+| --- | --- | --- |
+| `git reset --soft HEAD~1` | Keeps the staged snapshot. | Keeps current files. |
+| `git reset --mixed HEAD~1` | Updates to the new tip. | Keeps current files. |
+| `git reset --hard HEAD~1` | Updates to the new tip. | Overwrites tracked files and can overwrite untracked paths in the way. |
+
+> [!WARNING]
+> All three commands move the branch. Use them for local history. A hard
+> reset can destroy edits that Git has never recorded.[^git-reset]
 
 ## Clean and recover work
 
@@ -102,11 +123,12 @@ What it does: `--soft` keeps changes staged, mixed reset keeps changes unstaged,
 ### Clean untracked files
 
 ```bash
-git clean -fdn
-git clean -fd
+git clean -fdn -- build/
 ```
 
-What it does: the first command previews what Git would remove. The second deletes untracked files and directories. Always preview first.
+What it does: previews untracked files and directories under `build/`. If
+the preview contains only files you intend to delete, run
+`git clean -fd -- build/` with the same path.[^git-clean]
 
 ### Recover a lost commit
 
@@ -178,3 +200,8 @@ What it does: starts a binary search through history. Mark commits as good or ba
 - [Back to Git commands](index.md)
 - [Back to Git index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^git-restore]: [Git restore manual](https://git-scm.com/docs/git-restore)
+[^git-reset]: [Git reset manual](https://git-scm.com/docs/git-reset)
+[^git-clean]: [Git clean manual](https://git-scm.com/docs/git-clean)
+[^git-revert]: [Git revert manual](https://git-scm.com/docs/git-revert)
