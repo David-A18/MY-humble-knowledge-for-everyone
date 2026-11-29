@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+### Changed
+
+- Clarified the Java patch brief and linked directly to the CISA bulletin and Oracle Java risk matrix.
+
 ### Added
 
 - Added an actionlint guide with a locally verified workflow syntax example.
