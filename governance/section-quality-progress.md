@@ -1,5 +1,11 @@
 # Section quality progress
 
+## actionlint workflow syntax
+
+The checksum-verified actionlint 1.7.12 Windows binary rejected a misspelled
+runner key and accepted the corrected workflow. The rehearsal exercised the
+static syntax check. It did not dispatch the example to GitHub Actions.
+
 ## ShellCheck quoting and CI
 
 Reviewed the upstream ShellCheck manual and SC2086 reference. The checksum-verified
