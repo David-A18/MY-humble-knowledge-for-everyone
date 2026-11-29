@@ -2,6 +2,8 @@
 
 ## Week of 23 November 2026
 
+- [Ruby MCP SDK 1.12.0 adds caller-specific tool lists](ruby-mcp-caller-specific-tools.md) - Test tool discovery, invocation permissions, and resource registration before upgrading.
+
 - [Ruby MCP SDK adds support for Agent Skills](ruby-mcp-sdk-agent-skills.md) - Evaluate skill discovery and distribution with the beta extension.
 
 - [Kubernetes publishes November patches for 1.35 through 1.37](kubernetes-november-patch-releases.md) - Review the release for your current minor series.
