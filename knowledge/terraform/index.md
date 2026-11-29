@@ -14,6 +14,7 @@ For operations, use [failure diagnosis](troubleshooting/failures-and-unexpected-
 
 | Section | Focus |
 | --- | --- |
+| [Mocked provider test](mocked-provider-test.md) | Set a computed attribute and verify a deterministic output. |
 | [Fundamentals](fundamentals/index.md) | Core concepts, workflow, providers, resources, and state. |
 | [Commands](commands/index.md) | Common CLI workflows and expected outputs. |
 | [Language](language/index.md) | HCL syntax, expressions, variables, locals, and outputs. |

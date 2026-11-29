@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 305,
+  "concept_count": 306,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5456,6 +5456,26 @@
       ],
       "title": "Terraform local state lifecycle",
       "type": "Tutorial"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Override a computed provider field and assert a deterministic module output.",
+      "maintainer": "unassigned",
+      "path": "knowledge/terraform/mocked-provider-test.md",
+      "source_ids": [
+        "mocks",
+        "test-cli",
+        "random-id"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "terraform",
+        "testing",
+        "providers"
+      ],
+      "title": "Test Terraform output logic with a mocked provider",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and platform practitioners",
