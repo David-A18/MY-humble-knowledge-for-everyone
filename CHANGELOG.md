@@ -173,6 +173,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Added structured upstream citations to the OKF, MCP, and knowledge-base entry guides.
+
 - Clarified the Java patch brief and linked directly to the CISA bulletin and Oracle Java risk matrix.
 
 - Require claim-level official sources when adding or updating knowledge content.

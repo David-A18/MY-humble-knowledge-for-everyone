@@ -6,6 +6,16 @@ tags: [ai, ai-tooling, model-context-protocol]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: mcp-base
+    resource: https://modelcontextprotocol.io/specification/2026-07-28/basic/index
+    title: MCP base protocol
+  - id: mcp-tools
+    resource: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+    title: MCP tools specification
+  - id: mcp-resources
+    resource: https://modelcontextprotocol.io/specification/2026-07-28/server/resources
+    title: MCP resources specification
 ---
 
 # Model Context Protocol
@@ -25,11 +35,11 @@ Use MCP when an AI host needs a reusable connection to live context, private sys
 | Host | The AI application the user interacts with, such as Claude, Claude Code, Codex, ChatGPT, an IDE, or a custom agent. |
 | Client | The MCP connection inside the host. It sends requests and receives responses. |
 | Server | The local process or remote service that exposes capabilities to the host. |
-| Tool | A callable operation for actions, queries, computations, or side effects. |
-| Resource | Readable context such as files, schemas, records, documents, or generated views. |
+| Tool | A callable operation for actions, queries, computations, or side effects.[^mcp-tools] |
+| Resource | Readable context such as files, schemas, records, documents, or generated views.[^mcp-resources] |
 | Prompt | A reusable prompt template exposed by the server. |
 
-MCP messages follow JSON-RPC 2.0. Current MCP guidance treats requests as stateless: servers should not infer user, task, protocol, capability, or conversation context from an earlier request on the same connection. If state needs to span requests, pass an explicit ID, handle, cursor, task ID, or resource URI.
+MCP messages follow JSON-RPC 2.0.[^mcp-base] Current MCP guidance treats requests as stateless: servers should not infer user, task, protocol, capability, or conversation context from an earlier request on the same connection. If state needs to span requests, pass an explicit ID, handle, cursor, task ID, or resource URI.
 
 ## Transports
 
@@ -256,3 +266,7 @@ What it does: creates a Python MCP server with a search tool and a dynamic resou
 - [Back to AI tooling](index.md)
 - [Back to AI index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^mcp-base]: [MCP base protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic/index)
+[^mcp-tools]: [MCP tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+[^mcp-resources]: [MCP resources specification](https://modelcontextprotocol.io/specification/2026-07-28/server/resources)
