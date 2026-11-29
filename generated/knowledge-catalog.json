@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 302,
+  "concept_count": 303,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -4917,6 +4917,29 @@
         "llm"
       ],
       "title": "OpenAI releases GPT-6.2 Astra and Sol",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Ruby MCP servers can choose which tools to list for each request, and resource registrations now require the fields defined by the protocol.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/11/ruby-mcp-caller-specific-tools.md",
+      "published": "2026-11-29",
+      "source_ids": [
+        "ruby-release",
+        "ruby-change"
+      ],
+      "stale_after": "2027-02-28",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "ai-tools",
+        "mcp",
+        "open-source",
+        "ruby"
+      ],
+      "title": "Ruby MCP SDK 1.12.0 adds caller-specific tool lists",
       "type": "News Brief"
     },
     {
