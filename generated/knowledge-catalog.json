@@ -82,7 +82,9 @@
       "description": "This guide explains how an agent knowledge base records where knowledge came from, how it was verified, whether it is still fresh, and what to do when sources disagree.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/knowledge-bases/provenance-trust-and-freshness.md",
-      "source_ids": [],
+      "source_ids": [
+        "okf-spec"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

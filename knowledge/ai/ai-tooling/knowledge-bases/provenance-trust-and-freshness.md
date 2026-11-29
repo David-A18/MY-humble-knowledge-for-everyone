@@ -6,6 +6,10 @@ tags: [ai, ai-tooling, knowledge-bases]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: okf-spec
+    resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md
+    title: Open Knowledge Format specification
 ---
 
 # Provenance, trust, and freshness
@@ -47,7 +51,9 @@ At minimum, record:
 | Stale-after date | Signals when the concept needs review. |
 | Corpus Git SHA | Makes answers reproducible. |
 
-OKF v0.2 provides a portable frontmatter model for many of these fields. Plain Markdown repositories can still use frontmatter or structured body sections when full OKF conformance is not required.
+OKF v0.2 defines separate fields for sources, generation, verification, and
+freshness. Match a claim footnote to the corresponding source ID and record
+the corpus commit alongside the retrieval result.[^okf-spec]
 
 ## Reconciliation state
 
@@ -98,6 +104,24 @@ A second reconciliation over unchanged inputs should produce byte-identical outp
 
 Freshness should come from state reconciliation, not only events. Webhooks are useful latency reducers, not the correctness model.
 
+### Check the freshness boundary
+
+OKF specifies that a concept becomes stale at the exact `stale_after`
+instant. Normalize timestamps to a common time zone before comparing
+them.[^okf-spec]
+
+For a fixture with `stale_after: 2026-12-01T00:00:00Z`, check these cases
+with a fixed clock.[^okf-spec]
+
+| Clock | Expected freshness |
+| --- | --- |
+| `2026-11-30T23:59:59Z` | Before the review deadline. |
+| `2026-12-01T00:00:00Z` | Stale. |
+| `2026-12-01T00:00:01Z` | Stale. |
+
+Review date-only values separately. If the corpus accepts them, document
+the cutoff and time zone the serving layer uses.
+
 ## Conflict handling
 
 When sources disagree, an agent should:
@@ -134,3 +158,5 @@ A response should ideally be reproducible against a known corpus revision and re
 - [Back to agent knowledge bases](index.md)
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^okf-spec]: [Open Knowledge Format specification](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md)
