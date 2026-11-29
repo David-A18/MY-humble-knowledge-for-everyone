@@ -8,7 +8,12 @@
       "description": "This guide explains how to design custom AI tools for Claude, Claude Code, Codex, and OpenAI workflows. It focuses on practical choices: function tools, MCP servers, skills, Markdown instructions, and platform-specific configuration.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/create-ai-tools-for-claude-and-codex.md",
-      "source_ids": [],
+      "source_ids": [
+        "claude-tools",
+        "openai-functions",
+        "claude-skills",
+        "mcp-tools"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
