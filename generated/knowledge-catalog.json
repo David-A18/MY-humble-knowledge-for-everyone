@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 306,
+  "concept_count": 307,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -4837,6 +4837,26 @@
       ],
       "title": "Velero troubleshooting and operations",
       "type": "Troubleshooting Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "AWS adds built-in JSON Web Token validation for API Gateway REST APIs.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/11/api-gateway-rest-jwt-authorizers.md",
+      "published": "2026-11-29",
+      "source_ids": [
+        "aws-announcement"
+      ],
+      "stale_after": "2027-02-28",
+      "status": "draft",
+      "tags": [
+        "news",
+        "aws",
+        "api-gateway",
+        "authentication"
+      ],
+      "title": "Amazon API Gateway REST APIs add JWT authorizers",
+      "type": "News Brief"
     },
     {
       "audience": "Engineering learners and practitioners",
