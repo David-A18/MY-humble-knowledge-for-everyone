@@ -6,6 +6,16 @@ tags: [ai, ai-tooling, knowledge-bases]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: rdf12
+    resource: https://www.w3.org/TR/rdf12-concepts/
+    title: W3C RDF 1.2 Concepts
+  - id: openapi
+    resource: https://spec.openapis.org/oas/v3.2.1.html
+    title: OpenAPI Specification 3.2.1
+  - id: asyncapi
+    resource: https://www.asyncapi.com/docs/reference/specification/v3.1.0
+    title: AsyncAPI Specification 3.1.0
 ---
 
 # Knowledge standards landscape
@@ -16,19 +26,19 @@ This guide classifies the standards, specifications, conventions, protocols, and
 
 ## Landscape summary
 
-| Layer | Technology | Current status as of 2026-08-08 | Steward | Relationship to an AI knowledge base |
+| Layer | Technology | Status of the cited version | Steward | Relationship to an AI knowledge base |
 | --- | --- | --- | --- | --- |
 | Knowledge packaging | OKF v0.2 | Open specification | GoogleCloudPlatform `open-knowledge-format` | Portable Markdown and YAML-frontmatter bundle for humans and agents. |
 | Graph data model | RDF 1.1 | W3C Recommendation, 25 February 2014 | W3C | Machine-interpretable triples, graphs, datasets, and identifiers. |
-| Graph data model draft | RDF 1.2 | W3C Candidate Recommendation Snapshot, 7 April 2026 | W3C | Upcoming RDF update; do not present as final Recommendation until W3C advances it. |
+| Graph data model draft | RDF 1.2 | W3C Candidate Recommendation Draft, 16 November 2026.[^rdf12] | W3C | Draft update to the RDF data model. |
 | Linked Data JSON serialization | JSON-LD 1.1 | W3C Recommendation, 16 July 2020 | W3C | JSON serialization for Linked Data and RDF-compatible data. |
 | RDF vocabulary schema | RDF Schema 1.1 | W3C Recommendation, 25 February 2014 | W3C | Lightweight classes and properties for RDF vocabularies. |
 | Ontology | OWL 2 | W3C Recommendation, second edition 11 December 2012 | W3C | Formal ontologies and reasoning over classes, properties, and constraints. |
 | Taxonomy and thesaurus | SKOS | W3C Recommendation, 18 August 2009 | W3C | Controlled vocabularies, broader/narrower/related relationships, and labels. |
 | RDF validation | SHACL | W3C Recommendation, 20 July 2017 | W3C | Deterministic validation of RDF graphs against shapes. |
 | Provenance model | PROV and PROV-O | W3C Recommendations, 30 April 2013 | W3C | Interoperable provenance entities, activities, and agents. |
-| HTTP API description | OpenAPI 3.2.0 | Specification, 19 September 2025 | OpenAPI Initiative, Linux Foundation | Authoritative machine-readable HTTP API descriptions for deterministic extraction. |
-| Event API description | AsyncAPI 3.1.0 | Specification, 31 January 2026 | AsyncAPI Initiative | Authoritative machine-readable async API and event-channel descriptions. |
+| HTTP API description | OpenAPI 3.2.1 | Specification, 10 September 2026.[^openapi] | OpenAPI Initiative, Linux Foundation | Authoritative machine-readable HTTP API descriptions for deterministic extraction. |
+| Event API description | AsyncAPI 3.1.0 | Versioned specification.[^asyncapi] | AsyncAPI Initiative | Authoritative machine-readable async API and event-channel descriptions. |
 | JSON validation | JSON Schema 2020-12 | Specification draft family, published 16 June 2022 | JSON Schema project | Deterministic schema validation for JSON documents and API payloads. |
 | Agent runtime access | MCP 2026-07-28 | Protocol specification | Model Context Protocol project | Agent-facing protocol for tools, resources, prompts, and read-only knowledge serving. |
 | Agent repository instructions | AGENTS.md | Community convention | agents.md project and tool vendors | Project instructions for coding agents; not a knowledge representation standard. |
@@ -48,6 +58,11 @@ OKF complements semantic-web standards because it can reference or embed semanti
 OpenAPI, AsyncAPI, JSON Schema, Terraform, Kubernetes manifests, SQL schemas, and repository metadata should be treated as authoritative producers for machine-readable facts.
 
 Do not rewrite those facts with an LLM. Parse them, normalize them, and generate machine-owned knowledge regions. Then let agents write explanation and operational guidance around those deterministic regions.
+
+Check a parser against the version declared by the OpenAPI or AsyncAPI
+document it consumes. Keep the source version and revision with each
+generated record so a reviewer can trace extracted fields back to the
+right contract.[^openapi][^asyncapi]
 
 ## MCP is a serving adapter
 
@@ -89,7 +104,7 @@ The agent should not need to know whether retrieval uses BM25, OpenSearch, SQLit
 - Official specification: [RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/)
 - Candidate Recommendation: [RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)
 - Official specification: [JSON-LD 1.1](https://www.w3.org/TR/json-ld/)
-- Official specification: [OpenAPI 3.2.0](https://spec.openapis.org/oas/v3.2.0.html)
+- Official specification: [OpenAPI 3.2.1](https://spec.openapis.org/oas/v3.2.1.html)
 - Official specification: [AsyncAPI 3.1.0](https://www.asyncapi.com/docs/reference/specification/v3.1.0)
 - Official specification: [MCP 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/basic/index)
 - [OKF v0.2](okf-v0.2.md)
@@ -97,3 +112,7 @@ The agent should not need to know whether retrieval uses BM25, OpenSearch, SQLit
 - [Back to agent knowledge bases](index.md)
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^rdf12]: [W3C RDF 1.2 Concepts](https://www.w3.org/TR/rdf12-concepts/)
+[^openapi]: [OpenAPI Specification 3.2.1](https://spec.openapis.org/oas/v3.2.1.html)
+[^asyncapi]: [AsyncAPI Specification 3.1.0](https://www.asyncapi.com/docs/reference/specification/v3.1.0)

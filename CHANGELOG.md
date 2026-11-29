@@ -173,6 +173,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Updated the standards landscape to cite the RDF 1.2 draft and versioned OpenAPI and AsyncAPI specifications.
+
 - Added official sources and synthetic retrieval access checks to the AI knowledge-base governance guide.
 
 - Added official tool and skill citations and a Claude Messages versus OpenAI Responses tool-result comparison.
