@@ -6,10 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
-### Changed
-
-- Clarified the Java patch brief and linked directly to the CISA bulletin and Oracle Java risk matrix.
-
 ### Added
 
 - Added an actionlint guide with a locally verified workflow syntax example.
@@ -174,6 +170,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added a content-only CI/CD process guide requiring documentation changes to land in `main`, with validation-focused checks, no required human review for normal content changes, and branch cleanup guidance.
 
 ### Changed
+
+- Clarified the Java patch brief and linked directly to the CISA bulletin and Oracle Java risk matrix.
 
 - Require claim-level official sources when adding or updating knowledge content.
 
