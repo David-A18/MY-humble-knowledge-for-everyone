@@ -126,7 +126,10 @@
       "description": "This guide defines the security model for AI knowledge bases, retrieval systems, MCP serving, and agent-assisted maintenance.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/knowledge-bases/security-and-governance.md",
-      "source_ids": [],
+      "source_ids": [
+        "owasp-genai",
+        "nist-profile"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
