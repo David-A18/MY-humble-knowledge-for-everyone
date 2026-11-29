@@ -6,6 +6,7 @@ Command references and practical workflows for working with Git repositories saf
 
 | Article | Purpose |
 | --- | --- |
+| [Review a rebased branch with Git range-diff](range-diff.md) | Compare two patch-series revisions and investigate unmatched commits. |
 | [Daily commands](daily-commands.md) | Everyday inspection, staging, committing, branching, remote sync, stash, and log commands. |
 | [Common use cases](common-use-cases.md) | Scenario-based workflows for starting repositories, feature branches, releases, remotes, stashes, and worktrees. |
 | [Solve Git issues](solve-issues.md) | Safe commands for undoing mistakes, restoring files, recovering commits, and aborting in-progress operations. |

@@ -1,5 +1,11 @@
 # Section quality progress
 
+## Git range-diff review
+
+Git 2.55.0 on Windows paired the unchanged rebased patch. It displayed a
+one-line rewrite as removal and addition at the default matching cost, then
+paired it and showed the edit at creation factor 100.
+
 ## actionlint workflow syntax
 
 The checksum-verified actionlint 1.7.12 Windows binary rejected a misspelled
