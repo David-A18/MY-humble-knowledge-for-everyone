@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 303,
+  "concept_count": 304,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -2523,6 +2523,28 @@
       ],
       "title": "Git troubleshooting commands",
       "type": "Troubleshooting Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Check workflow syntax locally and understand which failures still need a hosted run.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/github-actions/actionlint.md",
+      "source_ids": [
+        "usage",
+        "checks",
+        "release",
+        "syntax"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "github-actions",
+        "ci",
+        "actionlint"
+      ],
+      "title": "Validate GitHub Actions workflows with actionlint",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",

@@ -6,6 +6,7 @@ Workflow design, CI/CD patterns, security, command references, action usage, exa
 
 | Article | Purpose |
 | --- | --- |
+| [Validate workflows with actionlint](actionlint.md) | Check workflow syntax and review failures that need a hosted run. |
 | [Components and concepts](components-and-concepts.md) | Workflows, events, jobs, steps, runners, contexts, expressions, secrets, variables, artifacts, and actions. |
 | [Workflow structure](workflow-structure.md) | Workflow file layout, top-level keys, triggers, jobs, steps, matrix jobs, and concurrency. |
 | [Commands](commands.md) | GitHub CLI workflow/run commands and workflow command files such as `$GITHUB_ENV` and `$GITHUB_OUTPUT`. |

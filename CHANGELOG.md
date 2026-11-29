@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added an actionlint guide with a locally verified workflow syntax example.
+
 - Added a Ruby MCP SDK 1.12.0 brief on caller-specific tool discovery and resource registration.
 
 - Added a ShellCheck quoting and CI guide with locally verified diagnostics and exit statuses.
