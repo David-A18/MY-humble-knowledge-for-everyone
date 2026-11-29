@@ -6,9 +6,15 @@ tags: [ai, ai-tooling, knowledge-bases]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: okf-spec
+    resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md
+    title: Open Knowledge Format specification
 ---
 
 # OKF v0.2
+
+The upstream specification defines the bundle format and the source IDs used to attribute individual claims.[^okf-spec]
 
 ## Purpose
 
@@ -252,3 +258,5 @@ Do not use OKF as the only answer when:
 - [Back to agent knowledge bases](index.md)
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^okf-spec]: [Open Knowledge Format specification](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md)
