@@ -6,6 +6,16 @@ tags: [git, daily-commands]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: git-status
+    resource: https://git-scm.com/docs/git-status
+    title: Git status manual
+  - id: git-diff
+    resource: https://git-scm.com/docs/git-diff
+    title: Git diff manual
+  - id: git-restore
+    resource: https://git-scm.com/docs/git-restore
+    title: Git restore manual
 ---
 
 # Daily Git commands
@@ -29,16 +39,18 @@ Use this page for the Git commands most developers run every day: inspect work, 
 git status --short --branch
 ```
 
-What it does: shows the current branch, upstream status, staged changes, unstaged changes, and untracked files in a compact format. This is safe and should be your first Git habit.
+What it does: shows the branch, upstream information when available, and changes in a compact format. For an ordinary tracked file, the first status column describes the index and the second describes the working tree. An untracked file appears as `??`.[^git-status]
 
 ### Review changes
 
 ```bash
-git diff README.md
+git diff -- README.md
 git diff --staged
 ```
 
-What it does: `git diff` shows work that is not staged yet. `git diff --staged` shows exactly what will go into the next commit.
+What it does: `git diff` compares tracked working-tree content with the index.
+`git diff --staged` compares the index with the current commit. Use
+`git status --short` to see new untracked files.[^git-diff][^git-status]
 
 ### List tracked files
 
@@ -70,10 +82,19 @@ What it does: `git add` copies the current file content into the staging area. `
 ### Unstage a file
 
 ```bash
-git restore --staged README.md
+git restore --staged -- README.md
 ```
 
-What it does: removes the file from the staging area while keeping your working tree changes.
+What it does: restores the index entry from `HEAD` while keeping the working
+file intact.[^git-restore]
+
+### Read a file with both kinds of changes
+
+If you stage an edit and then edit the same file again, `git status --short`
+can show `MM`. Review the staged patch with `git diff --staged -- README.md`
+and the later edits with `git diff -- README.md`. After the unstage command
+above, expect a blank first column and `M` in the second if the file still
+differs from `HEAD`.[^git-status][^git-diff][^git-restore]
 
 ### Commit staged changes
 
@@ -194,3 +215,7 @@ What it does: creates a tag pointing at the current commit. For public releases,
 - [Back to Git commands](index.md)
 - [Back to Git index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^git-status]: [Git status manual](https://git-scm.com/docs/git-status)
+[^git-diff]: [Git diff manual](https://git-scm.com/docs/git-diff)
+[^git-restore]: [Git restore manual](https://git-scm.com/docs/git-restore)
