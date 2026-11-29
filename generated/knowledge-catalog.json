@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 304,
+  "concept_count": 305,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -2493,6 +2493,25 @@
       ],
       "title": "Git plumbing and internal commands",
       "type": "Reference"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Compare two revisions of a patch series and investigate changes to individual commits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/commands/range-diff.md",
+      "source_ids": [
+        "range-diff",
+        "revisions"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "rebase",
+        "code-review"
+      ],
+      "title": "Review a rebased branch with Git range-diff",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
