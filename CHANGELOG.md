@@ -177,6 +177,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Added official Git citations and a verified staged-versus-working-tree example to Daily Git commands.
+
 - Added an official OKF freshness boundary example and recorded a catalog source coverage snapshot.
 
 - Updated the standards landscape to cite the RDF 1.2 draft and versioned OpenAPI and AsyncAPI specifications.
