@@ -1,5 +1,11 @@
 # Section quality progress
 
+## ShellCheck quoting and CI
+
+Reviewed the upstream ShellCheck manual and SC2086 reference. The checksum-verified
+0.11.0 binary flagged the bad fixture, passed the corrected fixture, and the
+corrected script printed the expected single line on Ubuntu under WSL.
+
 ## jq and yq configuration checks
 
 Reviewed the official jq and both yq project references. Executed direct
