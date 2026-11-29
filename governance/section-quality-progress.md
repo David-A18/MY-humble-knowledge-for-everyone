@@ -1,5 +1,14 @@
 # Section quality progress
 
+## Catalog source coverage snapshot
+
+Compared published commits `f40a85a` and `ae7a845`. The catalog grew from
+300 to 307 concepts, and concepts with structured source IDs grew from 165
+to 178. AI tooling rose from 0 of 10 to 6 of 10. These counts measure
+metadata presence. A source ID alone gives no evidence that each claim was
+reviewed. Kubernetes and Git have the largest remaining counts of concepts
+without source IDs.
+
 ## AI tooling source attribution
 
 Reviewed the upstream OKF source model and versioned MCP protocol, tool, and
