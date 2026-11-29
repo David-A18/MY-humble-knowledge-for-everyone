@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added a ShellCheck quoting and CI guide with locally verified diagnostics and exit statuses.
+
 - Added a twice-daily, primary-source release discovery workflow that drafts reviewable News Briefs.
 
 - Added an Agent Skills news brief and documented website discovery through the shared catalog.

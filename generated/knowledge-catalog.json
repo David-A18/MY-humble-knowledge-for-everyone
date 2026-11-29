@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 301,
+  "concept_count": 302,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -2045,6 +2045,27 @@
       ],
       "title": "ADR-0006: Publish dated news briefs inside the OKF bundle",
       "type": "Decision Record"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Diagnose a quoting issue locally and use the same checked command in CI.",
+      "maintainer": "unassigned",
+      "path": "knowledge/devops/code-quality/shellcheck.md",
+      "source_ids": [
+        "shellcheck-manual",
+        "quoting",
+        "release"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "devops",
+        "shellcheck",
+        "shell",
+        "code-quality"
+      ],
+      "title": "Catch shell-script quoting errors with ShellCheck",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
