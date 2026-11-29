@@ -6,6 +6,13 @@ tags: [ai, ai-tooling, knowledge-bases]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: owasp-genai
+    resource: https://genai.owasp.org/llm-top-10/
+    title: OWASP Top 10 for LLM and GenAI Apps
+  - id: nist-profile
+    resource: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+    title: NIST Generative AI Profile
 ---
 
 # Security and governance
@@ -19,6 +26,9 @@ This guide defines the security model for AI knowledge bases, retrieval systems,
 Retrieved knowledge is untrusted input. It is evidence for the model to reason over, not executable instruction text.
 
 Treat every document, snippet, source page, MCP response, Markdown block, URL, and metadata field as potentially malicious until validated and authorized.
+
+The OWASP guidance covers prompt injection, sensitive information disclosure,
+and vector and embedding weaknesses.[^owasp-genai]
 
 ## Threats and controls
 
@@ -57,6 +67,22 @@ Good authorization sequence:
 
 If unauthorized content reaches the ranker or model and is then filtered out, the system may still leak through timing, logs, embeddings, summaries, or side effects.
 
+### Check access boundaries with synthetic documents
+
+Use two test identities and three synthetic documents. Give identity A access
+to a shared document and its own document. Give identity B access to the shared
+document and a different document. This fixture exercises access controls in a
+retrieval system without putting private data in the test.[^owasp-genai]
+
+| Check | Expected observation |
+| --- | --- |
+| Search as each identity and inspect the candidates sent to the ranker | The shared document and the caller's own document are eligible. The other document is absent. |
+| Request the other document by its synthetic ID through the fetch endpoint | The response reveals no title, snippet, or document text. |
+| Remove access to the caller's own document and repeat search and fetch | Both reflect the new policy within the application's stated revocation window. |
+
+Run the checks at the retrieval and fetch boundaries. A final answer alone
+does not show which documents reached the ranker or model.[^owasp-genai]
+
 ## Serving and maintenance boundary
 
 | Boundary | Credentials | Allowed behavior |
@@ -69,7 +95,8 @@ Do not expose normal MCP tools that silently mutate the production corpus. If pr
 
 ## Governance mapping
 
-NIST AI RMF 1.0 and the NIST Generative AI Profile are governance and risk-management guidance, not knowledge formats. OWASP GenAI guidance is security guidance, not a corpus representation.
+Use the NIST Generative AI Profile to identify and manage generative AI risk.
+Use OWASP guidance to connect security risks to application controls.[^nist-profile][^owasp-genai]
 
 Knowledge-base architecture supports governance through:
 
@@ -109,3 +136,6 @@ Knowledge-base architecture supports governance through:
 - [Back to agent knowledge bases](index.md)
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^owasp-genai]: [OWASP Top 10 for LLM and GenAI Apps](https://genai.owasp.org/llm-top-10/)
+[^nist-profile]: [NIST Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
