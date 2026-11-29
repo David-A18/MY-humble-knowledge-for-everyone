@@ -1,5 +1,11 @@
 # Section quality progress
 
+## AI tooling source attribution
+
+Reviewed the upstream OKF source model and versioned MCP protocol, tool, and
+resource specifications. Added structured sources and claim-level citations to
+three AI tooling guides. Runtime behavior was outside this source review.
+
 ## Git range-diff review
 
 Git 2.55.0 on Windows paired the unchanged rebased patch. It displayed a

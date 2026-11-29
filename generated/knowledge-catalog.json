@@ -55,7 +55,9 @@
       "description": "This article audits Open Knowledge Format v0.2 as a specification for portable, Git-friendly knowledge bundles that humans and agents can read, traverse, cite, and validate.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/knowledge-bases/okf-v0.2.md",
-      "source_ids": [],
+      "source_ids": [
+        "okf-spec"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -135,7 +137,10 @@
       "description": "This guide is the compatibility entry point for agent-ready knowledge-base design. Use it to choose the right deeper guide for Markdown in Git, OKF v0.2, retrieval, provenance, freshness, security, evaluation, and MCP serving.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/knowledge-bases-creation-management-and-optimization.md",
-      "source_ids": [],
+      "source_ids": [
+        "okf-spec",
+        "mcp-base"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -150,7 +155,11 @@
       "description": "This guide explains what Model Context Protocol is and how to design MCP servers that expose useful, safe tools and context to AI applications.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/model-context-protocol.md",
-      "source_ids": [],
+      "source_ids": [
+        "mcp-base",
+        "mcp-tools",
+        "mcp-resources"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

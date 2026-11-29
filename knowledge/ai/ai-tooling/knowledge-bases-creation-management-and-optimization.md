@@ -6,6 +6,13 @@ tags: [ai, ai-tooling]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: okf-spec
+    resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md
+    title: Open Knowledge Format specification
+  - id: mcp-base
+    resource: https://modelcontextprotocol.io/specification/2026-07-28/basic/index
+    title: MCP base protocol
 ---
 
 # Knowledge-base creation, management, and optimization
@@ -53,11 +60,11 @@ The Git corpus is the knowledge source of truth. Search indexes, vector indexes,
 | Situation | Prefer | Why |
 | --- | --- | --- |
 | The corpus is small and review matters | Plain Markdown plus Git | Lowest operational cost and easiest human review. |
-| Agents need portable metadata, provenance, lifecycle, and trust signals | OKF v0.2 | Adds structured frontmatter without requiring a database or runtime. |
+| Agents need portable metadata, provenance, lifecycle, and trust signals | OKF v0.2 | Defines a file bundle with structured frontmatter.[^okf-spec] |
 | Manual navigation is too slow | Lexical search | Cheap, inspectable, and usually the first retrieval layer to add. |
 | Vocabulary mismatch is measured and important | Semantic reranking | Helps when keyword search misses conceptually relevant content. |
 | Typed relationships must be exchanged across organizations | RDF, JSON-LD, SKOS, OWL, or SHACL | Adds semantic-web representation and validation where the problem justifies it. |
-| Agents need a standard runtime interface | MCP | Exposes search and fetch capabilities without defining the storage model. |
+| Agents need a standard runtime interface | MCP | Defines the runtime protocol. Your serving layer defines the search and fetch operations.[^mcp-base] |
 | Retrieval requirements justify specialized infrastructure | Vector database or graph database | Use only when measurements show local indexes or simpler search are insufficient. |
 
 > [!IMPORTANT]
@@ -74,3 +81,6 @@ The Git corpus is the knowledge source of truth. Search indexes, vector indexes,
 - [Back to AI index](../index.md)
 - [Back to LLM index](../../llm/index.md)
 - [Back to root index](../../../README.md)
+
+[^okf-spec]: [Open Knowledge Format specification](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md)
+[^mcp-base]: [MCP base protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic/index)
