@@ -4224,13 +4224,19 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Send a synthetic span through a pinned gateway and observe failure.",
+      "description": "Observe downstream span delivery, bounded retries, data loss, and gateway recovery.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/observability/collector-lab.md",
       "source_ids": [
         "collector-configuration",
         "resiliency",
-        "otlp"
+        "otlp",
+        "exporter-helper",
+        "http-exporter",
+        "debug-exporter",
+        "http-client",
+        "kubectl-forward",
+        "service-endpoints"
       ],
       "stale_after": null,
       "status": "draft",

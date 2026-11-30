@@ -15,13 +15,14 @@ class SenderContracts(unittest.TestCase):
     def test_acceptance_and_payload(self):
         with patch.object(sender.urllib.request, "urlopen", return_value=BytesIO(b'{}')) as call:
             with redirect_stdout(StringIO()):
-                sender.send()
+                sender.send(name="kb-lab-unique-marker")
             request = call.call_args.args[0]
             self.assertEqual(request.get_method(), "POST")
             span = json.loads(request.data)["resourceSpans"][0]["scopeSpans"][0]["spans"][0]
             self.assertEqual(len(span["traceId"]), 32)
             self.assertEqual(len(span["spanId"]), 16)
             self.assertGreater(int(span["endTimeUnixNano"]), int(span["startTimeUnixNano"]))
+            self.assertEqual(span["name"], "kb-lab-unique-marker")
 
     def test_partial_rejection_is_failure(self):
         data = json.dumps({"partialSuccess": {"rejectedSpans": "1"}}).encode()

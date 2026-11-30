@@ -6,18 +6,18 @@ import urllib.error
 import urllib.request
 import uuid
 
-def payload():
+def payload(name="kb-lab-request"):
     now = time.time_ns()
     return {"resourceSpans": [{"resource": {"attributes": [
         {"key": "service.name", "value": {"stringValue": "kb-lab"}}]},
         "scopeSpans": [{"scope": {"name": "kb-lab"}, "spans": [{
             "traceId": uuid.uuid4().hex, "spanId": uuid.uuid4().hex[:16],
-            "name": "kb-lab-request", "kind": 2,
+            "name": name, "kind": 2,
             "startTimeUnixNano": str(now), "endTimeUnixNano": str(now + 1000000),
             "status": {"code": 1}}]}]}]}
 
-def send(endpoint="http://127.0.0.1:4318/v1/traces"):
-    request = urllib.request.Request(endpoint, data=json.dumps(payload()).encode(),
+def send(endpoint="http://127.0.0.1:4318/v1/traces", name="kb-lab-request"):
+    request = urllib.request.Request(endpoint, data=json.dumps(payload(name)).encode(),
                                      headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=10) as response:
         result = json.load(response)

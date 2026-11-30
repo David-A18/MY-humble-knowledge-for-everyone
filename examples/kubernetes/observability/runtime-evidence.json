@@ -1,0 +1,30 @@
+{
+  "revision": "5b7abbd62f4226fd10a2cb6b809de85c83e9f1c3",
+  "branch": "codex/collector-delivery-lab",
+  "url": "https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/46400291633",
+  "event": "pull_request",
+  "report": {
+    "checks": {
+      "pinned_gateway_and_backend_ready": true,
+      "receiver_acceptance_and_downstream_delivery": true,
+      "backend_outage_accepts_then_retries": true,
+      "buffered_span_delivered_after_reconnect": true,
+      "retry_budget_exhaustion_observed": true,
+      "fresh_delivery_recovers_without_expired_span": true,
+      "gateway_outage_fails_sender": true,
+      "gateway_restart_restores_delivery": true,
+      "lab_namespace_deleted": true,
+      "cluster_and_nodes_deleted": true
+    },
+    "versions": {
+      "python": "3.13.18",
+      "collector": "0.139.0",
+      "kind": "kind v0.30.0 go1.24.6 linux/amd64",
+      "kubectl": "v1.34.1",
+      "docker": "28.0.4",
+      "kubernetes": "v1.34.0"
+    },
+    "cluster": "kb-collector-340tcycr",
+    "status": "passed"
+  }
+}

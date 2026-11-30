@@ -14,7 +14,7 @@ Read in order, or choose a task from the table.
 | [Pixie architecture and queries](pixie-architecture-and-queries.md) | Understand automatic telemetry and PxL. |
 | [Pixie lab and troubleshooting](pixie-lab-and-troubleshooting.md) | Check compatibility and debug synthetic traffic. |
 | [Telemetry collection and aggregation](telemetry-aggregation.md) | Design OTel, Fluent Bit, and Vector pipelines. |
-| [OpenTelemetry collector lab](collector-lab.md) | Observe delivery and failure. |
+| [OpenTelemetry collector lab](collector-lab.md) | Trace downstream delivery, retry expiry and gateway recovery. |
 
 ## Cost allocation connection
 

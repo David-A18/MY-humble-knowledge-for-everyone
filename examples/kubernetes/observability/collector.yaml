@@ -17,14 +17,26 @@ data:
       batch:
         timeout: 1s
     exporters:
-      debug:
-        verbosity: detailed
+      otlphttp:
+        endpoint: http://backend:4318
+        disable_keep_alives: true
+        timeout: 2s
+        sending_queue:
+          enabled: true
+          sizer: requests
+          queue_size: 10
+          num_consumers: 1
+        retry_on_failure:
+          enabled: true
+          initial_interval: 1s
+          max_interval: 2s
+          max_elapsed_time: 30s
     service:
       pipelines:
         traces:
           receivers: [otlp]
           processors: [memory_limiter, batch]
-          exporters: [debug]
+          exporters: [otlphttp]
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -42,7 +54,7 @@ spec:
     spec:
       containers:
         - name: collector
-          image: otel/opentelemetry-collector-contrib:0.139.0
+          image: otel/opentelemetry-collector-contrib:0.139.0@sha256:faf125d656fa47cea568b2f3b4494efd2525083bc75c1e96038bc23f05cd68fd
           args: ["--config=/etc/otel/config.yaml"]
           ports:
             - containerPort: 4318

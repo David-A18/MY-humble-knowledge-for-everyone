@@ -1,5 +1,9 @@
 # Knowledge bundle log
 
+## 2026-11-30
+
+- Expanded the Collector lab with downstream span checks, bounded retries, failure recovery and isolated cleanup. Runtime results are revision-specific in the linked workflow.
+
 ## 2026-11-26
 
 - Expanded News coverage to explicitly include AI tools, agent skills, and open-source repositories. Added the Ruby MCP SDK Skills brief.
