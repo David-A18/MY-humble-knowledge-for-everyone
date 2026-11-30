@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 314,
+  "concept_count": 315,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -2927,6 +2927,25 @@
         "recovery"
       ],
       "title": "Recover commits from a detached HEAD",
+      "type": "Troubleshooting Guide"
+    },
+    {
+      "audience": "Developers resolving a conflicted Git merge",
+      "description": "Inspect both sides of a merge conflict, verify the resolution, or abort the merge.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/troubleshooting/resolve-merge-conflict.md",
+      "source_ids": [
+        "merge",
+        "merge-options"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "troubleshooting",
+        "merge"
+      ],
+      "title": "Resolve a Git merge conflict",
       "type": "Troubleshooting Guide"
     },
     {
