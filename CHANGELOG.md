@@ -187,6 +187,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Explained how archived S3 versions affect recovery and download timing.
+
 - Added a source-linked PostgreSQL and MongoDB order-model comparison.
 
 - Clarified Kafka replay preconditions and retention limits with the official consumer group operations reference.
