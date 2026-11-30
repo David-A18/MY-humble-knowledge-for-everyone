@@ -60,6 +60,8 @@ For traces, start with OTLP to a gateway. For container log files, use a node ag
 
 ## Related links
 
+- [Collector delivery and failure lab](collector-lab.md)
+
 - [Agent pattern](https://opentelemetry.io/docs/collector/deploy/agent/)
 - [Gateway pattern](https://opentelemetry.io/docs/collector/deploy/gateway/)
 - [Fluent Bit](https://docs.fluentbit.io/manual/concepts/data-pipeline)

@@ -166,9 +166,12 @@ Official configuration, OTLP and resiliency sources reviewed on 2026-11-30,
 including the Collector 0.139.0 exporter references. That historical teaching
 baseline is pinned by image digest; it is not a newest-release recommendation.
 The runtime uses Kubernetes 1.34.0, kind 0.30.0 and kubectl 1.34.1.
-The [workflow](../../../.github/workflows/collector-delivery-lab.yml) records
-revision-specific runtime results. Runtime publication evidence is pending for
-this revision.
+The [recorded pull-request run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/46400291633)
+passed all ten runtime checks on 2026-11-30. Its
+[report](../../../examples/kubernetes/observability/runtime-evidence.json) records
+Python 3.13.18 and Docker 28.0.4 alongside the pinned versions. The
+[workflow](../../../.github/workflows/collector-delivery-lab.yml) checks subsequent
+revisions independently.
 
 The test follows traces only. It observes debug output and a bounded absence
 window, without proving durable storage or exactly-once delivery. Queue overflow,

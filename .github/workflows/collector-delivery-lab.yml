@@ -31,5 +31,7 @@ jobs:
             --directory "$tools_dir" \
             --versions examples/kubernetes/observability/lab-versions.json
           echo "$tools_dir" >> "$GITHUB_PATH"
+      - name: Check sender response contracts
+        run: python examples/kubernetes/observability/test-sender.py
       - name: Exercise downstream delivery outage retry expiry and recovery
         run: python examples/kubernetes/observability/validate-lab.py --report collector-lab-report.json
