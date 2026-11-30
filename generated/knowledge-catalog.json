@@ -3812,7 +3812,10 @@
       "description": "Collect common kubectl commands for applying manifests, comparing changes, managing rollouts, scaling workloads, deleting resources, filtering output, and exporting useful views.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/commands/common-commands.md",
-      "source_ids": [],
+      "source_ids": [
+        "apply",
+        "diff"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

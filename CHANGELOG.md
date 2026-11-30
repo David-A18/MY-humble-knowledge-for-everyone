@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Corrected kubectl label filtering and documented diff exit codes and pruning previews.
+
 - Clarified how to interpret missing and recent kubectl resource metrics.
 
 - Clarified EndpointSlice readiness and terminating endpoints in Kubernetes Service troubleshooting.
