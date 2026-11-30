@@ -3,7 +3,7 @@
 Status: Draft
 
 Recovery procedures and diagnostic workflows for common Git failure modes. This
-section currently prioritizes safe undo and recovery. A focused guide on conflict handling is planned.
+section currently prioritizes safe undo and recovery.
 
 ## Articles
 
@@ -13,10 +13,10 @@ section currently prioritizes safe undo and recovery. A focused guide on conflic
 | [Find a regression with Git bisect](find-a-regression-with-bisect.md) | Identify the first failing commit in a separate worktree. |
 | [Recover commits from a detached HEAD](recover-detached-head.md) | Preserve a detached commit before or after switching branches. |
 | [Diagnose a rejected Git push](diagnose-rejected-push.md) | Compare branch histories and interpret push rejections. |
+| [Resolve a Git merge conflict](resolve-merge-conflict.md) | Inspect conflict versions, stage a resolution, or abort the merge. |
 
 ## Expected future content
 
-- Resolve merge conflicts.
 - Add sparse-checkout and submodule recovery guidance when there is enough
   evidence for a focused guide.
 
