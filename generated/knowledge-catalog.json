@@ -1823,7 +1823,8 @@
       "path": "knowledge/databases/kafka/delivery-guarantees-and-failure-handling.md",
       "source_ids": [
         "apache-kafka-documentation",
-        "kafka-python-consumer"
+        "kafka-python-consumer",
+        "kafka-delivery"
       ],
       "stale_after": "2026-12-19",
       "status": "draft",
