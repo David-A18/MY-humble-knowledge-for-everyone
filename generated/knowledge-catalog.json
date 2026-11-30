@@ -1946,7 +1946,12 @@
       "description": "Use this guide to combine MongoDB's flexible document model with enough schema discipline and indexing to keep applications correct and queries predictable.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/schema-validation-and-indexing.md",
-      "source_ids": [],
+      "source_ids": [
+        "validation",
+        "compound",
+        "explain",
+        "ttl"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

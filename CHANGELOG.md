@@ -177,6 +177,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Clarified MongoDB schema examples, TTL behavior, and explain-plan interpretation with official citations.
+
 - Clarified Kubernetes dry-run admission and authorization behavior using official references.
 
 - Clarified Deployment pod selection and source prefixes in the daily kubectl logging example.
