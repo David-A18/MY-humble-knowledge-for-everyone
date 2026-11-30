@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added a source-reviewed S3 object-version recovery guide.
+
 - Added an isolated Collector delivery, backend retry/expiry and gateway recovery lab with pinned images and CI. Corrected its repository-root command paths.
 
 - Added a tested two-connection SQLite writer contention example.
