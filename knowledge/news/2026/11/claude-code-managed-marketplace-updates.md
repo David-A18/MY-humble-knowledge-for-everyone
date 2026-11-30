@@ -12,6 +12,9 @@ sources:
   - id: claude-release
     resource: https://github.com/anthropics/claude-code/releases/tag/v2.1.331
     title: Claude Code v2.1.331 release notes
+  - id: claude-status
+    resource: https://github.com/anthropics/claude-code/releases/tag/v2.1.329
+    title: Claude Code v2.1.329 release notes
 ---
 
 # Claude Code flags an upcoming marketplace update default
@@ -36,6 +39,10 @@ Check the release notes for the version your team plans to deploy. Review
 each managed marketplace entry against your update policy and test the
 settings on one managed workstation before a wider rollout.[^claude-release]
 
+Anthropic added a Marketplace auto-update row to `/status` in v2.1.329.
+When available, use it to identify managed marketplaces that receive no
+automatic updates and see the reason reported by the client.[^claude-status]
+
 ## Related links
 
 - [November 2026](index.md)
@@ -44,3 +51,4 @@ settings on one managed workstation before a wider rollout.[^claude-release]
 - [Knowledge home](../../../index.md)
 
 [^claude-release]: [Claude Code v2.1.331 release notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.331)
+[^claude-status]: [Claude Code v2.1.329 release notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.329)
