@@ -1971,7 +1971,10 @@
       "description": "Use this page to decide whether a relational database or document database is a better starting point for a workload.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/relational-vs-document-databases.md",
-      "source_ids": [],
+      "source_ids": [
+        "postgres-constraints",
+        "mongo-modeling"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

@@ -183,6 +183,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Added a source-linked PostgreSQL and MongoDB order-model comparison.
+
 - Clarified Kafka replay preconditions and retention limits with the official consumer group operations reference.
 
 - Added a Kafka transaction outcome matrix with the official delivery semantics reference.
