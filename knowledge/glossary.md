@@ -161,7 +161,7 @@ Common terms used across the knowledge base.
 | mTLS | Mutual TLS; both connection peers authenticate using certificates while transport is encrypted. |
 | o11y | Numeronym for observability: eleven letters between the initial o and final y. |
 | Ona | Platform evolved from Gitpod for reproducible environments and software-engineering agent workflows; availability is version-sensitive. |
-| OTLP | OpenTelemetry Protocol for transporting telemetry signals. |
+| OTLP | OpenTelemetry Protocol for transporting telemetry signals; try the [Collector delivery lab](kubernetes/observability/collector-lab.md). |
 | Pixie | Kubernetes debugging/observability project using eBPF and other sources to collect supported telemetry. |
 | Regression | Previously working behavior broken by a change; configuration comparison alone cannot rule it out. |
 | Reranking | Reordering a retrieved candidate set using an additional relevance model or scoring step. |
