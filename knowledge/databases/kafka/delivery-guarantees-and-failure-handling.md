@@ -13,6 +13,9 @@ sources:
   - id: kafka-python-consumer
     resource: https://kafka-python.readthedocs.io/en/master/apidoc/KafkaConsumer.html
     title: kafka-python KafkaConsumer API
+  - id: kafka-delivery
+    resource: https://kafka.apache.org/44/design/design/
+    title: Apache Kafka 4.4 design and delivery semantics
 stale_after: 2026-12-19
 ---
 
@@ -67,6 +70,22 @@ Each arrow can fail. The safest design decides what happens if the process crash
 
 > [!IMPORTANT]
 > Exactly-once Kafka processing does not make an external payment provider, email service, database, or HTTP API exactly-once. Define the transactional boundary before relying on the label.
+
+### Check what survives a transaction failure
+
+For Kafka-to-Kafka processing, include output records and the consumed
+offsets in the same transaction. Use `read_committed` on the downstream
+consumer so it only sees committed transactional output.[^kafka-delivery]
+
+| Failure or outcome | Expected observation |
+| --- | --- |
+| Processing transaction is aborted | The downstream reader does not receive the aborted output. The input group's committed position does not advance because of that transaction. |
+| Transaction commits | Both the output and the new input position are committed. |
+| The application writes to an external system before the Kafka transaction aborts | The external write follows that system's own rules. Use an idempotency key or coordinate the external write with progress. |
+
+Check these outcomes with synthetic records in a disposable broker before
+relying on the guarantee. Assert both the output visibility and the
+underlying group's committed position.[^kafka-delivery]
 
 ## Producer safety settings
 
@@ -210,3 +229,5 @@ What it does: stores the event in the same database transaction as the business 
 - [Back to Kafka](index.md)
 - [Back to databases index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^kafka-delivery]: [Apache Kafka 4.4 design and delivery semantics](https://kafka.apache.org/44/design/design/)
