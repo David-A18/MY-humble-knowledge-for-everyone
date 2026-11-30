@@ -4984,7 +4984,8 @@
       "path": "knowledge/news/2026/11/claude-code-managed-marketplace-updates.md",
       "published": "2026-11-30",
       "source_ids": [
-        "claude-release"
+        "claude-release",
+        "claude-status"
       ],
       "stale_after": "2027-02-28",
       "status": "draft",
