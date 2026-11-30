@@ -62,6 +62,24 @@ when the evidence warrants coverage.
   does for a manually written brief.
 - [Editorial prompt](news-automation-instructions.md)
 
+### Verify a release before publishing
+
+1. Open the maintainer's release record and confirm the project, tag,
+   release date, and whether the release is a preview. Compare the tag
+   with the commit recorded by the collector.
+   [GitHub Releases API](https://docs.github.com/en/rest/releases/releases#list-releases)
+   [GitHub Commits API](https://docs.github.com/en/rest/commits/commits#get-a-commit)
+2. Match each claim about behavior or availability to the release notes
+   or the vendor's version-specific docs. Check the affected versions,
+   default settings, and prerequisites when they change the reader's next
+   step. Use the tagged commit to check release identity.
+3. If official sources disagree about a material claim, check their
+   versions and publication dates. Narrow the wording to what the sources
+   support or leave the brief in draft until the discrepancy is resolved.
+4. Check that the cited evidence appears beside the claims in the Markdown.
+   Open the monthly index and verify that the catalog includes the brief
+   before publishing it through the release process.
+
 ## Writing a brief
 
 Use the [news brief template](../knowledge/templates/news-brief-template.md):
