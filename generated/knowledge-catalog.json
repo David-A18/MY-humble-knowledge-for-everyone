@@ -2922,7 +2922,8 @@
         "git-reset",
         "git-reflog",
         "git-clean",
-        "pro-git-undoing-things"
+        "pro-git-undoing-things",
+        "git-branch"
       ],
       "stale_after": "2026-12-21",
       "status": "stable",
