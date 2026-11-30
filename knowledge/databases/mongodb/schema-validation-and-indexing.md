@@ -6,6 +6,19 @@ tags: [databases, mongodb, schema-validation-and-indexing]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: validation
+    resource: https://www.mongodb.com/docs/manual/core/schema-validation/
+    title: MongoDB schema validation
+  - id: compound
+    resource: https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/
+    title: MongoDB compound indexes
+  - id: explain
+    resource: https://www.mongodb.com/docs/manual/reference/explain-results/
+    title: MongoDB explain results
+  - id: ttl
+    resource: https://www.mongodb.com/docs/manual/core/index-ttl/
+    title: MongoDB TTL indexes
 ---
 
 # MongoDB schema validation and indexing
@@ -70,8 +83,9 @@ db.createCollection("orders", {
   validator: {
     $jsonSchema: {
       bsonType: "object",
-      required: ["orderId", "customerId", "status", "createdAt"],
+      required: ["tenantId", "orderId", "customerId", "status", "createdAt"],
       properties: {
+        tenantId: { bsonType: "string" },
         orderId: { bsonType: "string" },
         customerId: { bsonType: "string" },
         status: { enum: ["created", "paid", "cancelled"] },
@@ -82,18 +96,20 @@ db.createCollection("orders", {
 })
 ```
 
-What it does: rejects documents that miss required fields or use an unsupported order status.
+What it does: rejects documents that miss required fields or use an unsupported order status.[^validation]
 
 ### Example schema version field
 
-```json
-{
+```javascript
+({
   "_id": "ORD-7842",
+  "tenantId": "TENANT-1",
+  "orderId": "7842",
   "schemaVersion": 2,
   "customerId": "CUST-52",
   "status": "paid",
-  "createdAt": "2026-07-18T09:30:00Z"
-}
+  "createdAt": ISODate("2026-07-18T09:30:00Z")
+})
 ```
 
 What it does: lets readers and migration code understand which document contract the record follows.
@@ -126,7 +142,9 @@ db.orders.createIndex(
 )
 ```
 
-What it does: the first index enforces tenant-scoped order uniqueness; the second supports listing a customer's recent orders.
+What it does: the first index enforces tenant-scoped order uniqueness; the second supports listing a customer's recent orders. Its leading field is
+`customerId`, so check the plan separately for queries that only filter by
+`createdAt`.[^compound]
 
 ### Create a TTL index
 
@@ -137,7 +155,9 @@ db.sessions.createIndex(
 )
 ```
 
-What it does: expires session documents after the timestamp stored in `expiresAt`.
+What it does: makes a session eligible for background deletion at its `expiresAt` timestamp.
+Deletion can lag. Check the expiry in application logic when it determines
+whether a session is still valid.[^ttl]
 
 ## Explain-plan checks
 
@@ -150,7 +170,10 @@ db.orders.find({
 }).sort({ createdAt: -1 }).explain("executionStats")
 ```
 
-What it does: shows whether MongoDB can use an index and how many documents are examined.
+What it does: shows the chosen plan and how much work it did. Compare
+`nReturned`, `totalKeysExamined`, and `totalDocsExamined` for the same query
+against representative data. Inspect the winning plan for the chosen index
+and for a separate sort stage.[^explain]
 
 ## Common mistakes
 
@@ -183,3 +206,8 @@ What it does: shows whether MongoDB can use an index and how many documents are 
 - [Back to MongoDB](index.md)
 - [Back to databases index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^validation]: [MongoDB schema validation](https://www.mongodb.com/docs/manual/core/schema-validation/)
+[^compound]: [MongoDB compound indexes](https://www.mongodb.com/docs/manual/core/indexes/index-types/index-compound/)
+[^explain]: [MongoDB explain results](https://www.mongodb.com/docs/manual/reference/explain-results/)
+[^ttl]: [MongoDB TTL indexes](https://www.mongodb.com/docs/manual/core/index-ttl/)
