@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 310,
+  "concept_count": 311,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -1327,6 +1327,27 @@
       ],
       "title": "Choosing S3, EBS, or EFS",
       "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Identify a delete marker, find an earlier version, and download it for verification.",
+      "maintainer": "unassigned",
+      "path": "knowledge/cloud/aws/storage/recover-s3-object-version.md",
+      "source_ids": [
+        "markers",
+        "versions",
+        "download"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "aws",
+        "s3",
+        "backup",
+        "recovery"
+      ],
+      "title": "Recover an earlier S3 object version to a local file",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
