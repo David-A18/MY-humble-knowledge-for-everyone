@@ -30,6 +30,7 @@ Choose the data model that makes the most important reads and writes simple, exp
 
 ## Related links
 
+- [Verify SQLite foreign key enforcement](sqlite-foreign-keys.md)
 - [MongoDB fundamentals](mongodb/fundamentals.md)
 - [MongoDB data modeling](mongodb/data-modeling.md)
 - [Back to databases index](index.md)

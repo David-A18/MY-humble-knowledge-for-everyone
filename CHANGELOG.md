@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added a verified SQLite foreign key enforcement example.
+
 - Added a news brief on JWT authorizers for Amazon API Gateway REST APIs.
 
 - Added a verified Terraform provider mocking example for output assertions.
