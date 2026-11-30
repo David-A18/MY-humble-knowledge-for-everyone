@@ -3641,7 +3641,10 @@
       "description": "Collect advanced kubectl commands for structured output, API discovery, server-side operations, debugging, node maintenance, and authorization checks.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/commands/advanced-commands.md",
-      "source_ids": [],
+      "source_ids": [
+        "apply",
+        "dry-run"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

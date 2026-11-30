@@ -177,6 +177,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Clarified Kubernetes dry-run admission and authorization behavior using official references.
+
 - Clarified Deployment pod selection and source prefixes in the daily kubectl logging example.
 
 - Clarified Kubernetes rollout previews, revision-aware waits, and rollback boundaries with official sources.
