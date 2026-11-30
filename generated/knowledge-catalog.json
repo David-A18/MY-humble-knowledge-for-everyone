@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 309,
+  "concept_count": 310,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -2017,6 +2017,25 @@
         "indexes"
       ],
       "title": "Read a SQLite query plan before and after an index",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Observe SQLITE_BUSY on a second connection and verify that rollback releases the writer.",
+      "maintainer": "unassigned",
+      "path": "knowledge/databases/sqlite-writer-contention.md",
+      "source_ids": [
+        "transactions",
+        "python-sqlite"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "databases",
+        "sqlite",
+        "transactions"
+      ],
+      "title": "Reproduce SQLite writer contention locally",
       "type": "How-to Guide"
     },
     {

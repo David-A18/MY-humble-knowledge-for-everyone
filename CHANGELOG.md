@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added an isolated Collector delivery, backend retry/expiry and gateway recovery lab with pinned images and CI. Corrected its repository-root command paths.
 
+- Added a tested two-connection SQLite writer contention example.
+
 - Added a tested SQLite query-plan comparison with a composite index.
 
 - Added a verified SQLite foreign key enforcement example.
