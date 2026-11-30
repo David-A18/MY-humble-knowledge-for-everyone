@@ -10,6 +10,7 @@ Database and data-platform knowledge for modeling, operations, reliability, perf
 
 | Section | Focus |
 | --- | --- |
+| [SQLite writer contention](sqlite-writer-contention.md) | Reproduce SQLITE_BUSY and verify rollback releases the writer. |
 | [SQLite query plans](sqlite-query-plans.md) | Compare a query plan before and after a composite index. |
 | [SQLite foreign key enforcement](sqlite-foreign-keys.md) | Verify connection settings, reject an orphan row, and check stored data. |
 | [Kafka](kafka/index.md) | Event streaming concepts, topic design, operations, and AWS integration. |
