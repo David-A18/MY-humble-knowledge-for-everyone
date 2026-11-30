@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 308,
+  "concept_count": 309,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -1998,6 +1998,25 @@
         "sql"
       ],
       "title": "Verify foreign key enforcement in SQLite",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Check how a composite index changes a filtered and sorted query in SQLite.",
+      "maintainer": "unassigned",
+      "path": "knowledge/databases/sqlite-query-plans.md",
+      "source_ids": [
+        "query-plan",
+        "planner"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "databases",
+        "sqlite",
+        "indexes"
+      ],
+      "title": "Read a SQLite query plan before and after an index",
       "type": "How-to Guide"
     },
     {
