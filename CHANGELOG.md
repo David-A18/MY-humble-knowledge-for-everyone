@@ -177,6 +177,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Clarified Kubernetes rollout previews, revision-aware waits, and rollback boundaries with official sources.
+
 - Clarified reset and cleanup boundaries in the Git issue-solving guide with official citations.
 
 - Added official Git citations and a verified staged-versus-working-tree example to Daily Git commands.
