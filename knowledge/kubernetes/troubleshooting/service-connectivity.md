@@ -18,7 +18,7 @@ sources:
   resource: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
 - id: endpoint-slices
   title: EndpointSlices
-  resource: https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/
+  resource: https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions
 - id: network-policies
   title: Network Policies
   resource: https://kubernetes.io/docs/concepts/services-networking/network-policies/
@@ -40,7 +40,20 @@ kubectl get endpointslices.discovery.k8s.io -n <namespace> -l kubernetes.io/serv
 
 What it does: compares the Service's selector, `port`, `targetPort`, and protocol with selected Pods and the published endpoint ports. A named `targetPort` must resolve to the intended named container port. A declared `containerPort` does not start a listener.[^debug-service]
 
-Inspect every matching EndpointSlice; a Service can have several, including separate address families. Check endpoint addresses, target references, `ready`, `serving`, and `terminating`. Ordinarily non-ready endpoints do not receive regular traffic, but `publishNotReadyAddresses` changes readiness publication. Selectorless Services require a separately managed endpoint path.[^endpoint-slices]
+Inspect every matching EndpointSlice; a Service can have several, including separate address families. Check endpoint addresses, target references, `ready`, `serving`, and `terminating`. Selectorless Services require a separately managed endpoint path.[^endpoint-slices]
+
+For Pod-backed endpoints, `serving` reflects the Pod's Ready condition.
+`terminating` becomes true when deletion starts. Normally `ready` reflects
+an endpoint that is serving and has not begun termination. When the Service
+sets `spec.publishNotReadyAddresses: true`, `ready` is published as true
+regardless of Pod readiness. Check the Pod's Ready condition before treating
+that EndpointSlice value as evidence that the application is ready.[^endpoint-slices]
+
+During a rollout, Service proxies normally skip terminating endpoints.
+If every available endpoint is terminating, a proxy may still use an
+endpoint marked both `serving` and `terminating`. Compare the conditions
+across all slices before concluding that a terminating Pod has stopped
+receiving Service traffic.[^endpoint-slices]
 
 ## Compare the same request at two layers
 
@@ -79,5 +92,5 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 - [Back to Kubernetes](../index.md)
 
 [^debug-service]: [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
-[^endpoint-slices]: [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/)
+[^endpoint-slices]: [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions)
 [^network-policies]: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
