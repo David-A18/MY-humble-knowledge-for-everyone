@@ -6,6 +6,13 @@ tags: [kubernetes, advanced-commands]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: apply
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/
+    title: kubectl apply
+  - id: dry-run
+    resource: https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run
+    title: Kubernetes API dry-run semantics
 ---
 
 # Kubernetes advanced commands
@@ -43,7 +50,7 @@ What it does: prints each pod name and the node where it is scheduled.
 
 | Task | Command | When to use it |
 | --- | --- | --- |
-| Client dry run | `kubectl apply -f <file> --dry-run=client` | Validate local command construction. |
+| Client dry run | `kubectl apply -f <file> --dry-run=client` | Preview the object without sending the apply request.[^apply] |
 | Server dry run | `kubectl apply -f <file> --dry-run=server` | Ask the API server to validate without persisting. |
 | Server-side apply | `kubectl apply --server-side -f <file>` | Let the API server track field ownership. |
 | Force field conflicts | `kubectl apply --server-side --force-conflicts -f <file>` | Take ownership during controlled migrations. |
@@ -54,7 +61,16 @@ What it does: prints each pod name and the node where it is scheduled.
 kubectl apply -f k8s/deployment.yaml --dry-run=server
 ```
 
-What it does: sends the object to the API server for validation without creating or updating it.
+What it does: sends an apply request that goes through server-side validation
+and admission without persisting the object. The caller still needs normal
+authorization for the operation. An admission webhook that cannot safely
+handle dry-run requests can cause the request to fail.[^dry-run]
+
+Use the same namespace and apply mode as the intended deployment when
+previewing it. If the real command uses `--server-side`, keep that flag for
+the preview alongside `--dry-run=server`. A successful preview exercises
+request handling. A rollout check after applying separately tests whether the
+workload becomes ready.[^apply][^dry-run]
 
 ### Use server-side apply
 
@@ -145,3 +161,6 @@ What it does: asks the API server whether the current identity can update Deploy
 - [Back to Kubernetes commands](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^apply]: [kubectl apply](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/)
+[^dry-run]: [Kubernetes API dry-run semantics](https://kubernetes.io/docs/reference/using-api/api-concepts/#dry-run)
