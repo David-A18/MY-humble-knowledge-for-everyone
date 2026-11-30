@@ -1,5 +1,9 @@
 # November 2026
 
+## Week of 30 November 2026
+
+- [Claude Code flags an upcoming marketplace update default](claude-code-managed-marketplace-updates.md) - Review automatic updates in managed marketplace entries.
+
 ## Week of 23 November 2026
 
 - [Amazon API Gateway REST APIs add JWT authorizers](api-gateway-rest-jwt-authorizers.md) - Check issuer, audience, and method scopes before changing authorization.
