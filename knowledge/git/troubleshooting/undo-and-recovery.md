@@ -31,6 +31,9 @@ sources:
   - id: pro-git-undoing-things
     resource: https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things
     title: Pro Git - Undoing Things
+  - id: git-branch
+    resource: https://git-scm.com/docs/git-branch
+    title: git branch documentation
 stale_after: 2026-12-21
 ---
 
@@ -204,6 +207,29 @@ What it does: creates a named branch at the recovered commit so normal cleanup d
 
 If you cannot find it: check the branch-specific reflog with `git reflog show <branch>`. Reflog is local to the repository and is not a remote backup; another clone may not have the same entries.
 
+### Recover a deleted local branch
+
+If the deletion message is still in your terminal, look for the old tip's
+commit ID there first. Git deletes the branch's own reflog along with the
+branch. If you previously checked it out, try `git reflog show HEAD` in
+the clone and worktree where you worked on it. Look for the commit just
+before you switched away and inspect its message before using it. The
+candidate may be older than the final tip if the branch moved later.[^git-branch][^git-reflog]
+
+```bash
+git branch recovery/topic abc1234
+git log -1 --oneline recovery/topic
+```
+
+What it does: use the recovered commit ID in place of `abc1234` to create
+a new branch without switching your checkout. The log should show the
+commit you selected. If the branch name is already in use, choose an
+unused name.[^git-branch]
+
+Git 2.55.0 on Windows reproduced this path in a temporary repository.
+The deleted branch's reflog was gone, its last commit was still visible
+in the HEAD reflog, and the recovery branch resolved to that commit.
+
 ### Preview and remove untracked files
 
 > [!WARNING]
@@ -269,3 +295,4 @@ Expected result: `git status --short` no longer lists the removed untracked path
 [^git-reflog]: Official Git reflog documentation, source record `git-reflog`.
 [^git-clean]: Official Git clean documentation, source record `git-clean`.
 [^pro-git-undoing-things]: Pro Git "Undoing Things", source record `pro-git-undoing-things`.
+[^git-branch]: [git branch documentation](https://git-scm.com/docs/git-branch)
