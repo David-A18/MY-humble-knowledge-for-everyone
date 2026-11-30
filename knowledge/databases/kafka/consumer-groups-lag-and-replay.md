@@ -6,6 +6,10 @@ tags: [databases, kafka, consumer-groups-lag-and-replay]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: consumer-api
+    resource: https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html
+    title: Apache Kafka 4.4 consumer API
 ---
 
 # Kafka consumer groups, lag, and replay
@@ -44,7 +48,7 @@ Within one group, a partition is assigned to one active consumer at a time. Diff
 ## How it works
 
 1. A consumer subscribes to one or more topics with a `group.id`.
-2. The group coordinator assigns partitions to active group members.
+2. The group protocol coordinates partition assignments among active members.[^consumer-api]
 3. Consumers poll records from their assigned partitions.
 4. The application processes the records.
 5. The group commits offsets after the chosen safety point.
@@ -66,7 +70,12 @@ Rebalancing is normal, but repeated rebalancing reduces useful processing time a
 
 ## Offset commits
 
-Offsets are progress markers for a group and partition.
+Kafka tracks the consumer's current position separately from the group's
+committed position. Polling can advance the current position before
+processing finishes. Commit the position where processing should resume
+after a restart. With asynchronous processing, a later record can finish
+before an earlier one on the same partition. Wait until the earlier work
+finishes before committing past it.[^consumer-api]
 
 | Commit style | Use when | Risk |
 | --- | --- | --- |
@@ -93,7 +102,11 @@ GROUP              TOPIC      PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG
 payment-service-v1 orders.v1  0          18423           18510           87
 ```
 
-What it means: partition `0` has 87 records available that this consumer group has not committed yet.
+What it means: the log-end offset is 87 positions ahead of the committed
+offset on partition `0`. Offsets can have gaps, for example in compacted
+topics, so treat lag as an offset distance. Use application throughput or
+processing-time metrics when you need to estimate how long the consumer
+will take to catch up.[^consumer-api]
 
 ## Lag diagnosis
 
@@ -172,3 +185,5 @@ For long processing, tune consumer poll settings and probes together. A consumer
 - [Back to Kafka](index.md)
 - [Back to databases index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^consumer-api]: [Apache Kafka 4.4 consumer API](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
