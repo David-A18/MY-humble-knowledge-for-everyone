@@ -18,6 +18,9 @@ sources:
 - id: deployment-api
   title: Deployment API
   resource: https://kubernetes.io/docs/reference/kubernetes-api/apps/deployment-v1/
+- id: rollout-status
+  title: kubectl rollout status reference
+  resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
 ---
 
 # Deployment rollout stalls
@@ -47,6 +50,23 @@ What it does: checks observed rollout progress, controller conditions, retained 
 | Ready but not yet available | `minReadySeconds`, readiness stability, and desired replica counts. |
 
 Read the Deployment's actual strategy. `maxSurge` can require temporary extra capacity; `maxUnavailable` constrains availability during an update. Quota can reject the extra Pod before scheduling begins. A paused Deployment requires a deliberate resume decision. Do not simply increase the progress deadline to hide persistent failures.
+
+## Watch the revision you intend to verify
+
+By default, `kubectl rollout status` follows the latest rollout. If another
+release starts while you are watching, the command follows the newer
+revision. If you need evidence for a specific release, find its revision in
+rollout history and match its Pod template to the change under review.
+Then pin that revision.[^deployments][^rollout-status]
+
+```bash
+kubectl rollout status deployment/example -n app --revision=12 --timeout=120s
+```
+
+What it does: waits for revision 12. If a newer revision supersedes it,
+the command stops rather than reporting success for the newer release.
+The timeout bounds the local wait. For a single status check, add
+`--watch=false`.[^rollout-status]
 
 ## Choose a correction or rollback
 
@@ -82,3 +102,4 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 
 [^deployments]: [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 [^deployment-api]: [Deployment API](https://kubernetes.io/docs/reference/kubernetes-api/apps/deployment-v1/)
+[^rollout-status]: [kubectl rollout status reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/)

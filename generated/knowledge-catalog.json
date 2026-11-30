@@ -4672,7 +4672,8 @@
       "path": "knowledge/kubernetes/troubleshooting/rollout-stalls.md",
       "source_ids": [
         "deployments",
-        "deployment-api"
+        "deployment-api",
+        "rollout-status"
       ],
       "stale_after": null,
       "status": "draft",

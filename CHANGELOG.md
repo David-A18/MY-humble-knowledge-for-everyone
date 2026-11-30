@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Documented how to pin rollout status to a specific Kubernetes Deployment revision.
+
 - Added Kubernetes troubleshooting guidance for distinguishing node-pressure evictions from container restarts.
 
 - Added a tested guide to inspecting, resolving, and aborting a conflicted Git merge.
