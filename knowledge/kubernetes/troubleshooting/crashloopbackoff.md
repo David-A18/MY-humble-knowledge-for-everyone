@@ -18,6 +18,9 @@ sources:
 - id: probes
   title: Liveness, Readiness, and Startup Probes
   resource: https://kubernetes.io/docs/concepts/workloads/pods/probes/
+- id: node-pressure
+  title: Kubernetes node-pressure eviction
+  resource: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
 ---
 
 # CrashLoopBackOff
@@ -51,6 +54,29 @@ Readiness failures make the Pod unavailable for ordinary Service traffic; they d
 
 For example, a healthy application needing 90 seconds to initialize can repeatedly die if its liveness check kills it first. Measure startup, then choose an appropriate startup-probe budget. Increasing every timeout can conceal a deadlock; a permanently unavailable dependency should not automatically make every replica restart together.
 
+## Distinguish an eviction from a container restart
+
+If the old Pod is still available, inspect its status and the node it was
+assigned to. Replace the sample names with those from your workload.
+
+```bash
+kubectl describe pod app-pod -n app-namespace
+kubectl describe node worker-node
+```
+
+What it does: shows the Pod reason and message alongside node conditions
+and events. A kubelet node-pressure eviction ends the Pod and sets its phase
+to `Failed`. If the Pod has an owning controller, you may see a replacement
+Pod. An `OOMKilled` entry under a container's last state records a container
+termination. Check the container's memory limit and usage alongside node
+evidence because a node-level OOM can also kill a container.[^node-pressure]
+
+For an eviction, start with the resource named in the Pod message. Compare
+the eviction time with available node telemetry and events. Current node
+conditions may have recovered by the time you inspect them. If the pressure
+was storage-related, determine which filesystem triggered the eviction
+before changing workload storage settings.[^node-pressure]
+
 ## Recover and verify
 
 Capture the failing image, workload revision, and redacted error first. Update the Deployment/StatefulSet or its GitOps source, rather than editing an ephemeral Pod. If considering rollback, use the [rollout guide](rollout-stalls.md) to check revision and data compatibility before changing state.
@@ -70,3 +96,4 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 
 [^pod-lifecycle]: [Pod Lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
 [^probes]: [Liveness, Readiness, and Startup Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
+[^node-pressure]: [Kubernetes node-pressure eviction](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)

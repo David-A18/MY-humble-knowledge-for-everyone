@@ -4527,7 +4527,8 @@
       "path": "knowledge/kubernetes/troubleshooting/crashloopbackoff.md",
       "source_ids": [
         "pod-lifecycle",
-        "probes"
+        "probes",
+        "node-pressure"
       ],
       "stale_after": null,
       "status": "draft",
