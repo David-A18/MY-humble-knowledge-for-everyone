@@ -1,5 +1,9 @@
 # Section quality progress
 
+## Collector delivery and failure lab
+
+Reviewed official OTLP, Collector configuration and versioned 0.139.0 exporter sources on 2026-11-30. Replaced the manual backend-failure suggestion with a private-kind runner that checks named downstream spans, reconnect-before-expiry, retry exhaustion, gateway outage/restart and cleanup. Fixed the command working directory. The three mocked sender contracts pass locally. Twenty-one of twenty-three required local checks pass: the existing POSIX executable-bit fixture fails on Windows, and the live GitHub label check still reports missing dependencies and moderation-review labels. Hosted runtime validation is pending for this revision. No concept was promoted from draft.
+
 ## Catalog source coverage snapshot
 
 Compared published commits `f40a85a` and `ae7a845`. The catalog grew from

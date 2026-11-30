@@ -1,7 +1,7 @@
 ---
 type: Tutorial
 title: OpenTelemetry Collector delivery and failure lab
-description: Send a synthetic span through a pinned gateway and observe failure.
+description: Observe downstream span delivery, bounded retries, data loss, and gateway recovery.
 tags:
 - kubernetes
 - observability
@@ -18,60 +18,177 @@ sources:
 - id: otlp
   resource: https://opentelemetry.io/docs/specs/otlp/
   title: OTLP
+- id: exporter-helper
+  resource: https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/exporter/exporterhelper/README.md
+  title: Collector 0.139.0 exporter queue and retry configuration
+- id: http-exporter
+  resource: https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/exporter/otlphttpexporter/README.md
+  title: Collector 0.139.0 OTLP HTTP exporter
+- id: debug-exporter
+  resource: https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/exporter/debugexporter/README.md
+  title: Collector 0.139.0 debug exporter
+- id: http-client
+  resource: https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/config/confighttp/README.md
+  title: Collector 0.139.0 HTTP client configuration
+- id: kubectl-forward
+  resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/
+  title: kubectl port-forward
+- id: service-endpoints
+  resource: https://kubernetes.io/docs/concepts/services-networking/service/#endpointslices
+  title: Kubernetes Service endpoints
 ---
 
 # OpenTelemetry Collector delivery and failure lab
 
-## Purpose
+A Collector can accept a span before it reaches the next server. This lab follows
+one synthetic request through a gateway to a second Collector, disconnects that
+destination, and checks both recovery and data loss.[^otlp][^resiliency]
 
-Send a synthetic span through a pinned gateway and observe failure.
-
-Sources reviewed: 2026-10-29. See the [validation record](../../../governance/archive/knowledge-base-audit.md) for executed checks and unexecuted runtime labs.
-
-## Prerequisites
-
-Use a disposable Kubernetes cluster, kubectl, and Python 3.13. The fixture pins `otel/opentelemetry-collector-contrib:0.139.0`, a historical lab baseline rather than the newest-release recommendation. Runtime execution is recorded in the validation report.[^collector-configuration][^resiliency][^otlp]
-
-## Deploy
-
-```bash
-kubectl create namespace telemetry-lab
-kubectl apply -n telemetry-lab -f examples/kubernetes/observability/collector.yaml
-kubectl rollout status deployment/collector -n telemetry-lab --timeout=120s
-kubectl port-forward -n telemetry-lab service/collector 4318:4318
+```text
+Python sender -> gateway receiver -> batch -> memory queue -> OTLP HTTP
+                                                           -> backend -> debug log
 ```
 
-What it does: starts an OTLP/HTTP gateway with memory limiting, batching, and debug export. Run from this series directory; port-forwarding remains in the foreground.
+What it does: separates receiver acceptance from observable downstream delivery.
+The backend is a diagnostic sink that prints spans; it provides no durable trace
+storage.[^collector-configuration][^debug-exporter]
+
+## Run the disposable lab
+
+Use Python 3.13, Docker, kind 0.30.0 and kubectl 1.34.1. Run all commands from the
+**repository root**. The runner creates its own cluster name, kubeconfig and
+explicit context. It does not use your active cluster. The fixed Kubernetes and
+Collector images are in [lab versions](../../../examples/kubernetes/observability/lab-versions.json).
+
+For Linux amd64, install the checksum-pinned tools into a new, empty directory:
+
+```bash
+python examples/kubernetes/applications-and-tools/manifest-validation/install-tools.py --directory /tmp/kb-collector-tools --versions examples/kubernetes/observability/lab-versions.json
+export PATH="/tmp/kb-collector-tools:$PATH"
+python examples/kubernetes/observability/test-sender.py
+python examples/kubernetes/observability/validate-lab.py --report /tmp/collector-report.json
+```
+
+What it does: installs only kind and kubectl, checks the sender against mocked
+responses, then exercises real Collectors in a disposable kind cluster. Choose
+another empty tool directory if that path exists. The mocks establish the sender
+contract; the runtime report establishes delivery and failure observations.
+Expect `status: passed` and ten true checks, including cleanup.
+
+## Follow each failure
+
+The gateway uses a memory limiter and a one-second batch processor. Its OTLP HTTP
+exporter appends `/v1/traces` to the backend base URL. The configured queue holds
+at most ten requests, with one consumer; each export attempt has a two-second
+timeout and a thirty-second retry budget. Those are deliberately small teaching
+values. They are not production sizing recommendations.[^collector-configuration][^http-exporter][^exporter-helper]
+
+| Step | Observed result required by the runner |
+| --- | --- |
+| Healthy pipeline | Sender accepts the response; the backend log contains that span's unique name. |
+| Backend Service disconnected | No ready backend endpoints; receiver accepts a new span; gateway logs an actual export retry; backend has no matching span. |
+| Reconnect within retry budget | The previously accepted span appears in the backend log without a second send. |
+| Disconnect beyond retry budget | Gateway logs a data drop; backend has no matching span. |
+| Reconnect after expiry | A fresh span arrives; the dropped marker stays absent during the bounded observation. |
+| Gateway scaled to zero | Its Pod is deleted and the sender fails through the old forwarding connection. |
+| Gateway restored | New forwarding session; a fresh span reaches the backend. |
+| Cleanup | Namespace, kind cluster and labeled node containers are gone. |
+
+The backend outage changes its Service selector and waits for EndpointSlices to
+have no ready endpoint. It preserves the backend Pod so its logs remain
+available. HTTP keep-alives are disabled in this fixture so an existing
+connection cannot bypass that disconnection.[^service-endpoints][^http-client]
+
+A successful OTLP response acknowledges this receiver's acceptance. It does not
+prove storage at the final destination. Check `partialSuccess.rejectedSpans` as
+well as HTTP status; the sender rejects nonzero rejected counts and does not
+retry. The runtime test also waits for the named span at the backend.[^otlp]
+
+## Inspect it manually
+
+Use only a separate disposable cluster and verify your context first. The
+commands below use that selected context and create a dedicated namespace.
+
+```bash
+kubectl config current-context
+kubectl create namespace telemetry-lab
+kubectl apply -n telemetry-lab -f examples/kubernetes/observability/backend.yaml
+kubectl apply -n telemetry-lab -f examples/kubernetes/observability/collector.yaml
+kubectl rollout status deployment/backend -n telemetry-lab --timeout=180s
+kubectl rollout status deployment/collector -n telemetry-lab --timeout=180s
+kubectl port-forward -n telemetry-lab service/collector 4318:4318 --address=127.0.0.1
+```
+
+What it does: creates both Collectors and forwards local port 4318 to the gateway.
+Keep forwarding in the foreground. In another terminal at the repository root:
 
 ```bash
 python examples/kubernetes/observability/send-span.py
-kubectl logs -n telemetry-lab deployment/collector --since=2m
+kubectl logs -n telemetry-lab deployment/backend
+kubectl logs -n telemetry-lab deployment/collector
 ```
 
-What it does: sends `kb-lab-request` to `/v1/traces` and checks output. Expect HTTP success and the named span after the batch interval. Use only synthetic values because debug export prints data.
+What it does: sends `kb-lab-request`, then inspects downstream output and gateway
+diagnostics. Expect the span name in the **backend** log after batching. If a
+selected Pod stops, restart port-forwarding after its replacement is ready.
+Forwarding alone is not a delivery test.[^kubectl-forward][^debug-exporter]
 
-## Failure checks
+## Troubleshooting and security
 
-Stop forwarding and rerun the sender: it must exit nonzero with a connection error. Restart and confirm recovery. For a Collector outage, scale its dedicated Deployment to zero, observe failure, restore one replica, wait for readiness, and retry.
+| Symptom | Check or recovery |
+| --- | --- |
+| Image pull or rollout timeout | Inspect Pod events and registry access; preserve the digest pin. |
+| Sender accepted, no backend span | Inspect gateway retry/drop logs, backend readiness, Service selector and EndpointSlices. |
+| Failure test delivers immediately | Keep `disable_keep_alives: true`; verify the selector and ready endpoints before sending. |
+| Sender connection refused | Check forwarding and gateway readiness; recreate forwarding after a Pod replacement. |
+| Retry expires before reconnection | Repeat with the automated runner; do not describe an expired span as buffered recovery. |
 
-For backend failure, replace debug export in a temporary configuration with a supported OTLP exporter pointed at a controlled unavailable backend. Configure bounded queue/retry behavior and inspect failures and drops. Receiver HTTP success can precede export failure and does not prove durable delivery.
+Use only synthetic data. Detailed debug logs expose span contents. This fixture
+has plaintext receivers and no authentication or persistent queue. Treat it as
+an isolated diagnostic setup; production requires a separate security and
+capacity design.[^debug-exporter][^collector-configuration][^resiliency]
 
-## Security and cleanup
+Stop manual forwarding, verify context again, then delete **only the lab
+namespace you created**:
 
-The receiver binds to the Pod network so its Service can reach it. Add access restrictions and TLS/authentication before production. It is a diagnostic fixture without durable storage.
+```bash
+kubectl delete namespace telemetry-lab --timeout=120s
+```
 
-> [!WARNING]
-> Stop forwarding, verify context, then delete only `telemetry-lab`. Its queued/in-memory data is disposable.
+What it does: removes the manual fixture and its in-memory data. The automated
+runner performs cleanup in a `finally` block and verifies no cluster node
+containers remain. Retain its report before removing your temporary tools and
+report files.
+
+## Evidence and limits
+
+Official configuration, OTLP and resiliency sources reviewed on 2026-11-30,
+including the Collector 0.139.0 exporter references. That historical teaching
+baseline is pinned by image digest; it is not a newest-release recommendation.
+The runtime uses Kubernetes 1.34.0, kind 0.30.0 and kubectl 1.34.1.
+The [workflow](../../../.github/workflows/collector-delivery-lab.yml) records
+revision-specific runtime results. Runtime publication evidence is pending for
+this revision.
+
+The test follows traces only. It observes debug output and a bounded absence
+window, without proving durable storage or exactly-once delivery. Queue overflow,
+loss across an abrupt gateway crash, persistent-queue replay, metrics/logs, TLS,
+authentication, load and production capacity remain untested. An in-memory queue
+cannot preserve data across process loss.[^resiliency][^exporter-helper]
 
 ## Related links
 
-- [Collector configuration](https://opentelemetry.io/docs/collector/configuration/)
-- [Resiliency](https://opentelemetry.io/docs/collector/resiliency/)
-- [OTLP](https://opentelemetry.io/docs/specs/otlp/)
-- [Back to parent index](index.md)
-- [Back to major area](../index.md)
-- [Back to root index](../../../README.md)
+- [Runnable lab files](../../../examples/kubernetes/observability/README.md)
+- [Telemetry collection and aggregation](telemetry-aggregation.md)
+- [Back to parent index](index.md) | [Back to Kubernetes](../index.md)
+- [Back to knowledge home](../../index.md)
 
 [^collector-configuration]: [Collector configuration](https://opentelemetry.io/docs/collector/configuration/).
-[^resiliency]: [Resiliency](https://opentelemetry.io/docs/collector/resiliency/).
-[^otlp]: [OTLP](https://opentelemetry.io/docs/specs/otlp/).
+[^resiliency]: [Collector resiliency](https://opentelemetry.io/docs/collector/resiliency/).
+[^otlp]: [OTLP specification](https://opentelemetry.io/docs/specs/otlp/).
+[^exporter-helper]: [Collector 0.139.0 exporter queues and retries](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/exporter/exporterhelper/README.md).
+[^http-exporter]: [Collector 0.139.0 OTLP HTTP exporter](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/exporter/otlphttpexporter/README.md).
+[^debug-exporter]: [Collector 0.139.0 debug exporter](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/exporter/debugexporter/README.md).
+[^http-client]: [Collector 0.139.0 HTTP client settings](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/config/confighttp/README.md).
+[^kubectl-forward]: [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
+[^service-endpoints]: [Service EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/service/#endpointslices).
