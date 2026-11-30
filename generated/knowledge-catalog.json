@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 313,
+  "concept_count": 314,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -2867,6 +2867,26 @@
       ],
       "title": "Git productivity tricks",
       "type": "Reference"
+    },
+    {
+      "audience": "Developers troubleshooting Git pushes",
+      "description": "Compare local and remote branch history before retrying a push.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/troubleshooting/diagnose-rejected-push.md",
+      "source_ids": [
+        "push",
+        "fetch",
+        "log"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "troubleshooting",
+        "push"
+      ],
+      "title": "Diagnose a rejected Git push",
+      "type": "Troubleshooting Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
