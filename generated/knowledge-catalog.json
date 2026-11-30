@@ -1804,7 +1804,8 @@
       "maintainer": "unassigned",
       "path": "knowledge/databases/kafka/consumer-groups-lag-and-replay.md",
       "source_ids": [
-        "consumer-api"
+        "consumer-api",
+        "group-operations"
       ],
       "stale_after": null,
       "status": "draft",
