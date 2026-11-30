@@ -103,7 +103,7 @@ def main():
             slices = json.loads(kube("get", "endpointslices", "-n", "telemetry-lab", "-l",
                                      "kubernetes.io/service-name=backend", "-o", "json"))["items"]
             return any(e.get("conditions", {}).get("ready") is True
-                       for item in slices for e in item.get("endpoints", []))
+                       for item in slices for e in (item.get("endpoints") or []))
 
         def backend_available(available):
             selector = "backend" if available else "intentionally-unavailable"
