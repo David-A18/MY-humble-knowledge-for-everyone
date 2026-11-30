@@ -19,6 +19,9 @@ sources:
   - id: deployment
     resource: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
     title: Kubernetes Deployment controller
+  - id: resource-metrics
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/
+    title: kubectl top reference
 ---
 
 # Kubernetes command workflows
@@ -132,8 +135,13 @@ kubectl describe node <node-name>
 
 What it does: checks live CPU/memory metrics, pod scheduling details, and node pressure or capacity signals.
 
-> [!NOTE]
-> `kubectl top` requires the metrics API, usually provided by Metrics Server or a managed platform integration.
+`kubectl top` needs the resource Metrics API, typically served by Metrics
+Server. If the command reports that the API is unavailable, check the
+cluster's metrics service before interpreting the absence of a reading.
+When it succeeds, use the output as a recent CPU and memory sample. The
+values are designed for autoscaling and can differ from operating-system
+tools. To investigate an earlier restart or eviction, correlate the Pod
+and node details with historical monitoring if available.[^resource-metrics]
 
 ## Official documentation
 
@@ -153,3 +161,5 @@ What it does: checks live CPU/memory metrics, pod scheduling details, and node p
 [^status]: [kubectl rollout status](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/)
 [^undo]: [kubectl rollout undo](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/)
 [^deployment]: [Kubernetes Deployment controller](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+
+[^resource-metrics]: [kubectl top reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/)

@@ -3917,7 +3917,8 @@
         "preview",
         "status",
         "undo",
-        "deployment"
+        "deployment",
+        "resource-metrics"
       ],
       "stale_after": null,
       "status": "draft",
