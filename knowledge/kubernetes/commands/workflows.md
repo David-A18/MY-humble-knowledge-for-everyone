@@ -6,6 +6,19 @@ tags: [kubernetes, workflows]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: preview
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/
+    title: kubectl diff
+  - id: status
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
+    title: kubectl rollout status
+  - id: undo
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/
+    title: kubectl rollout undo
+  - id: deployment
+    resource: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+    title: Kubernetes Deployment controller
 ---
 
 # Kubernetes command workflows
@@ -39,33 +52,53 @@ Use this for manifest-based changes when the repository or pipeline is the sourc
 
 ```bash
 kubectl config current-context
-kubectl diff -f k8s/
-kubectl apply -f k8s/
-kubectl rollout status deployment/web -n app
+kubectl diff -n app -f k8s/
+```
+
+Review the preview before applying. Exit code 0 means no differences, 1
+means changes are present, and a higher code signals an error.[^preview]
+
+```bash
+kubectl apply -n app -f k8s/
+kubectl rollout status deployment/web -n app --timeout=2m
 kubectl get pods -n app -l app.kubernetes.io/name=web -o wide
 ```
 
-What it does: confirms the cluster, previews changes, applies manifests, waits for the rollout, and verifies pod placement and status.
+The bounded wait reports rollout progress. If another rollout starts, the
+default watch follows the latest revision. In a pipeline that knows which
+revision it deployed, pass `--revision=N` with that number so a newer rollout
+interrupts the watch.[^status]
 
 > [!IMPORTANT]
 > In EKS, also confirm the AWS identity behind your kubeconfig with `aws sts get-caller-identity` when access depends on assumed roles.
 
 ## Roll back a failed deployment
 
-Use this when a Deployment rollout is failing and the previous revision is known to be safer.
+Inspect the failure and pick a known-good revision before changing the live
+Deployment.[^deployment][^undo]
 
 ```bash
-kubectl rollout status deployment/web -n app
+kubectl rollout status deployment/web -n app --timeout=2m
+kubectl describe deployment/web -n app
 kubectl rollout history deployment/web -n app
-kubectl rollout undo deployment/web -n app
-kubectl rollout status deployment/web -n app
-kubectl logs deployment/web -n app --tail=100
 ```
 
-What it does: confirms the failed rollout, checks history, reverts to the previous revision, waits for completion, and checks logs.
+A client watch timeout means the wait ended. In the Deployment conditions,
+`ProgressDeadlineExceeded` means the controller reported stalled progress.
+Check events for the cause before deciding whether to roll back.[^status][^deployment]
 
 > [!WARNING]
-> Rollback is a live production change. Capture the failing image tag, revision, and error symptoms before reverting when incident time allows.
+> Rollback changes the live Pod template. Confirm the target revision and
+> reconcile any Git-managed desired state so it agrees with the recovery.
+> Deployment rollback does not undo other objects or data changes.[^deployment][^undo]
+
+If revision 3 is the known-good target, use the following commands. Replace
+`3` with the revision verified in your cluster.[^undo]
+
+```bash
+kubectl rollout undo deployment/web -n app --to-revision=3
+kubectl rollout status deployment/web -n app --timeout=2m
+```
 
 ## Debug service reachability
 
@@ -115,3 +148,8 @@ What it does: checks live CPU/memory metrics, pod scheduling details, and node p
 - [Back to Kubernetes commands](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^preview]: [kubectl diff](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/)
+[^status]: [kubectl rollout status](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/)
+[^undo]: [kubectl rollout undo](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/)
+[^deployment]: [Kubernetes Deployment controller](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)

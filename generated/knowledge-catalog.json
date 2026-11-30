@@ -3755,7 +3755,12 @@
       "description": "Provide repeatable command sequences for common operational workflows: inspecting a workload, deploying safely, rolling back, debugging service reachability, and checking resource pressure.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/commands/workflows.md",
-      "source_ids": [],
+      "source_ids": [
+        "preview",
+        "status",
+        "undo",
+        "deployment"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
