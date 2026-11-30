@@ -10,6 +10,7 @@ Database and data-platform knowledge for modeling, operations, reliability, perf
 
 | Section | Focus |
 | --- | --- |
+| [SQLite query plans](sqlite-query-plans.md) | Compare a query plan before and after a composite index. |
 | [SQLite foreign key enforcement](sqlite-foreign-keys.md) | Verify connection settings, reject an orphan row, and check stored data. |
 | [Kafka](kafka/index.md) | Event streaming concepts, topic design, operations, and AWS integration. |
 | [MongoDB](mongodb/index.md) | Document modeling, indexes, replication, sharding, operations, and cloud choices. |
