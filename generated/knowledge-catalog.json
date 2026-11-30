@@ -1803,7 +1803,9 @@
       "description": "Use this guide to reason about Kafka consumer progress, scaling, lag, and safe replay.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/kafka/consumer-groups-lag-and-replay.md",
-      "source_ids": [],
+      "source_ids": [
+        "consumer-api"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
