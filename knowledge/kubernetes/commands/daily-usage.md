@@ -6,6 +6,10 @@ tags: [kubernetes, daily-usage]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: kubectl-logs
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+    title: Kubernetes kubectl logs reference
 ---
 
 # Kubernetes daily usage commands
@@ -70,10 +74,13 @@ What it does: lists pod status, adds placement details, then opens the detailed 
 ### Follow logs from a deployment
 
 ```bash
-kubectl logs -f deployment/web -n app --tail=100
+kubectl logs -f deployment/web -n app --all-pods=true --prefix --tail=100
 ```
 
-What it does: follows recent logs from pods selected by the `web` Deployment.
+What it does: follows logs from the selected Deployment pods and prefixes
+each line with its pod and container. The tail limit controls the initial
+lines per selected container. Use `-c` for a named container, or query a
+specific pod with `--previous` to inspect its previous container instance.[^kubectl-logs]
 
 ### Check recent namespace events
 
@@ -122,3 +129,5 @@ What it does: maps `localhost:8080` on your machine to port `80` on the Kubernet
 - [Back to Kubernetes commands](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^kubectl-logs]: [Kubernetes kubectl logs reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/)

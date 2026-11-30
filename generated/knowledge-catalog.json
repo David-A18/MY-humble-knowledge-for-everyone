@@ -3671,7 +3671,9 @@
       "description": "Collect the kubectl commands used most often during daily Kubernetes and EKS work: checking context, inspecting resources, reading logs, entering containers, and temporarily forwarding traffic.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/commands/daily-usage.md",
-      "source_ids": [],
+      "source_ids": [
+        "kubectl-logs"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
