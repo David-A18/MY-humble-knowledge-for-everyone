@@ -189,6 +189,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- Added a source-linked status check to the Claude Code marketplace brief.
+
 - Explained how archived S3 versions affect recovery and download timing.
 
 - Added a source-linked PostgreSQL and MongoDB order-model comparison.
