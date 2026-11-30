@@ -16,6 +16,9 @@ sources:
   - id: download
     resource: https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html
     title: AWS CLI get-object
+  - id: archive-restore
+    resource: https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html
+    title: Amazon S3 archived object recovery
 ---
 
 # Recover an earlier S3 object version to a local file
@@ -56,6 +59,23 @@ or the application's expected file format. If no suitable version appears,
 check backups or replicas and their retention. Verify those copies before
 changing the live key.[^versions][^download]
 
+## If S3 reports an archived version
+
+An archived version can appear in the listing while S3 still cannot return
+its bytes. If the download returns `InvalidObjectState`, check the storage
+class and archive status of the selected version. Follow the AWS restore
+procedure for that version before retrying the download.[^download][^archive-restore]
+
+For Glacier Flexible Retrieval and Deep Archive, the restore makes a
+temporary readable copy. For the Intelligent-Tiering archive tiers, the
+restore moves the object back to the Frequent Access tier. Check restore
+status before downloading. For a temporary copy, finish verification
+before the restore expires.[^archive-restore]
+
+Requesting an archive restore is a separate S3 operation and can incur
+charges. Check the applicable retrieval option and timing before
+requesting one.[^archive-restore]
+
 ## Related links
 
 - [AWS storage](index.md)
@@ -65,3 +85,4 @@ changing the live key.[^versions][^download]
 [^markers]: [Amazon S3 managing delete markers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ManagingDelMarkers.html)
 [^versions]: [AWS CLI list-object-versions](https://docs.aws.amazon.com/cli/latest/reference/s3api/list-object-versions.html)
 [^download]: [AWS CLI get-object](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object.html)
+[^archive-restore]: [Amazon S3 archived object recovery](https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects.html)
