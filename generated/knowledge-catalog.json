@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 315,
+  "concept_count": 316,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5254,6 +5254,27 @@
         "ruby"
       ],
       "title": "Ruby MCP SDK adds support for Agent Skills",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Skills CLI 1.9.1 restores remote skills from the commits recorded in the project lockfile during frozen sync.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/11/vercel-skills-frozen-sync.md",
+      "published": "2026-11-30",
+      "source_ids": [
+        "skills-release",
+        "frozen-sync"
+      ],
+      "stale_after": "2027-02-28",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "agent-skills",
+        "open-source"
+      ],
+      "title": "Vercel Skills fixes frozen sync to use locked commits",
       "type": "News Brief"
     },
     {
