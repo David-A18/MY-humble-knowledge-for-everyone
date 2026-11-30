@@ -57,7 +57,6 @@ What it does: applies the reviewed manifest directory. A label filter
 For workflows already using pruning, include the same pruning scope in
 the preview so it shows the proposed deletions.[^apply][^diff]
 
-
 ## Rollouts
 
 | Task | Command | When to use it |
