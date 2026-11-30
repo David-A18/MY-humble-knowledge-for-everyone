@@ -10,6 +10,9 @@ sources:
   - id: consumer-api
     resource: https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html
     title: Apache Kafka 4.4 consumer API
+  - id: group-operations
+    resource: https://kafka.apache.org/44/operations/basic-kafka-operations/
+    title: Apache Kafka 4.4 consumer group operations
 ---
 
 # Kafka consumer groups, lag, and replay
@@ -125,9 +128,9 @@ Replay means intentionally reading older retained records again. It is useful fo
 1. Confirm the records are still retained.
 2. Decide whether to reuse a group or create a new replay group.
 3. Confirm downstream operations are idempotent.
-4. Stop active consumers if resetting an existing group.
-5. Run a dry run.
-6. Execute the reset.
+4. Stop consumers in the target group and verify that it has no active members.
+5. For an existing group, record the current committed offsets by topic and partition.
+6. Preview the reset, review each target offset, then execute the scoped reset.[^group-operations]
 7. Monitor lag, errors, and downstream side effects.
 
 ### Dry-run offset reset
@@ -143,9 +146,17 @@ bin/kafka-consumer-groups.sh \
   --dry-run
 ```
 
-What it does: previews the offset change without applying it.
+What it does: previews the offset change without applying it. The earliest
+position is bounded by what Kafka still retains. Verify the group, topic,
+partitions, and proposed offsets before applying. If retention has removed
+the required records, recover them from an upstream source or archive.[^group-operations]
 
 ### Execute offset reset
+
+> [!WARNING]
+> Resetting changes the restart position for the selected group. Keep
+> consumers stopped until you verify the new positions. Replayed records can
+> repeat downstream side effects.[^group-operations]
 
 ```bash
 bin/kafka-consumer-groups.sh \
@@ -178,7 +189,7 @@ For long processing, tune consumer poll settings and probes together. A consumer
 ## Related links
 
 - Official documentation: [Apache Kafka consumer groups and offsets](https://kafka.apache.org/documentation/)
-- Official documentation: [Kafka basic operations](https://kafka.apache.org/42/operations/basic-kafka-operations/)
+- Official documentation: [Kafka basic operations](https://kafka.apache.org/44/operations/basic-kafka-operations/)
 - [Kafka fundamentals](fundamentals.md)
 - [Kafka operations](operations.md)
 - [Delivery guarantees and failure handling](delivery-guarantees-and-failure-handling.md)
@@ -187,3 +198,5 @@ For long processing, tune consumer poll settings and probes together. A consumer
 - [Back to root index](../../../README.md)
 
 [^consumer-api]: [Apache Kafka 4.4 consumer API](https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)
+
+[^group-operations]: [Apache Kafka 4.4 consumer group operations](https://kafka.apache.org/44/operations/basic-kafka-operations/)
