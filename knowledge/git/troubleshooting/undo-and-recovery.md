@@ -255,6 +255,7 @@ Expected result: `git status --short` no longer lists the removed untracked path
 - [git reflog documentation](https://git-scm.com/docs/git-reflog)
 - [git clean documentation](https://git-scm.com/docs/git-clean)
 - [Pro Git: Undoing Things](https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things)
+- [Recover commits from a detached HEAD](recover-detached-head.md)
 - [Solve Git issues](../commands/solve-issues.md)
 - [Back to Git troubleshooting](index.md)
 - [Back to Git index](../index.md)

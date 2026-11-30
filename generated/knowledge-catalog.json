@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 312,
+  "concept_count": 313,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -2886,6 +2886,27 @@
         "regression"
       ],
       "title": "Find the commit that introduced a regression with Git bisect",
+      "type": "Troubleshooting Guide"
+    },
+    {
+      "audience": "Developers recovering local Git commits",
+      "description": "Save commits made outside a branch, including after switching away.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/troubleshooting/recover-detached-head.md",
+      "source_ids": [
+        "detached-head",
+        "switch",
+        "branch",
+        "reflog"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "troubleshooting",
+        "recovery"
+      ],
+      "title": "Recover commits from a detached HEAD",
       "type": "Troubleshooting Guide"
     },
     {
