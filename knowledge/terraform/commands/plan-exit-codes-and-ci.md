@@ -20,6 +20,15 @@ sources:
 - id: tf-test-cli
   title: terraform test and cleanup
   resource: https://developer.hashicorp.com/terraform/cli/commands/test
+- id: tf-show
+  title: terraform show
+  resource: https://developer.hashicorp.com/terraform/cli/commands/show
+- id: tf-plan-json
+  title: Terraform JSON change representation
+  resource: https://developer.hashicorp.com/terraform/internals/json-format#change-representation
+- id: tf-apply
+  title: Terraform saved plan mode
+  resource: https://developer.hashicorp.com/terraform/cli/commands/apply#saved-plan-mode
 ---
 
 # Plan exit codes and CI boundaries
@@ -57,9 +66,25 @@ Expected behavior: an initial local-lab plan returns `2`, its post-apply no-op p
 
 Terraform test run blocks can execute `plan` or `apply`, and default to apply.[^tf-tests] A test stage using privileged credentials can create real resources; keep it scoped and verify cleanup. Terraform reports resources it could not destroy, which require follow-up rather than a green-looking log summary.[^tf-test-cli]
 
+## Flag deletions during plan review
+
+Use `terraform show reviewed.tfplan` for human review or
+`terraform show -json reviewed.tfplan` for a machine-readable check.
+Keep the binary plan and JSON in the protected planning environment.
+The JSON can expose sensitive values, so avoid sending it to build logs or
+posting it in a pull request.[^tf-show]
+
+For each entry in `resource_changes`, inspect `change.actions`. Flag any
+array containing `delete` for review. This catches a standalone deletion
+and both replacement orders, `["delete", "create"]` and
+`["create", "delete"]`. A check for an exact match of `["delete"]`
+would miss both replacements. When inspecting a proposed value, check
+`after_unknown` before interpreting a missing field in `after`. Terraform
+may only know that value during apply.[^tf-plan-json]
+
 ## Keep plan and apply connected
 
-Associate the plan with its source revision, inputs, dependency lock, state/workspace, and identity context. Re-plan after relevant changes; do not apply a stale plan simply because a previous review was approved. Applying a saved plan does not repeat an interactive approval prompt, so automation must enforce its own explicit change gate.
+Associate the plan with its source revision, inputs, dependency lock, state/workspace, and identity context. Re-plan after relevant changes; do not apply a stale plan simply because a previous review was approved. Applying a saved plan does not repeat an interactive approval prompt, so automation must enforce its own explicit change gate.[^tf-apply]
 
 The local runners use saved plans only inside their isolated teaching copies and automatically destroy the local objects. The CLI's `0`, `1`, and `2` outcomes were exercised locally; this Bash fragment was source reviewed, not executed in a hosted pipeline. Hosted credentials, artifact permissions, cloud APIs, and remote locks were not exercised. Remove only lab-owned plan files after evidence retention and close temporary sessions.
 
@@ -77,3 +102,6 @@ Sources reviewed on 2026-10-29. Local examples were executed with Terraform 1.17
 [^tf-plan]: [terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan)
 [^tf-tests]: [Terraform test files](https://developer.hashicorp.com/terraform/language/tests)
 [^tf-test-cli]: [terraform test and cleanup](https://developer.hashicorp.com/terraform/cli/commands/test)
+[^tf-show]: [terraform show](https://developer.hashicorp.com/terraform/cli/commands/show)
+[^tf-plan-json]: [Terraform JSON change representation](https://developer.hashicorp.com/terraform/internals/json-format#change-representation)
+[^tf-apply]: [Terraform saved plan mode](https://developer.hashicorp.com/terraform/cli/commands/apply#saved-plan-mode)

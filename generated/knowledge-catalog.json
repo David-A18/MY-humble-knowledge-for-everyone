@@ -5431,7 +5431,10 @@
       "source_ids": [
         "tf-plan",
         "tf-tests",
-        "tf-test-cli"
+        "tf-test-cli",
+        "tf-show",
+        "tf-plan-json",
+        "tf-apply"
       ],
       "stale_after": null,
       "status": "draft",
