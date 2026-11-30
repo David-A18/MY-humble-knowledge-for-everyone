@@ -20,6 +20,8 @@ after which it is history rather than current advice.
 
 ### Latest week of 30 November 2026
 
+- [Vercel Skills fixes frozen sync to use locked commits](2026/11/vercel-skills-frozen-sync.md) - Test locked skill restoration in a clean checkout.
+
 - [Claude Code flags an upcoming marketplace update default](2026/11/claude-code-managed-marketplace-updates.md) - Review automatic updates in managed marketplace entries.
 
 ### Week of 23 November 2026
