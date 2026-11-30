@@ -6,6 +6,13 @@ tags: [kubernetes, common-commands]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: apply
+    title: kubectl apply
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/
+  - id: diff
+    title: kubectl diff
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/
 ---
 
 # Kubernetes common commands
@@ -18,22 +25,37 @@ Collect common `kubectl` commands for applying manifests, comparing changes, man
 
 | Task | Command | When to use it |
 | --- | --- | --- |
-| Preview manifest changes | `kubectl diff -f <file-or-dir>` | Before applying declarative configuration. |
-| Apply manifests | `kubectl apply -f <file-or-dir>` | Create or update resources from YAML. |
-| Apply with pruning label | `kubectl apply -f <dir> -l <selector>` | Keep a labeled resource set aligned with files. |
+| Preview manifest changes | `kubectl diff -f <file-or-dir>` | Before applying declarative configuration.[^diff] |
+| Apply manifests | `kubectl apply -f <file-or-dir>` | Create or update resources from YAML.[^apply] |
+| Apply only matching manifests | `kubectl apply -f <dir> -l <selector>` | Limit apply to manifests whose labels match the selector.[^apply] |
 | View live YAML | `kubectl get <type>/<name> -n <namespace> -o yaml` | Inspect the server-side object. |
 
 ### Preview and apply a manifest directory
 
+Run the preview first.
+
 ```bash
 kubectl diff -f k8s/
+```
+
+What it does: compares live objects with the configuration as it would be
+applied. Exit code `0` means no differences, `1` means changes were found,
+and a value above `1` means the preview failed. In CI, handle these outcomes
+explicitly so a change does not look like a failed preview.[^diff]
+
+> [!IMPORTANT]
+> `kubectl apply` changes live cluster resources. Review the target context,
+> namespace, and diff before applying the same files.[^apply]
+
+```bash
 kubectl apply -f k8s/
 ```
 
-What it does: shows the difference between local manifests and live objects, then applies the desired state.
-
-> [!IMPORTANT]
-> `kubectl apply` changes live cluster resources. Review the target context, namespace, and diff first.
+What it does: applies the reviewed manifest directory. A label filter
+(`-l`) limits the selected objects. Pruning is a separate alpha option
+(`--prune`) that can delete matching resources missing from the input.
+For workflows already using pruning, include the same pruning scope in
+the preview so it shows the proposed deletions.[^apply][^diff]
 
 ## Rollouts
 
@@ -134,3 +156,6 @@ What it does: prints pod name, node, and phase in a compact table.
 - [Back to Kubernetes commands](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^apply]: [kubectl apply](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_apply/)
+[^diff]: [kubectl diff](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_diff/)
