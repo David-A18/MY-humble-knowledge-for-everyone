@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 307,
+  "concept_count": 308,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -1979,6 +1979,26 @@
       ],
       "title": "Relational vs. document databases",
       "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Check connection-level enforcement and test that an order requires an existing customer.",
+      "maintainer": "unassigned",
+      "path": "knowledge/databases/sqlite-foreign-keys.md",
+      "source_ids": [
+        "foreign-keys",
+        "pragma-check",
+        "python-sqlite"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "databases",
+        "sqlite",
+        "sql"
+      ],
+      "title": "Verify foreign key enforcement in SQLite",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",

@@ -10,6 +10,7 @@ Database and data-platform knowledge for modeling, operations, reliability, perf
 
 | Section | Focus |
 | --- | --- |
+| [SQLite foreign key enforcement](sqlite-foreign-keys.md) | Verify connection settings, reject an orphan row, and check stored data. |
 | [Kafka](kafka/index.md) | Event streaming concepts, topic design, operations, and AWS integration. |
 | [MongoDB](mongodb/index.md) | Document modeling, indexes, replication, sharding, operations, and cloud choices. |
 | [Relational vs. document databases](relational-vs-document-databases.md) | Decide when document or relational models fit better. |
