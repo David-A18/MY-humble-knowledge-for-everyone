@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 311,
+  "concept_count": 312,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -4975,6 +4975,27 @@
         "authentication"
       ],
       "title": "Amazon API Gateway REST APIs add JWT authorizers",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Anthropic announced that managed plugin marketplaces will update automatically by default in a future Claude Code release.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/11/claude-code-managed-marketplace-updates.md",
+      "published": "2026-11-30",
+      "source_ids": [
+        "claude-release"
+      ],
+      "stale_after": "2027-02-28",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "ai-tools",
+        "claude-code",
+        "plugins"
+      ],
+      "title": "Claude Code flags an upcoming marketplace update default",
       "type": "News Brief"
     },
     {
