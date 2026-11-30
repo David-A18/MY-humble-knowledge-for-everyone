@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added an official-source guide to diagnosing rejected Git pushes.
+
 - Documented and tested recovery of a deleted local Git branch using the HEAD reflog.
 
 - Added a tested guide to recovering commits from a detached Git HEAD.
