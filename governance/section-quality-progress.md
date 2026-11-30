@@ -1,5 +1,9 @@
 # Section quality progress
 
+## Collector delivery and failure lab
+
+Reviewed official OTLP, Collector configuration and versioned 0.139.0 exporter sources on 2026-11-30. Replaced the manual backend-failure suggestion with a private-kind runner that checks named downstream spans, reconnect-before-expiry, retry exhaustion, gateway outage/restart and cleanup. Fixed the command working directory. The three mocked sender contracts pass locally. Twenty-one of twenty-three required local checks pass: the existing POSIX executable-bit fixture fails on Windows, and the live GitHub label check still reports missing dependencies and moderation-review labels. The [hosted pull-request run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/46400291633) passed all ten assertions on Collector 0.139.0, Kubernetes 1.34.0, kind 0.30.0, kubectl 1.34.1, Docker 28.0.4 and Python 3.13.18. The [runtime report](../examples/kubernetes/observability/runtime-evidence.json) records downstream delivery, reconnect-before-expiry, retry exhaustion, gateway outage/restart and complete cleanup. The first run exposed nullable EndpointSlice endpoints; the runner now handles that empty API state. No concept was promoted from draft.
+
 ## Catalog source coverage snapshot
 
 Compared published commits `f40a85a` and `ae7a845`. The catalog grew from
@@ -109,7 +113,7 @@ The [pull-request run](https://github.com/David-A18/MY-humble-knowledge-for-ever
 
 Local validation passed 21 of the 23 prescribed commands. The executable-bit policy fixture fails on Windows because its setup uses POSIX file permissions. It passes in the hosted Linux gate. The live label comparison reports two existing missing labels, dependencies and moderation-review. The repository gate and trusted scan passed for the initial PR revision. The next revision's link job encountered transient connection failures on existing Kubernetes/Kyverno references. Final publication still requires the current gate and trusted status.
 
-Next focused runtime work is collector signal delivery and failure recovery. kro graph upgrades, external-reference retention and tenancy permissions remain follow-ups. No concept was promoted from draft.
+Collector signal delivery and failure recovery are now recorded above. kro graph upgrades, external-reference retention and tenancy permissions remain follow-ups. No concept was promoted from draft.
 
 ## Previous batch: Istio sidecar security lab
 
@@ -318,7 +322,8 @@ Next review: when upstream behavior changes, a reader reports a failure, or runt
 | P2 | [AWS governance follow-ups](../knowledge/cloud/aws/governance-and-access/index.md) | Validate real human/account collection and authorization, guardrails/provisioning, independent emergency access and session containment; preserve the synthetic-only evidence boundary. |
 | P2 | [Manifest extensions](../knowledge/kubernetes/applications-and-tools/manifest-validation/index.md) | Preserve the recorded offline/live checks. Add Helm release, GitOps controller and CRD admission scenarios. |
 | P2 | [Istio runtime extensions](../knowledge/kubernetes/applications-and-tools/istio/index.md) | Preserve the recorded sidecar identity/JWT/mTLS matrix. Add ambient waypoint and staged rollout cases. |
-| P1 | [Collector runtime](../knowledge/kubernetes/observability/collector-lab.md) | Demonstrate signal delivery, collector failure behavior and recovery on disposable infrastructure. |
+| P2 | [Collector extensions](../knowledge/kubernetes/observability/collector-lab.md#evidence-and-limits) | Preserve the recorded ten-check trace run; add persistent-queue replay, overflow and metrics/logs scenarios. |
+| P1 | [Kafka aggregation runtime](../knowledge/cross-topic-guides/kubernetes-data-aggregation.md) | Execute broker/consumer delivery, duplicate/late-event results, persistent-state restart and replay on disposable infrastructure. |
 | P2 | [New learning series](../knowledge/index.md#expanded-learning-paths) | Recheck version-sensitive security/availability claims and add actual disposable-environment evidence when available. |
 
 ## Indexed-section inventory
@@ -401,7 +406,7 @@ The table is an on-disk snapshot of every knowledge directory index. Direct coun
 | [kubernetes/fundamentals](../knowledge/kubernetes/fundamentals/index.md) | 1 | Reviewed 2026-11-10; independent reader evidence open |
 | [kubernetes](../knowledge/kubernetes/index.md) | 0 | Pending |
 | [kubernetes/observability/examples](../examples/kubernetes/observability/README.md) | 0 | Pending |
-| [kubernetes/observability](../knowledge/kubernetes/observability/index.md) | 7 | Pending |
+| [kubernetes/observability](../knowledge/kubernetes/observability/index.md) | 7 | Partial: Collector lab reviewed and executed; six concepts pending |
 | [kubernetes/tricks](../knowledge/kubernetes/tricks/index.md) | 0 | Pending |
 | [kubernetes/troubleshooting](../knowledge/kubernetes/troubleshooting/index.md) | 11 | Reviewed 2026-10-29; runtime follow-ups open |
 | [llm](../knowledge/llm/index.md) | 0 | Pending |
