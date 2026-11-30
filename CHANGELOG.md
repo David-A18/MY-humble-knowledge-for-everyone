@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a news brief about replica readiness checks in Docker Compose 5.8.1.
+
 - Added a news brief on locked skill revisions in Vercel Skills CLI 1.9.1.
 
 - Added a source verification procedure for scheduled technology news briefs.

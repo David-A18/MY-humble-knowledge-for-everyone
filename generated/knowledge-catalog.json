@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 316,
+  "concept_count": 317,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5085,6 +5085,27 @@
         "vulnerability"
       ],
       "title": "CISA urges patching for Java vulnerability CVE-2026-114938",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Compose 5.8.1 checks every replica before startup or completion waits succeed.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/11/docker-compose-replica-wait.md",
+      "published": "2026-11-30",
+      "source_ids": [
+        "compose-release",
+        "replica-wait"
+      ],
+      "stale_after": "2027-02-28",
+      "status": "draft",
+      "tags": [
+        "news",
+        "docker",
+        "docker-compose",
+        "devops"
+      ],
+      "title": "Docker Compose fixes readiness checks for scaled services",
       "type": "News Brief"
     },
     {
