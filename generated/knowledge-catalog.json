@@ -1336,7 +1336,8 @@
       "source_ids": [
         "markers",
         "versions",
-        "download"
+        "download",
+        "archive-restore"
       ],
       "stale_after": null,
       "status": "draft",
