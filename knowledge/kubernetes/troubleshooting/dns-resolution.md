@@ -18,6 +18,9 @@ sources:
 - id: network-policies
   title: Network Policies
   resource: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+- id: pod-dns-policy
+  title: Kubernetes Pod DNS policy
+  resource: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy
 ---
 
 # DNS resolution failures
@@ -36,6 +39,20 @@ kubectl exec <pod> -n <namespace> -c <container> -- nslookup kubernetes.default
 ```
 
 What it does: compares `dnsPolicy`/`dnsConfig`, the actual nameserver and search path, the application Service name, and a cluster control name. Short Service names depend on the client's namespace. Read the cluster suffix from the environment rather than assuming `cluster.local`.[^dns-debugging]
+
+## Check host-networked Pods
+
+If cluster names fail only for a host-networked Pod on Linux, check both
+`spec.hostNetwork` and `spec.dnsPolicy` in the Pod YAML. With
+`hostNetwork: true`, `ClusterFirst` falls back to the behavior of the
+`Default` policy and uses the node's resolver configuration. Set
+`dnsPolicy: ClusterFirstWithHostNet` in the owning workload's Pod template
+when the Pod needs cluster DNS. Compare the resolver configuration and
+retry the same cluster name from the replacement Pod.[^pod-dns-policy]
+
+Kubernetes does not support `ClusterFirstWithHostNet` for Pods on Windows
+nodes. Check the upstream Windows DNS notes when diagnosing those
+workloads.[^pod-dns-policy]
 
 ## Interpret the result before changing CoreDNS
 
@@ -79,3 +96,4 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 
 [^dns-debugging]: [Debugging DNS Resolution](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/)
 [^network-policies]: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+[^pod-dns-policy]: [Kubernetes Pod DNS policy](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy)
