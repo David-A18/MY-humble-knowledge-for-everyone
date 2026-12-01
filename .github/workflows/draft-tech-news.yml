@@ -1,4 +1,8 @@
 name: Draft tech news
+run-name: >-
+  Draft tech news (${{ github.event.schedule == '15 9 * * *' && 'Spain morning'
+    || github.event.schedule == '15 12 * * *' && 'US Eastern midday'
+    || github.event.schedule || 'manual' }})
 
 on:
   schedule:
