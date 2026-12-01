@@ -89,7 +89,8 @@ and look for the Spain morning or US Eastern midday run title. Titles identify
 the configured schedule that triggered the run. GitHub can delay scheduled jobs
 and may drop them during heavy load. If a scheduled run is missing, a manual
 discovery run can check releases within the collector's lookback window.
-Inspect its output for candidates and whether drafting was enabled.
+Check the run summary for the operating mode and the discovery step logs
+for candidates.
 [GitHub schedule event reference](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
 
 ## Writing a brief
