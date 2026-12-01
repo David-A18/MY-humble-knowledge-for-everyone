@@ -20,6 +20,8 @@ after which it is history rather than current advice.
 
 ### Latest week of 30 November 2026
 
+- [Docker Compose fixes readiness checks for scaled services](2026/11/docker-compose-replica-wait.md) - Recheck startup and completion waits in scaled CI projects.
+
 - [Vercel Skills fixes frozen sync to use locked commits](2026/11/vercel-skills-frozen-sync.md) - Test locked skill restoration in a clean checkout.
 
 - [Claude Code flags an upcoming marketplace update default](2026/11/claude-code-managed-marketplace-updates.md) - Review automatic updates in managed marketplace entries.
