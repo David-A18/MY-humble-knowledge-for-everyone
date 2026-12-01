@@ -41,8 +41,10 @@ Terraform, and Docker Compose. It checks the release timestamp and resolves
 the tag to an upstream commit. The commit corroborates the release identity.
 The official release notes carry the factual claims, and can still require
 additional upstream evidence during review. The collector uses a 36-hour
-lookback, skips releases already cited in News, and drafts up to two briefs
-when the evidence warrants coverage.
+lookback and checks up to 24 release records per project so prereleases on
+the first page are less likely to hide a stable release. It skips releases
+already cited in News and drafts up to two briefs when the evidence warrants
+coverage.
 [GitHub Releases API](https://docs.github.com/en/rest/releases/releases)
 
 - Configure the repository Actions secret `OPENAI_API_KEY` to enable drafting.
