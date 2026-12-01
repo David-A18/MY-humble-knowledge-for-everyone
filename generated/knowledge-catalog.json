@@ -4552,7 +4552,8 @@
       "path": "knowledge/kubernetes/troubleshooting/dns-resolution.md",
       "source_ids": [
         "dns-debugging",
-        "network-policies"
+        "network-policies",
+        "pod-dns-policy"
       ],
       "stale_after": null,
       "status": "draft",

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added DNS policy troubleshooting for host-networked Kubernetes Pods.
+
 - Added news workflow summaries for discovery mode, empty drafts, and pending review.
 
 - Labeled scheduled news runs by their Spain morning or US Eastern midday slot.
