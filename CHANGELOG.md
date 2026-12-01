@@ -8,7 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added a news brief about Claude Code local review guidance in REVIEW.md.
 
-
 - Expanded scheduled news release discovery to three pages per upstream project.
 
 - Recorded scheduled news discovery evidence and documented how to check a missed run.
