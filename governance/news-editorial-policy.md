@@ -85,7 +85,8 @@ coverage.
 ### Check for a missed news run
 
 Open the [workflow history](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/workflows/draft-tech-news.yml)
-and check whether a scheduled run started. GitHub can delay scheduled jobs
+and look for the Spain morning or US Eastern midday run title. Titles identify
+the configured schedule that triggered the run. GitHub can delay scheduled jobs
 and may drop them during heavy load. If a scheduled run is missing, a manual
 discovery run can check releases within the collector's lookback window.
 Inspect its output for candidates and whether drafting was enabled.
