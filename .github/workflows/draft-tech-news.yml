@@ -47,11 +47,14 @@ jobs:
           DISCOVER_ONLY: ${{ inputs.discover_only }}
         run: |
           if [[ "$DISCOVER_ONLY" == "true" ]]; then
+            echo "Mode: manual discovery only." >> "$GITHUB_STEP_SUMMARY"
             python scripts/draft-tech-news.py --discover-only
           elif [[ -z "$OPENAI_API_KEY" ]]; then
+            echo "Mode: discovery only. Drafting requires the repository OPENAI_API_KEY secret." >> "$GITHUB_STEP_SUMMARY"
             echo "::warning::Configure the repository OPENAI_API_KEY secret to enable drafting. Running discovery only."
             python scripts/draft-tech-news.py --discover-only
           else
+            echo "Mode: discovery and drafting." >> "$GITHUB_STEP_SUMMARY"
             python scripts/draft-tech-news.py
           fi
       - name: Validate and open a news pull request
@@ -60,7 +63,10 @@ jobs:
           GH_TOKEN: ${{ secrets.NEWS_PR_TOKEN || github.token }}
         run: |
           git add -- knowledge/news
-          if git diff --cached --quiet; then exit 0; fi
+          if git diff --cached --quiet; then
+            echo "No news files were drafted." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           python scripts/build-knowledge-catalog.py
           git add -- generated/knowledge-catalog.json
           python scripts/validate-repository-policy.py
@@ -71,7 +77,7 @@ jobs:
           git diff --cached --check
           existing="$(gh pr list --base develop --search 'in:title "Scheduled tech news"' --state open --json number --jq '.[0].number // empty')"
           if [[ -n "$existing" ]]; then
-            echo "News PR #$existing is awaiting review. Keeping the existing review revision."
+            echo "News PR #$existing is awaiting review. Keeping the existing review revision." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           branch="codex/scheduled-news-${GITHUB_RUN_ID}"
