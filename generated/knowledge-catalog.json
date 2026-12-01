@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 317,
+  "concept_count": 318,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5296,6 +5296,26 @@
         "open-source"
       ],
       "title": "Vercel Skills fixes frozen sync to use locked commits",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Claude Code 2.1.333 lets local code reviews follow repository guidance from a root REVIEW.md on the default branch.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/claude-code-review-guidance.md",
+      "published": "2026-12-01",
+      "source_ids": [
+        "claude-release"
+      ],
+      "stale_after": "2027-03-01",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "coding-agents",
+        "code-review"
+      ],
+      "title": "Claude Code adds REVIEW.md support to local code reviews",
       "type": "News Brief"
     },
     {

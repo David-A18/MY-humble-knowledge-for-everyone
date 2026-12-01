@@ -20,6 +20,8 @@ after which it is history rather than current advice.
 
 ### Latest week of 30 November 2026
 
+- [Claude Code adds REVIEW.md support to local code reviews](2026/12/claude-code-review-guidance.md) - Check which branch supplies review guidance.
+
 - [Docker Compose fixes readiness checks for scaled services](2026/11/docker-compose-replica-wait.md) - Recheck startup and completion waits in scaled CI projects.
 
 - [Vercel Skills fixes frozen sync to use locked commits](2026/11/vercel-skills-frozen-sync.md) - Test locked skill restoration in a clean checkout.
