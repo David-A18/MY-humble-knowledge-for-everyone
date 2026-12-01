@@ -80,6 +80,15 @@ when the evidence warrants coverage.
    Open the monthly index and verify that the catalog includes the brief
    before publishing it through the release process.
 
+### Check for a missed news run
+
+Open the [workflow history](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/workflows/draft-tech-news.yml)
+and check whether a scheduled run started. GitHub can delay scheduled jobs
+and may drop them during heavy load. If a scheduled run is missing, a manual
+discovery run can check releases within the collector's lookback window.
+Inspect its output for candidates and whether drafting was enabled.
+[GitHub schedule event reference](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
 ## Writing a brief
 
 Use the [news brief template](../knowledge/templates/news-brief-template.md):

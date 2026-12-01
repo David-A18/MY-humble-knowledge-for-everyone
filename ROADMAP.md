@@ -48,7 +48,8 @@ structure and checks they define.
 - [x] Published the [first weekly roundup](knowledge/news/2026/11/index.md) with four briefs from primary sources, and added their domains to the allowlist.
 - [x] Published the [week of 23 November roundup](knowledge/news/2026/11/index.md#week-of-23-november-2026) with platform briefs on the Kubernetes release preview, the EKS support deadline, and the November Kubernetes patches. Reviewed the six existing briefs for expiry on 25 November.
 - [ ] Publish a roundup each week, and mark briefs `deprecated` when later events overturn them.
-- [ ] Enable the [scheduled news workflow](governance/news-editorial-policy.md#scheduled-collection-and-drafting) and verify its first reviewed PR.
+- [x] Enabled the [scheduled news workflow](governance/news-editorial-policy.md#scheduled-collection-and-drafting). A [scheduled discovery run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/46515651177) completed successfully.
+- [ ] Configure the repository's `OPENAI_API_KEY` Actions secret and verify the first reviewed automation PR through publication on `main`.
 
 ### Phase 5: Website — critical, scheduled for a separate session
 
