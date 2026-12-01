@@ -51,11 +51,20 @@ def request(url, token, data=None):
     return json.loads(body)
 
 
+def release_records(repo, token):
+    page_size = 8
+    for page in range(1, 4):
+        releases = request(f"{GITHUB}{repo}/releases?per_page={page_size}&page={page}", token)
+        yield from releases
+        if len(releases) < page_size:
+            break
+
+
 def collect(now, token, known):
     candidates = []
     for repo, (name, tags) in PROJECTS.items():
-        releases = request(f"{GITHUB}{repo}/releases?per_page=8", token)
-        for release in releases:
+        seen_tags = set()
+        for release in release_records(repo, token):
             tag, published = release["tag_name"], release["published_at"]
             if release["draft"] or release["prerelease"] or not published or not TAG.fullmatch(tag):
                 continue
@@ -64,8 +73,9 @@ def collect(now, token, known):
             if not now - timedelta(hours=36) <= stamp <= now or url in known or release["html_url"] != url:
                 continue
             notes = (release.get("body") or "").strip()
-            if not notes:
+            if not notes or tag in seen_tags:
                 continue
+            seen_tags.add(tag)
             commit = request(f"{GITHUB}{repo}/commits/{quote(tag, safe='')}", token)
             sha = commit["sha"]
             if not re.fullmatch(r"[a-f0-9]{40}", sha):
