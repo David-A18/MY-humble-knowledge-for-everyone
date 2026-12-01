@@ -2,6 +2,8 @@
 
 ## Week of 30 November 2026
 
+- [Docker Compose fixes readiness checks for scaled services](docker-compose-replica-wait.md) - Recheck startup and completion waits in scaled CI projects.
+
 - [Vercel Skills fixes frozen sync to use locked commits](vercel-skills-frozen-sync.md) - Test locked skill restoration in a clean checkout.
 
 - [Claude Code flags an upcoming marketplace update default](claude-code-managed-marketplace-updates.md) - Review automatic updates in managed marketplace entries.
