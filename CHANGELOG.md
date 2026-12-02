@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Clarified when to use Git history searches with `-S` and `-G`.
+
 - Added a Kubernetes PVC troubleshooting check for Pod templates that bypass scheduler placement.
 
 - Added DNS policy troubleshooting for host-networked Kubernetes Pods.
