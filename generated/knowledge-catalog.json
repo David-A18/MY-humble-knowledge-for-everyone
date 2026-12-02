@@ -5306,7 +5306,8 @@
       "path": "knowledge/news/2026/12/claude-code-review-guidance.md",
       "published": "2026-12-01",
       "source_ids": [
-        "claude-release"
+        "claude-release",
+        "claude-folder-review"
       ],
       "stale_after": "2027-03-01",
       "status": "draft",
