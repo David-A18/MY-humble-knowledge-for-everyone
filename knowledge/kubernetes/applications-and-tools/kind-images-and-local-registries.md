@@ -105,6 +105,11 @@ spec:
 What it does: keeps Kubernetes from trying to pull a local development image from a registry when it already exists in the node image store. If the image
 is missing, Kubernetes can still try a registry pull.[^pull-policy]
 
+If you change the image tag later, inspect the live object's pull policy.
+Kubernetes sets the default when the object is created and retains it
+when only the image reference changes. Set the intended policy explicitly
+in the workload template.[^pull-policy]
+
 ### Verify the image is visible
 
 ```bash
