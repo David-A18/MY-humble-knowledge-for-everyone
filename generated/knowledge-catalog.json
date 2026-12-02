@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 318,
+  "concept_count": 319,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5317,6 +5317,27 @@
         "code-review"
       ],
       "title": "Claude Code adds REVIEW.md support to local code reviews",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Vercel Skills 1.10.0 promotes install and sync while keeping the experimental command names as aliases.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/vercel-skills-install-and-sync.md",
+      "published": "2026-12-02",
+      "source_ids": [
+        "skills-release",
+        "skills-commands"
+      ],
+      "stale_after": "2027-03-02",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "agent-skills",
+        "open-source"
+      ],
+      "title": "Vercel Skills promotes install and sync commands",
       "type": "News Brief"
     },
     {
