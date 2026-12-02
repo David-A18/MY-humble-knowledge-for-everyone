@@ -52,6 +52,21 @@ What it does: connects the consumer to its claim and provisioner, then reads bin
 
 `WaitForFirstConsumer` delays provisioning/binding so placement can respect the consuming Pod's topology. `Immediate` provisioning can bind storage before the Pod's zone constraints are known. The CSI driver must support the intended mode.[^storage-classes]
 
+## Check explicit node placement for a pending claim
+
+If the StorageClass uses `WaitForFirstConsumer`, inspect the owning
+workload's Pod template for `spec.nodeName`. Setting that field in the
+template bypasses the scheduler and can leave the PVC pending. A
+`nodeName` in the live Pod alone is insufficient evidence because
+the scheduler also assigns the field during normal placement.[^storage-classes]
+
+If the template pins a node, replace that field with a scheduler-evaluated
+`nodeSelector`, such as a match on the intended node's
+`kubernetes.io/hostname` label. Check the replacement Pod's scheduling
+events and the original PVC's binding status. If it stays pending,
+check whether the selected node is compatible with the storage
+topology.[^storage-classes]
+
 ## Inspect a bound claim without mutating it
 
 Read the bound PV name from the PVC, then replace `<volume>` below. Do not paste full output into public issue trackers; it may contain infrastructure identifiers.
