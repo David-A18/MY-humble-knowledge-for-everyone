@@ -3310,7 +3310,11 @@
       "description": "Use this guide when a local kind cluster cannot pull or see images that were built on the host machine.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/kind-images-and-local-registries.md",
-      "source_ids": [],
+      "source_ids": [
+        "kind-loading",
+        "kind-registry",
+        "pull-policy"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
