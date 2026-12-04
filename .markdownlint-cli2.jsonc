@@ -11,6 +11,7 @@
   ],
   "ignores": [
     ".git",
+    "**/node_modules/**",
     "sources/incoming/**/*.md",
     "sources/processed/**/*.md"
   ]

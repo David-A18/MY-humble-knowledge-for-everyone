@@ -33,9 +33,15 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Install checker dependencies
+        run: |
+          python -m pip install --require-hashes -r scripts/requirements-policy.txt
+          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+
       - name: Test policy and moderation checkers
         run: |
           python scripts/test-repository-policy.py
+          python scripts/test-fetch-untrusted-tree.py
           python scripts/test-content-moderation.py
 
       - name: Enforce allowed files, safe Markdown, and safe links
