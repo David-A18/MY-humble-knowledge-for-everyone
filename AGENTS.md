@@ -48,8 +48,11 @@ Run these checks before committing. CI runs the same checks in the
 
 ```bash
 git status --short --branch
+python3 -m pip install --require-hashes -r scripts/requirements-policy.txt
+npm ci --prefix scripts --ignore-scripts
 python3 scripts/test-repository-policy.py
 python3 scripts/validate-repository-policy.py
+python3 scripts/test-fetch-untrusted-tree.py
 python3 scripts/test-content-moderation.py
 python3 scripts/moderate-content.py
 python3 scripts/test-okf-validator.py

@@ -3,7 +3,14 @@
 
 The policy is documented in governance/content-policy.md. This checker only reads
 files; it never executes repository content, so it is safe to run on untrusted
-pull-request checkouts with --root.
+pull-request files with --root.
+
+Markdown is parsed, not matched line by line: a link whose text wraps over two
+lines, an entity-encoded scheme, or nested brackets must be seen the way a
+renderer sees them. scripts/markdown-nodes.mjs does the parsing with micromark,
+which the website uses to render these pages. Install what the checker needs with:
+    python3 -m pip install --require-hashes -r scripts/requirements-policy.txt
+    npm ci --prefix scripts --ignore-scripts
 """
 
 from __future__ import annotations
@@ -18,6 +25,8 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
+
+import yaml
 
 KNOWLEDGE_EXTENSIONS = {".md"}
 TEXT_EXTENSIONS = {
@@ -60,14 +69,11 @@ DOWNLOAD_EXTENSIONS = DANGEROUS_EXTENSIONS - {"pdf", "svg", "png", "jpg", "jpeg"
 BIDI_CONTROLS = re.compile("[\\u202a-\\u202e\\u2066-\\u2069\\u200e\\u200f\\u061c]")
 INVISIBLE = re.compile("[\\u200b\\u200c\\u200d\\u2060\\ufeff]")
 
-FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
-INLINE_CODE = re.compile(r"(`+)(?:(?!\1).)+?\1")
-HTML_TAG = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9-]*)(\s[^<>]*)?/?>")
-AUTOLINK = re.compile(r"<([a-zA-Z][a-zA-Z0-9+.-]*:[^<>\s]+)>")
-IMAGE = re.compile(r"!\[[^\]]*\]\(([^)]*)\)|!\[[^\]]*\]\[[^\]]*\]")
-LINK_DEST = re.compile(r"(?<!!)\[[^\]]*\]\(\s*<?([^)\s>]+)")
-REF_DEF = re.compile(r"^\s*\[[^\]]+\]:\s*<?(\S+?)>?(?:\s|$)")
+HTML_COMMENT = re.compile(r"<!--(?:-?>|.*?(?:--!?>|\Z))", re.DOTALL)
+HTML_OPEN = re.compile(r"<(/?)([A-Za-z][A-Za-z0-9-]*)")
 BARE_URL = re.compile(r"\b((?:https?|ftp)://[^\s<>()\[\]\"'`]+)", re.IGNORECASE)
+PARSER = Path(__file__).with_name("markdown-nodes.mjs")
+SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 IP_HOST = re.compile(r"^(?:\d{1,3}\.){3}\d{1,3}$|^\[?[0-9a-f:]+\]?$", re.IGNORECASE)
 
 
@@ -163,35 +169,18 @@ def check_file(root: Path, mode: str, rel: str) -> list[Finding]:
     return findings
 
 
-def prose_lines(markdown: str):
-    """Yield (line_number, text) for Markdown outside fenced code, without inline code spans."""
-    fence = ""
-    in_frontmatter = markdown.startswith("---\n")
-    for number, line in enumerate(markdown.splitlines(), 1):
-        if in_frontmatter:
-            if number > 1 and line.strip() == "---":
-                in_frontmatter = False
-            continue
-        match = FENCE.match(line)
-        if match:
-            marker = match.group(1)[0]
-            if not fence:
-                fence = marker
-            elif marker == fence:
-                fence = ""
-            continue
-        if fence:
-            continue
-        yield number, INLINE_CODE.sub("", line)
-
-
 def host_matches(host: str, domains: set[str]) -> bool:
     return any(host == domain or host.endswith("." + domain) for domain in domains)
 
 
 def check_url(url: str, allowed_domains: set[str], allowed_prefixes: set[str] = frozenset()) -> str | None:
     url = url.rstrip(".,;:!?*_")
-    parts = urlsplit(url)
+    if "\\" in url:
+        return "backslashes in a link change which host a browser opens"
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return "link cannot be parsed"
     scheme = parts.scheme.lower()
     if scheme not in ALLOWED_SCHEMES and scheme != "http":
         return f"link scheme {scheme!r} is not allowed"
@@ -200,6 +189,8 @@ def check_url(url: str, allowed_domains: set[str], allowed_prefixes: set[str] = 
     host = (parts.hostname or "").lower()
     if not host:
         return "link has no host"
+    if "%" in parts.netloc:
+        return "encoded characters are not allowed in a host name"
     if parts.username or parts.password or "@" in parts.netloc:
         return "links must not contain user information before the host"
     if scheme == "http" and host not in HTTP_ALLOWED_HOSTS:
@@ -224,38 +215,118 @@ def check_url(url: str, allowed_domains: set[str], allowed_prefixes: set[str] = 
     return None
 
 
-def check_markdown(rel: str, markdown: str, allowed_domains: set[str], allowed_prefixes: set[str] = frozenset()) -> list[Finding]:
+def split_frontmatter(markdown: str) -> tuple[str, str]:
+    """Return (frontmatter, body). The body keeps the line numbers of the file."""
+    lines = markdown.split("\n")
+    if lines[0].rstrip() != "---":
+        return "", markdown
+    for index in range(1, len(lines)):
+        if lines[index].rstrip() == "---":
+            return "\n".join(lines[1:index]), "\n" * (index + 1) + "\n".join(lines[index + 1:])
+    return "", markdown
+
+
+def parse_documents(documents: list[str]) -> list[list[dict]]:
+    """The links, images, raw HTML, and text of each Markdown document, without its frontmatter."""
+    bodies = [split_frontmatter(document)[1] for document in documents]
+    result = subprocess.run(["node", str(PARSER)], input=json.dumps(bodies).encode("utf-8"), capture_output=True)
+    if result.returncode != 0:
+        # Never carry on without the parse: no links read is not the same as no bad links.
+        error = result.stderr.decode("utf-8", "replace").strip()[-1500:]
+        raise RuntimeError(f"the Markdown parser failed (npm ci --prefix scripts --ignore-scripts):\n{error}")
+    return json.loads(result.stdout)
+
+
+def link_problem(url: str, allowed_domains: set[str], allowed_prefixes: set[str]) -> str | None:
+    """Judge one link destination. Relative links are left to the local-link validator."""
+    # Browsers ignore tabs and line breaks inside an address, and spaces or control characters around it.
+    cleaned = re.sub(r"[\t\r\n]", "", url).strip("".join(map(chr, range(33))))
+    if re.match(r"^[/\\]{2}", cleaned):
+        return "protocol-relative links hide the scheme; write https://"
+    if not SCHEME.match(cleaned):
+        return None
+    if cleaned != url:
+        return "link address has hidden or surrounding whitespace"
+    return check_url(cleaned, allowed_domains, allowed_prefixes)
+
+
+def check_frontmatter(rel: str, frontmatter: str, allowed_domains: set[str], allowed_prefixes: set[str]) -> list[Finding]:
+    """Addresses in frontmatter are published as links too, above all sources[].resource."""
+    if not frontmatter.strip():
+        return []
+    try:
+        data = yaml.safe_load(frontmatter)
+    except (yaml.YAMLError, ValueError, RecursionError):
+        return [Finding(rel, 1, "frontmatter", "frontmatter is not valid YAML, so its links cannot be checked")]
     findings: list[Finding] = []
-    for number, line in prose_lines(markdown):
-        if IMAGE.search(line):
-            findings.append(Finding(rel, number, "media", "images are not allowed; describe the idea in text or use a Mermaid diagram"))
-        urls = [m.group(1) for m in AUTOLINK.finditer(line)]
-        without_autolinks = AUTOLINK.sub("", line)
-        reported_tags = set()
-        for tag in HTML_TAG.finditer(without_autolinks):
+    visited: set[int] = set()
+    pending: list[tuple[str, object]] = [("", data)]
+    while pending:
+        key, value = pending.pop()
+        if isinstance(value, (dict, list)):
+            if id(value) in visited:
+                continue  # YAML aliases can repeat or nest a value
+            visited.add(id(value))
+            pending += [(str(k), v) for k, v in value.items()] if isinstance(value, dict) else [(key, v) for v in value]
+            continue
+        if not isinstance(value, str):
+            continue
+        is_resource = key == "resource"
+        looks_like_link = re.match(r"^\s*(?:(?:javascript|data|vbscript|file)\s*:|[a-z][a-z0-9+.-]*://\S*\s*$|//)", value, re.IGNORECASE)
+        if not (is_resource or looks_like_link):
+            continue
+        problem = link_problem(value, allowed_domains, allowed_prefixes)
+        if not problem and is_resource and rel.startswith("knowledge/") and not value.lower().startswith("https://"):
+            problem = "a knowledge page's source must be an https:// address"
+        if problem:
+            findings.append(Finding(rel, 1, "link-safety", f"{problem}: {value[:120]!r} (frontmatter {key})"))
+    return sorted(findings, key=lambda finding: finding.message)
+
+
+def check_markdown(rel: str, markdown: str, allowed_domains: set[str], allowed_prefixes: set[str] = frozenset(),
+                   nodes: list[dict] | None = None) -> list[Finding]:
+    findings = check_frontmatter(rel, split_frontmatter(markdown)[0], allowed_domains, allowed_prefixes)
+    if nodes is None:
+        nodes = parse_documents([markdown])[0]
+
+    def link(line: int, url: str) -> None:
+        problem = link_problem(url, allowed_domains, allowed_prefixes)
+        if problem:
+            findings.append(Finding(rel, line, "link-safety", f"{problem}: {url[:120]!r}"))
+
+    def text_links(line: int, text: str) -> None:
+        for match in BARE_URL.finditer(text):
+            link(line + text.count("\n", 0, match.start()), match.group(1))
+
+    def raw_html(line: int, html: str) -> None:
+        # Comments are blanked but keep their line breaks, so line numbers stay right.
+        html = HTML_COMMENT.sub(lambda match: "\n" * match.group(0).count("\n"), html)
+        reported: set[str] = set()
+        for tag in HTML_OPEN.finditer(html):
             name = tag.group(2).lower()
-            attributes = tag.group(3) or ""
-            if name in reported_tags:
-                continue  # report each element once per line, not its closing tag again
-            reported_tags.add(name)
+            at = line + html.count("\n", 0, tag.start())
+            if name in reported:
+                continue  # report each element once per block, not its closing tag again
             if name not in ALLOWED_HTML:
-                findings.append(Finding(rel, number, "raw-html", f"raw HTML <{name}> is not allowed outside code blocks"))
-            elif attributes.strip():
-                findings.append(Finding(rel, number, "raw-html", f"attributes on <{name}> are not allowed"))
-        urls += [m.group(1) for m in LINK_DEST.finditer(line)]
-        ref = REF_DEF.match(line)
-        if ref:
-            urls.append(ref.group(1))
-        urls += [m.group(1) for m in BARE_URL.finditer(without_autolinks)]
-        seen = set()
-        for url in urls:
-            if url in seen or not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", url):
+                findings.append(Finding(rel, at, "raw-html", f"raw HTML <{name}> is not allowed outside code blocks"))
+            elif not re.match(r"</?[A-Za-z0-9-]+\s*/?>", html[tag.start():]):
+                findings.append(Finding(rel, at, "raw-html", f"attributes on <{name}> are not allowed"))
+            else:
                 continue
-            seen.add(url)
-            problem = check_url(url, allowed_domains, allowed_prefixes)
-            if problem:
-                findings.append(Finding(rel, number, "link-safety", f"{problem}: {url[:120]}"))
-    return findings
+            reported.add(name)
+        text_links(line, html)
+
+    for node in nodes:
+        kind, line, value = node["kind"], node["line"], node["value"]
+        if kind == "link":
+            link(line, value)
+        elif kind == "image":
+            findings.append(Finding(rel, line, "media", "images are not allowed; describe the idea in text or use a Mermaid diagram"))
+        elif kind == "html":
+            raw_html(line, value)
+        else:
+            text_links(line, value)
+    return list(dict.fromkeys(findings))
 
 
 def validate(root: Path, policy_root: Path | None = None) -> list[Finding]:
@@ -264,14 +335,16 @@ def validate(root: Path, policy_root: Path | None = None) -> list[Finding]:
     allowed_domains = load_list(policy / "governance/policy/allowed-link-domains.txt")
     allowed_prefixes = load_list(policy / "governance/policy/allowed-link-prefixes.txt")
     findings: list[Finding] = []
+    documents: list[tuple[str, str]] = []
     for mode, rel in list_files(root):
         file_findings = check_file(root, mode, rel)
         findings += file_findings
         blocking = any(f.rule in {"binary"} for f in file_findings) or mode in {"120000", "160000"}
         if rel.endswith(".md") and not blocking:
-            text = unicodedata.normalize("NFC", (root / rel).read_text(encoding="utf-8"))
-            findings += check_markdown(rel, text, allowed_domains, allowed_prefixes)
-    return findings
+            documents.append((rel, unicodedata.normalize("NFC", (root / rel).read_text(encoding="utf-8"))))
+    for (rel, text), nodes in zip(documents, parse_documents([text for _, text in documents]), strict=True):
+        findings += check_markdown(rel, text, allowed_domains, allowed_prefixes, nodes)
+    return sorted(findings, key=lambda finding: finding.path)  # each file's findings stay together
 
 
 def main() -> int:
