@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Closed two ways past the link check by parsing Markdown with the same parser the website uses, extended it to frontmatter addresses, and added the already cited mkdocs.org and backstage.io to the domain allowlist.
+
+- Changed the trusted content scan to fetch pull-request files as data, so contributions from forks can be scanned without checking them out.
+
 - Added a Kubernetes PVC troubleshooting check for Pod templates that bypass scheduler placement.
 
 - Added DNS policy troubleshooting for host-networked Kubernetes Pods.

@@ -101,6 +101,57 @@ assert rules({"knowledge/a.md": "# A\n\n[x](https://www.youtube.com/watch?v=appr
 assert rules({"knowledge/a.md": "# A\n\n```bash\ncurl https://unknown.test/install\n```\n"}) == [], "commands in code blocks"
 assert "unknown.test" in messages({"knowledge/a.md": "# A\n\n[x](https://unknown.test/)\n"})
 
+# Links a line-by-line check misses but a renderer follows.
+def page(body: str) -> dict:
+    return {"knowledge/a.md": "# A\n\n" + body + "\n"}
+
+
+for name, body in {
+    "link text over two lines": "[click\nme](javascript:alert(1))",
+    "entity-encoded scheme": "[a](&#106;avascript:alert(1))",
+    "named entity in the scheme": "[a](javascript&colon;alert(1))",
+    "tab inside the scheme": "[a](<java&#9;script:alert(1)>)",
+    "space before the scheme": "[a](< javascript:alert(1)>)",
+    "capitals": "[a](JaVaScRiPt:alert(1))",
+    "nested brackets": "[a [b] c](javascript:alert(1))",
+    "reference definition in a quote": "> [a][b]\n>\n> [b]: javascript:alert(1)",
+    "destination on the next line": "[a](\njavascript:alert(1))",
+    "table cell": "| a |\n| - |\n| [x](vbscript:msgbox) |",
+    "footnote": "Text[^n]\n\n[^n]: [x](javascript:alert(1))",
+    "footnote continuation": "Text[^n]\n\n[^n]: see\n\n    [x](javascript:alert(1))",
+    "protocol-relative": "[a](//unknown.test/x)",
+    "after an indented fence marker": "    ~~~\n- [a](javascript:alert(1))",
+    "after an indented comment opener": "      <!--\n[a](javascript:alert(1))",
+    "after a comment opened in a footnote": "[^n]:<!--\n# [a](javascript:alert(1))",
+    "after a fence opened in a footnote": "[^n]: ~~~\n\n[a](javascript:alert(1))",
+    "indented fence, then a footnote continuation": "    ~~~\n\nText[^n]\n\n[^n]: see\n\n    [a](javascript:alert(1))",
+    "backslash before an allowed domain": r"[a](https://unknown.test\\.kubernetes.io/)",
+    "encoded host": "[a](https://unknown.test%2f.kubernetes.io/)",
+    "bare www": "see www.unknown.test/page today",
+}.items():
+    assert rules(page(body)) == ["link-safety"], name
+assert rules(page("![a\nb](https://kubernetes.io/a.png)")) == ["media"], "image text over two lines"
+assert rules(page('<a\nhref="javascript:alert(1)">x</a>')) == ["raw-html"], "tag over two lines"
+assert rules(page('<a title="<" href="javascript:alert(1)">x</a>')) == ["raw-html"], "bracket inside an attribute"
+assert rules(page("<!--><script>alert(1)</script>-->")) == ["raw-html"], "a comment that browsers end at once"
+assert rules(page("<!-- <script> in a comment -->")) == []
+assert rules(page("[a\nb](https://kubernetes.io/docs/)")) == []
+assert [f.line for f in module.validate(make_root(page("one\ntwo [x](javascript:alert(1))")))] == [4], "line numbers"
+
+
+# Frontmatter addresses are published as links too.
+def sourced(resource: str, path: str = "knowledge/a.md") -> dict:
+    return {path: f"---\ntitle: A\ndescription: 'Note: plain words'\nsources:\n- id: s\n  title: S\n  resource: {resource}\n---\n\n# A\n"}
+
+
+assert rules(sourced("https://kubernetes.io/docs/")) == []
+assert rules(sourced("references/other.md", "examples/a.md")) == []
+for resource in ('"javascript:alert(1)"', '" javascript:alert(1)"', r'"java\tscript:alert(1)"', "data:text/html,x",
+                 "http://kubernetes.io/", "//unknown.test/", "https://unknown.test/", "references/other.md"):
+    assert rules(sourced(resource)) == ["link-safety"], resource
+assert rules({"knowledge/a.md": "---\nhomepage: javascript:alert(1)\n---\n\n# A\n"}) == ["link-safety"]
+assert rules({"knowledge/a.md": "---\n: [\n---\n\n# A\n"}) == ["frontmatter"]
+
 # A pull request cannot approve its own domains when a trusted policy root is used.
 untrusted = make_root({"knowledge/a.md": "# A\n\n[x](https://unknown.test/)\n"})
 (untrusted / "governance/policy/allowed-link-domains.txt").write_text("unknown.test\n", encoding="utf-8")
