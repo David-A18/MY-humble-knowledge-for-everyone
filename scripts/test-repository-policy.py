@@ -78,6 +78,27 @@ assert rules({"knowledge/a.md": "# A\n\n<details><summary>More</summary>Text</de
 assert rules({"knowledge/a.md": "# A\n\n<details open onclick=\"x()\">\n"}) == ["raw-html"]
 assert rules({"knowledge/a.md": "# A\n\n![photo](https://kubernetes.io/a.png)\n"}) == ["media"]
 assert rules({"knowledge/a.md": "# A\n\n![local](diagram.svg)\n"}) == ["media"]
+
+# Images from the contributor studio (beta 11): a still WebP next to the page, with a description.
+def webp(width: int = 64, height: int = 48, animated: bool = False) -> bytes:
+    """A minimal extended WebP header: enough for the size and animation checks."""
+    payload = b"VP8X" + (10).to_bytes(4, "little") + bytes([0x02 if animated else 0, 0, 0, 0])
+    payload += (width - 1).to_bytes(3, "little") + (height - 1).to_bytes(3, "little")
+    return b"RIFF" + (4 + len(payload)).to_bytes(4, "little") + b"WEBP" + payload
+
+
+IMG_PAGE = "# A\n\n![The rollback flow, from deploy to restore](images/flow.webp)\n"
+assert rules({"knowledge/k8s/a.md": IMG_PAGE, "knowledge/k8s/images/flow.webp": webp()}) == []
+assert rules({"knowledge/k8s/a.md": "# A\n\n![](images/flow.webp)\n", "knowledge/k8s/images/flow.webp": webp()}) == ["media"], "a description is required"
+assert rules({"knowledge/k8s/a.md": "# A\n\n![A flow][f]\n\n[f]: images/flow.webp\n", "knowledge/k8s/images/flow.webp": webp()}) == ["media"], "no image references"
+assert rules({"knowledge/k8s/a.md": "# A\n\n![A flow](images/flow.png)\n"}) == ["media"]
+assert rules({"knowledge/k8s/a.md": "# A\n\n![A flow](../images/flow.webp)\n"}) == ["media"], "only the folder next to the page"
+assert rules({"examples/a.md": "# A\n\n![A flow](images/flow.webp)\n", "examples/images/flow.webp": webp()}) == ["binary", "file-type", "media"], "only in the knowledge bundle"
+assert rules({"knowledge/k8s/images/flow.webp": webp(animated=True)}) == ["media"], "no animations"
+assert rules({"knowledge/k8s/images/flow.webp": webp(4000, 100)}) == ["media"], "at most 2048 px a side"
+assert rules({"knowledge/k8s/images/flow.webp": b"\x89PNG\r\n\x1a\n" + b"\0" * 40}) == ["media"], "a PNG renamed .webp"
+assert rules({"knowledge/k8s/images/Flow.webp": webp()}) == ["binary", "file-type"], "plain lowercase names only"
+assert rules({"knowledge/k8s/images/flow.webp": webp() + b"\0" * module.MAX_BYTES_IMAGE}) == ["file-size"]
 assert rules({"knowledge/a.md": "# A\n\n```html\n<script src=\"x.js\"></script>\n<img src=\"https://evil.test/a.png\">\n```\n"}) == [], "code blocks are examples"
 assert rules({"knowledge/a.md": "# A\n\nUse `<script>` tags carefully.\n"}) == [], "inline code is an example"
 
