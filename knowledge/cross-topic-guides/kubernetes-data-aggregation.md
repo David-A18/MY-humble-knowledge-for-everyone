@@ -27,6 +27,9 @@ sources:
 - id: persistent-volumes
   resource: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
   title: Kubernetes persistent volume claims and reclaim policy
+- id: client-errors
+  resource: https://github.com/dpkp/kafka-python/blob/2.2.15/kafka/errors.py
+  title: kafka-python 2.2.15 error classification
 ---
 
 # Kafka data aggregation on Kubernetes
@@ -108,7 +111,7 @@ python examples/cross-topic-guides/data-aggregation/test_consume.py
 python examples/cross-topic-guides/data-aggregation/validate-lab.py --report /tmp/kb-aggregation-report.json
 ~~~
 
-What it does: installs checksum-pinned tools and the pinned client, runs four
+What it does: installs checksum-pinned tools and the pinned client, runs seven
 local contract tests, then builds the consumer image and executes the disposable
 cluster test. The tests use temporary SQLite state and a fake Kafka consumer;
 the runner uses an actual broker, group offsets, Pods and persistent volumes.
@@ -140,6 +143,13 @@ accepted events in minute two. It retains one late record and a watermark of
 [crash helper](../../examples/cross-topic-guides/data-aggregation/crash-after-state.py)
 is lab-only: it exits immediately after the state engine returns from a
 committed transaction, before the existing consumer's offset commit.
+
+On retryable Kafka errors or a failed group commit, the sample closes the client
+with auto-commit disabled, waits one second, and creates a fresh client in the
+same Python process. It resumes from the broker-committed position using the
+saved SQLite state. Non-retryable Kafka failures and invalid input remain fatal.
+The fixed delay is a small lab policy; production retry budgets and backoff need
+separate design.[^kafka-python-consumer][^client-errors]
 
 ## Input rules and operational limits
 
@@ -199,7 +209,7 @@ to deploy those versions in production. The
 [workflow](../../.github/workflows/kafka-aggregation-lab.yml) records
 revision-specific execution. Hosted runtime evidence is pending for this revision.
 
-The four local contracts cover event-time/ID behavior and per-message commit
+The seven local contracts cover event-time/ID behavior and per-message commit
 ordering. Runtime assertions cover one partition, a broker Pod restart and one
 abrupt consumer exit. Node/disk loss, multi-broker failover, rebalancing across
 multiple state owners, poison-record quarantine, backups and migrations require
@@ -219,3 +229,5 @@ separate evidence. No cloud infrastructure is provisioned.
 [^kafka-python-producer]: [kafka-python 2.2.15 producer](https://kafka-python.readthedocs.io/en/2.2.15/apidoc/KafkaProducer.html).
 [^sqlite-transactions]: [Python 3.13 SQLite transactions](https://docs.python.org/3.13/library/sqlite3.html#sqlite3-controlling-transactions).
 [^persistent-volumes]: [Kubernetes persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/).
+
+[^client-errors]: [kafka-python 2.2.15 error classification](https://github.com/dpkp/kafka-python/blob/2.2.15/kafka/errors.py).

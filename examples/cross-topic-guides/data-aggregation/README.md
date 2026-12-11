@@ -3,8 +3,8 @@
 Run from the repository root using the [tutorial](../../../knowledge/cross-topic-guides/kubernetes-data-aggregation.md).
 
 - `aggregate.py`: atomic deduplication, event-time windows and explicit late records.
-- `consume.py`: commits each processed partition's next offset after saving SQLite state.
-- `test_aggregate.py` and `test_consume.py`: four offline event-time/replay/commit-order contracts.
+- `consume.py`: commits each processed partition's next offset after saving SQLite state; rebuilds failed retryable clients without restarting Python.
+- `test_aggregate.py` and `test_consume.py`: seven offline event-time/replay/commit-order/recovery contracts.
 - `kafka.yaml`: digest-pinned, single-broker teaching deployment with a dedicated data PVC.
 - `consumer.yaml`: one state-writing consumer and its separate SQLite PVC.
 - `Dockerfile` and `requirements.txt`: digest-pinned Python base and hash-pinned client wheel.

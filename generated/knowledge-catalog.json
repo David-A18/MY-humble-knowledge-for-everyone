@@ -1700,7 +1700,8 @@
         "kafka-python-consumer",
         "kafka-python-producer",
         "sqlite-transactions",
-        "persistent-volumes"
+        "persistent-volumes",
+        "client-errors"
       ],
       "stale_after": null,
       "status": "draft",

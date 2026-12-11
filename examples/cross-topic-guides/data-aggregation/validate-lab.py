@@ -205,9 +205,11 @@ def main():
             report["error"] = str(error)
             if created:
                 for command in (("get", "pods,pvc", "-n", NAMESPACE, "-o", "wide"),
+                                ("get", "pods", "-n", NAMESPACE, "-o", "json"),
                                 ("get", "events", "-n", NAMESPACE, "--sort-by=.lastTimestamp"),
                                 ("logs", "-n", NAMESPACE, "deployment/kafka"),
                                 ("logs", "-n", NAMESPACE, "deployment/aggregator"),
+                                ("logs", "-n", NAMESPACE, "deployment/aggregator", "--previous"),
                                 ("logs", "-n", NAMESPACE, "crash-consumer")):
                     try:
                         print(kube(*command).stdout, file=sys.stderr)

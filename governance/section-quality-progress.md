@@ -2,7 +2,7 @@
 
 ## Kafka aggregation runtime
 
-Reviewed Kafka 4.0, kafka-python 2.2.15, Python 3.13 SQLite and Kubernetes storage sources on 2026-12-11. Added a private-kind lab for concrete totals/late records, consumer replacement, broker PVC recovery, a crash between SQLite and Kafka commits, duplicate replay and storage/cluster cleanup. Four offline contracts and 24/26 required local checks pass. The existing Windows executable-bit fixture and missing live dependencies/moderation-review labels remain separate limitations. Hosted runtime validation is pending. No concept was promoted from draft.
+Reviewed Kafka 4.0, kafka-python 2.2.15, Python 3.13 SQLite and Kubernetes storage sources on 2026-12-11. Added a private-kind lab for concrete totals/late records, consumer replacement, broker PVC recovery, a crash between SQLite and Kafka commits, duplicate replay and storage/cluster cleanup. Seven offline contracts and 24/26 required local checks pass. The existing Windows executable-bit fixture and missing live dependencies/moderation-review labels remain separate limitations. The first eleven-check runtime run passed; a stronger container-ID assertion then exposed a consumer process restart during broker outage. The sample now rebuilds retryable Kafka clients with auto-commit disabled and retains fatal input/authorization behavior. Current runtime validation is pending. No concept was promoted from draft.
 
 ## Collector delivery and failure lab
 
