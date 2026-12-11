@@ -52,6 +52,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Added a reproducible Kafka aggregation crash/replay and broker-recovery lab with pinned images, persistent state and runtime CI.
+
 - Added a Claude Code managed marketplace update brief.
 
 - Added a source-reviewed S3 object-version recovery guide.

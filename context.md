@@ -26,6 +26,10 @@ Use the [kro lab](knowledge/kubernetes/applications-and-tools/kro/application-la
 
 Use the [Collector lab](knowledge/kubernetes/observability/collector-lab.md) to distinguish OTLP receiver acceptance, downstream debug evidence, bounded backend retries and gateway outage/recovery. Its runner creates an isolated kind cluster and checks cleanup; debug output is not durable trace storage.
 
+## Kafka aggregation runtime routing
+
+Use the [aggregation tutorial](knowledge/cross-topic-guides/kubernetes-data-aggregation.md) for a one-partition Kafka/SQLite example, exact duplicate/late-event expectations and the crash gap between state and offset commits. Offline contracts and disposable-cluster runtime evidence have separate scopes; the single-node PVCs provide no replica or node-loss protection.
+
 ## AWS identity routing
 
 Use [governance and human access](knowledge/cloud/aws/governance-and-access/index.md) for organization/account ownership, workforce federation, guardrails and offboarding. Use [AWS security](knowledge/cloud/aws/security/index.md) for request evaluation, credential behavior, workload identity and data/security operations. The access-review lab is a synthetic inventory join, never an IAM evaluator or session-containment attestation.
