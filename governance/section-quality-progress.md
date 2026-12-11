@@ -1,5 +1,9 @@
 # Section quality progress
 
+## Kafka aggregation runtime
+
+Reviewed Kafka 4.0, kafka-python 2.2.15, Python 3.13 SQLite and Kubernetes storage sources on 2026-12-11. Added a private-kind lab for concrete totals/late records, consumer replacement, broker PVC recovery, a crash between SQLite and Kafka commits, duplicate replay and storage/cluster cleanup. Four offline contracts and 24/26 required local checks pass. The existing Windows executable-bit fixture and missing live dependencies/moderation-review labels remain separate limitations. Hosted runtime validation is pending. No concept was promoted from draft.
+
 ## Collector delivery and failure lab
 
 Reviewed official OTLP, Collector configuration and versioned 0.139.0 exporter sources on 2026-11-30. Replaced the manual backend-failure suggestion with a private-kind runner that checks named downstream spans, reconnect-before-expiry, retry exhaustion, gateway outage/restart and cleanup. Fixed the command working directory. The three mocked sender contracts pass locally. Twenty-one of twenty-three required local checks pass: the existing POSIX executable-bit fixture fails on Windows, and the live GitHub label check still reports missing dependencies and moderation-review labels. The [hosted pull-request run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/46400291633) passed all ten assertions on Collector 0.139.0, Kubernetes 1.34.0, kind 0.30.0, kubectl 1.34.1, Docker 28.0.4 and Python 3.13.18. The [runtime report](../examples/kubernetes/observability/runtime-evidence.json) records downstream delivery, reconnect-before-expiry, retry exhaustion, gateway outage/restart and complete cleanup. The first run exposed nullable EndpointSlice endpoints; the runner now handles that empty API state. No concept was promoted from draft.

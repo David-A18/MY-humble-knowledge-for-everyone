@@ -1,5 +1,9 @@
 # Knowledge bundle log
 
+## 2026-12-11
+
+- Expanded the Kafka aggregation tutorial with exact state/offset expectations, broker and consumer recovery, forced crash/replay, and disposable-cluster cleanup.
+
 ## 2026-11-30
 
 - Expanded the Collector lab with downstream span checks, bounded retries, failure recovery and isolated cleanup. Runtime results are revision-specific in the linked workflow.
