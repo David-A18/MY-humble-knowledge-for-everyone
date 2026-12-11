@@ -44,6 +44,13 @@ DANGEROUS_EXTENSIONS = {
     "png", "jpg", "jpeg", "gif", "webp", "bmp", "svg", "ico", "tif", "tiff", "heic",
     "mp4", "mov", "avi", "mkv", "webm", "wmv", "flv", "mp3", "wav", "ogg", "flac", "m4a",
 }
+# Images (beta 11 of the website): only WebP files made by the contributor studio's image pipeline, in an images/ folder
+# next to the page that shows them, with a plain name, at most 2048 px a side, one frame, and a description in the page.
+KNOWLEDGE_IMAGE = re.compile(r"^knowledge/(?:[a-z0-9][a-z0-9._-]*/)+images/[a-z0-9][a-z0-9-]{0,79}\.webp$")
+IMAGE_LINK = re.compile(r"^images/[a-z0-9][a-z0-9-]{0,79}\.webp$")
+MAX_BYTES_IMAGE = 2_000_000
+MAX_IMAGE_SIDE = 2048
+ALT_MAX = 300
 MAX_BYTES_DEFAULT = 1_000_000
 MAX_BYTES_KNOWLEDGE = 100_000
 IGNORED_PREFIXES = (".git/", "node_modules/")
@@ -133,6 +140,40 @@ def load_list(path: Path) -> set[str]:
     return {line.split("#", 1)[0].strip().lower() for line in path.read_text(encoding="utf-8").splitlines()} - {""}
 
 
+def webp_size(data: bytes) -> tuple[int, int, bool] | None:
+    """Width, height and whether it is animated, for a WebP file; None when it is not one."""
+    if len(data) < 30 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+        return None
+    chunk = data[12:16]
+    if chunk == b"VP8 " and data[23:26] == b"\x9d\x01\x2a":
+        return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF, False
+    if chunk == b"VP8L" and data[20] == 0x2F:
+        bits = int.from_bytes(data[21:25], "little")
+        return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1, False
+    if chunk == b"VP8X":
+        return int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1, bool(data[20] & 0x02)
+    return None
+
+
+def check_image(root: Path, mode: str, rel: str) -> list[Finding]:
+    """A page image: a real, still WebP of bounded size, not executable."""
+    findings: list[Finding] = []
+    if mode == "100755":
+        findings.append(Finding(rel, 0, "file-type", "executable permission is only allowed for maintained scripts/"))
+    data = (root / rel).read_bytes()
+    if len(data) > MAX_BYTES_IMAGE:
+        findings.append(Finding(rel, 0, "file-size", f"{len(data)} bytes exceeds the {MAX_BYTES_IMAGE}-byte limit for images"))
+    size = webp_size(data)
+    if size is None:
+        return findings + [Finding(rel, 0, "media", "an image must be a WebP file made by the contributor studio")]
+    width, height, animated = size
+    if animated:
+        findings.append(Finding(rel, 0, "media", "animated images are not allowed"))
+    if max(width, height) > MAX_IMAGE_SIDE:
+        findings.append(Finding(rel, 0, "media", f"images may be at most {MAX_IMAGE_SIDE} px a side ({width} x {height})"))
+    return findings
+
+
 def check_file(root: Path, mode: str, rel: str) -> list[Finding]:
     findings: list[Finding] = []
     name = rel.rsplit("/", 1)[-1]
@@ -141,6 +182,8 @@ def check_file(root: Path, mode: str, rel: str) -> list[Finding]:
         return [Finding(rel, 0, "file-type", "git submodules are not allowed")]
     if mode == "120000":
         return [Finding(rel, 0, "file-type", "symbolic links are not allowed")]
+    if KNOWLEDGE_IMAGE.match(rel):
+        return check_image(root, mode, rel)
     if mode == "100755" and not rel.startswith(EXECUTABLE_ALLOWED_PREFIXES):
         findings.append(Finding(rel, 0, "file-type", "executable permission is only allowed for maintained scripts/"))
     if rel.startswith("knowledge/") and suffix not in KNOWLEDGE_EXTENSIONS:
@@ -321,7 +364,11 @@ def check_markdown(rel: str, markdown: str, allowed_domains: set[str], allowed_p
         if kind == "link":
             link(line, value)
         elif kind == "image":
-            findings.append(Finding(rel, line, "media", "images are not allowed; describe the idea in text or use a Mermaid diagram"))
+            alt = str(node.get("alt", "")).strip()
+            if not (rel.startswith("knowledge/") and IMAGE_LINK.match(value) and "alt" in node):
+                findings.append(Finding(rel, line, "media", "only images from the contributor studio are allowed, written ![description](images/name.webp); otherwise describe the idea in text or use a Mermaid diagram"))
+            elif len(alt) < 3 or len(alt) > ALT_MAX:
+                findings.append(Finding(rel, line, "media", f"an image needs a description of what it shows (alt text, 3 to {ALT_MAX} characters)"))
         elif kind == "html":
             raw_html(line, value)
         else:

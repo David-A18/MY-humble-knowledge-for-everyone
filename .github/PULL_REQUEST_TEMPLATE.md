@@ -8,7 +8,7 @@
 ## Content checklist
 
 - [ ] Knowledge changes are Markdown files under `knowledge/`; runnable lab files are text files under `examples/`.
-- [ ] No images, video, binaries, archives, or executables are added.
+- [ ] No video, binaries, archives, or executables are added; images only as studio WebP files in an `images/` folder next to their page, each with a description.
 - [ ] External links use `https://` and allowlisted domains; any new domain is added to `governance/policy/allowed-link-domains.txt` with a reason below.
 - [ ] New knowledge directories include an `index.md`, and new pages are listed in their parent index.
 - [ ] Pages open with a plain explanation and keep one reader outcome.
