@@ -24,7 +24,7 @@ Use the [kro lab](knowledge/kubernetes/applications-and-tools/kro/application-la
 
 ## Collector runtime routing
 
-Use the [Collector lab](knowledge/kubernetes/observability/collector-lab.md) to distinguish OTLP receiver acceptance, downstream debug evidence, bounded backend retries and gateway outage/recovery. Its runner creates an isolated kind cluster and checks cleanup; debug output is not durable trace storage.
+Use the [Collector lab](knowledge/kubernetes/observability/collector-lab.md) to distinguish OTLP receiver acceptance, downstream debug evidence, bounded backend retries and gateway outage/recovery. Its runner creates an isolated kind cluster, requires backend Pod deletion before outage sends, verifies replacement identities and checks cleanup. EndpointSlice API state alone is not a traffic cutoff; debug output is not durable trace storage.
 
 ## Kafka aggregation runtime routing
 

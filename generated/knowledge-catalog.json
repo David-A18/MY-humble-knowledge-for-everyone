@@ -4327,7 +4327,11 @@
         "debug-exporter",
         "http-client",
         "kubectl-forward",
-        "service-endpoints"
+        "service-endpoints",
+        "service-proxy-sync",
+        "pod-termination",
+        "kubectl-scale",
+        "kubectl-wait"
       ],
       "stale_after": null,
       "status": "draft",
