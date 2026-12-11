@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- Replaced the Collector lab's Service-selector outage with verified backend Pod deletion and replacement, preserving retry/drop and recovery assertions.
+
 - Expanded the Kafka aggregation tutorial with exact state/offset expectations, broker and consumer recovery, forced crash/replay, and disposable-cluster cleanup.
 
 ## 2026-11-30

@@ -36,6 +36,18 @@ sources:
 - id: service-endpoints
   resource: https://kubernetes.io/docs/concepts/services-networking/service/#endpointslices
   title: Kubernetes Service endpoints
+- id: service-proxy-sync
+  resource: https://kubernetes.io/docs/reference/networking/virtual-ips/#optimizing-iptables-mode-performance
+  title: Service proxy synchronization
+- id: pod-termination
+  resource: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination
+  title: Pod termination
+- id: kubectl-scale
+  resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_scale/
+  title: kubectl scale
+- id: kubectl-wait
+  resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/
+  title: kubectl wait
 ---
 
 # OpenTelemetry Collector delivery and failure lab
@@ -73,31 +85,40 @@ What it does: installs only kind and kubectl, checks the sender against mocked
 responses, then exercises real Collectors in a disposable kind cluster. Choose
 another empty tool directory if that path exists. The mocks establish the sender
 contract; the runtime report establishes delivery and failure observations.
-Expect `status: passed` and ten true checks, including cleanup.
+Expect `status: passed` and twelve true checks, including cleanup.
 
 ## Follow each failure
 
 The gateway uses a memory limiter and a one-second batch processor. Its OTLP HTTP
 exporter appends `/v1/traces` to the backend base URL. The configured queue holds
 at most ten requests, with one consumer; each export attempt has a two-second
-timeout and a thirty-second retry budget. Those are deliberately small teaching
+timeout and a sixty-second retry budget. The recovery window allows a replacement
+backend Pod to become ready. These are deliberately small teaching
 values. They are not production sizing recommendations.[^collector-configuration][^http-exporter][^exporter-helper]
 
 | Step | Observed result required by the runner |
 | --- | --- |
 | Healthy pipeline | Sender accepts the response; the backend log contains that span's unique name. |
-| Backend Service disconnected | No ready backend endpoints; receiver accepts a new span; gateway logs an actual export retry; backend has no matching span. |
-| Reconnect within retry budget | The previously accepted span appears in the backend log without a second send. |
-| Disconnect beyond retry budget | Gateway logs a data drop; backend has no matching span. |
+| Running backend | The outage guard must reject this state before any outage assertion. |
+| Backend stopped | Deployment scaled to zero and backend Pods deleted before sending; receiver accepts a new span and gateway logs an actual export retry. |
+| Restart within retry budget | The previously accepted span appears in the replacement backend's log without a second send. |
+| Backend remains stopped past retry budget | Gateway logs retries and a data drop; archived backend logs have no matching span. |
 | Reconnect after expiry | A fresh span arrives; the dropped marker stays absent during the bounded observation. |
+| Backend identity | Three distinct Pod UIDs establish the original backend and both replacements. |
 | Gateway scaled to zero | Its Pod is deleted and the sender fails through the old forwarding connection. |
 | Gateway restored | New forwarding session; a fresh span reaches the backend. |
 | Cleanup | Namespace, kind cluster and labeled node containers are gone. |
 
-The backend outage changes its Service selector and waits for EndpointSlices to
-have no ready endpoint. It preserves the backend Pod so its logs remain
-available. HTTP keep-alives are disabled in this fixture so an existing
-connection cannot bypass that disconnection.[^service-endpoints][^http-client]
+The runner scales the backend Deployment to zero, waits for Pod deletion, and
+checks that no backend Pod exists immediately before each outage span. It
+archives the old synthetic debug logs before stopping the backend, then checks
+the replacement's logs after recovery. It also rejects a running backend as an
+invalid outage precondition.[^kubectl-scale][^kubectl-wait][^pod-termination]
+
+An empty EndpointSlice describes API state. It does not establish that Service
+proxy rules have already changed: kube-proxy synchronization can lag the API.
+The lab therefore establishes its outage through backend Pod deletion. HTTP
+keep-alives remain disabled in the teaching fixture.[^service-endpoints][^service-proxy-sync][^http-client]
 
 A successful OTLP response acknowledges this receiver's acceptance. It does not
 prove storage at the final destination. Check `partialSuccess.rejectedSpans` as
@@ -139,7 +160,7 @@ Forwarding alone is not a delivery test.[^kubectl-forward][^debug-exporter]
 | --- | --- |
 | Image pull or rollout timeout | Inspect Pod events and registry access; preserve the digest pin. |
 | Sender accepted, no backend span | Inspect gateway retry/drop logs, backend readiness, Service selector and EndpointSlices. |
-| Failure test delivers immediately | Keep `disable_keep_alives: true`; verify the selector and ready endpoints before sending. |
+| Failure test delivers immediately | Confirm zero backend replicas and completed Pod deletion before sending; empty EndpointSlices alone do not prove traffic has stopped. |
 | Sender connection refused | Check forwarding and gateway readiness; recreate forwarding after a Pod replacement. |
 | Retry expires before reconnection | Repeat with the automated runner; do not describe an expired span as buffered recovery. |
 
@@ -162,14 +183,19 @@ report files.
 
 ## Evidence and limits
 
-Official configuration, OTLP and resiliency sources reviewed on 2026-11-30,
-including the Collector 0.139.0 exporter references. That historical teaching
+Official Service proxy synchronization, Pod termination, kubectl scale/wait and
+Collector 0.139.0 retry configuration reviewed on 2026-12-11. The other Collector
+and OTLP references retain their 2026-11-30 source review. That historical teaching
 baseline is pinned by image digest; it is not a newest-release recommendation.
 The runtime uses Kubernetes 1.34.0, kind 0.30.0 and kubectl 1.34.1.
-The [recorded pull-request run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/46400291633)
-passed all ten runtime checks on 2026-11-30. Its
-[report](../../../examples/kubernetes/observability/runtime-evidence.json) records
-Python 3.13.18 and Docker 28.0.4 alongside the pinned versions. The
+The [earlier run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/46400291633)
+passed ten checks for the original Service-selector outage on 2026-11-30.
+A [later failure](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/48881707341)
+showed the supposed expiry span in the backend log while that test was waiting
+for a drop. The current runner replaces that precondition and adds two runtime
+guards. Its twelve-check execution is pending for this revision; the existing
+[report](../../../examples/kubernetes/observability/runtime-evidence.json) covers
+the earlier implementation. The
 [workflow](../../../.github/workflows/collector-delivery-lab.yml) checks subsequent
 revisions independently.
 
@@ -195,3 +221,7 @@ cannot preserve data across process loss.[^resiliency][^exporter-helper]
 [^http-client]: [Collector 0.139.0 HTTP client settings](https://github.com/open-telemetry/opentelemetry-collector/blob/v0.139.0/config/confighttp/README.md).
 [^kubectl-forward]: [kubectl port-forward](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_port-forward/).
 [^service-endpoints]: [Service EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/service/#endpointslices).
+[^service-proxy-sync]: [Service proxy synchronization](https://kubernetes.io/docs/reference/networking/virtual-ips/#optimizing-iptables-mode-performance).
+[^pod-termination]: [Pod termination](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination).
+[^kubectl-scale]: [kubectl scale](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_scale/).
+[^kubectl-wait]: [kubectl wait](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_wait/).

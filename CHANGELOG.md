@@ -52,6 +52,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Made Collector outage tests wait for backend Pod deletion, reject a running backend, and verify replacements; increased the bounded retry window for restart recovery.
+
 - Added a reproducible Kafka aggregation crash/replay and broker-recovery lab with pinned images, persistent state and runtime CI.
 
 - Added a Claude Code managed marketplace update brief.
