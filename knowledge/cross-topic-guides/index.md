@@ -9,7 +9,7 @@ Read [Start here](../start-here.md), check [local environment preflight](local-l
 ## Added learning guides
 
 - [IRSA S3 access on EKS: positive and negative tests](irsa-s3-access-on-eks.md) - Focused learning material and supporting examples.
-- [Kafka data aggregation on Kubernetes](kubernetes-data-aggregation.md) - Focused learning material and supporting examples.
+- [Kafka data aggregation on Kubernetes](kubernetes-data-aggregation.md) - Count event-time windows and verify persistent restart, crash replay and recovery.
 - [Cross-topic runnable examples](../../examples/cross-topic-guides/README.md) - Focused learning material and supporting examples.
 
 ## Quick paths
