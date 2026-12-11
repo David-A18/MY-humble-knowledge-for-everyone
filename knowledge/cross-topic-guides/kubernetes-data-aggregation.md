@@ -125,10 +125,10 @@ redundancy, even with acks=all.[^kafka-docker-guide][^kafka-python-producer]
 | Scenario | Evidence the runner requires |
 | --- | --- |
 | Initial delivery | Fixture occupies offsets 0 through 4; group commits 5; exact totals, watermark, seen IDs and late count match. |
-| Consumer Pod replacement | A different Pod UID reads the same state and group position. |
 | Broker stopped | Broker Pod is gone; a bounded producer call reports an expected Kafka availability failure; saved aggregates stay unchanged. |
 | Broker restored | A different broker Pod retains the log and group position through its PVC. |
-| Delivery resumes | The existing consumer processes a fresh event at offset 5 and commits 6. |
+| Delivery resumes | The same consumer Pod and container process a fresh event at offset 5 and commit 6. |
+| Consumer Pod replacement | A different Pod UID reads the same state and group position. |
 | Forced crash | A dedicated one-shot consumer saves crash at offset 6, then exits with code 73 before committing that offset. SQLite contains its update; Kafka still reports committed 6 and log end 7. |
 | Crash recovery | Normal consumer replays the event, reports duplicate, commits 7 and leaves the saved totals unchanged. |
 | Full fixture replay | Five more records reach offsets 7 through 11; committed position becomes 12; totals and late count stay unchanged. |

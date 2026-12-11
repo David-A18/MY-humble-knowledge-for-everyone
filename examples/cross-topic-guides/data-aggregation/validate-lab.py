@@ -140,15 +140,9 @@ def main():
                 "late_count": 1, "seen_ids": ["a", "b", "c", "late"]}
             require(client("snapshot") == expected, "Wrong totals, watermark, deduplication or late-event state")
             report["checks"]["fixture_totals_duplicates_and_late_events"] = True
-            old_uid = pod_for("aggregator")["metadata"]["uid"]
-            kube("delete", "pod", pod_for("aggregator")["metadata"]["name"], "-n", NAMESPACE, "--timeout=90s")
-            rollout("aggregator")
-            wait_for("replacement consumer", lambda: pod_for("aggregator").get("metadata", {}).get("uid") not in (None, old_uid))
-            require(client("snapshot") == expected and committed(5), "Consumer replacement changed state or offsets")
-            report["checks"]["consumer_pod_restart_preserves_state_and_offsets"] = True
-
             broker_uid = pod_for("kafka")["metadata"]["uid"]
             consumer_uid = pod_for("aggregator")["metadata"]["uid"]
+            consumer_container = pod_for("aggregator")["status"]["containerStatuses"][0]["containerID"]
             stop("kafka")
             failure = client("unavailable", synthetic("not-sent", 130, 999))
             require(failure["failed_as_expected"] and client("snapshot") == expected, "Outage changed saved aggregates")
@@ -165,7 +159,16 @@ def main():
             expected["seen_ids"] = ["a", "b", "c", "d", "late"]
             require(client("snapshot") == expected, "Wrong post-outage aggregate")
             require(pod_for("aggregator")["metadata"]["uid"] == consumer_uid, "Recovery required replacing the consumer")
+            require(pod_for("aggregator")["status"]["containerStatuses"][0]["containerID"] == consumer_container,
+                    "Recovery required restarting the consumer process")
             report["checks"]["existing_consumer_recovers_delivery"] = True
+
+            old_uid = pod_for("aggregator")["metadata"]["uid"]
+            kube("delete", "pod", pod_for("aggregator")["metadata"]["name"], "-n", NAMESPACE, "--timeout=90s")
+            rollout("aggregator")
+            wait_for("replacement consumer", lambda: pod_for("aggregator").get("metadata", {}).get("uid") not in (None, old_uid))
+            require(client("snapshot") == expected and committed(6), "Consumer replacement changed state or offsets")
+            report["checks"]["consumer_pod_restart_preserves_state_and_offsets"] = True
 
             stop("aggregator")
             auxiliary("crash-consumer", ["python", "crash-after-state.py"], False)
