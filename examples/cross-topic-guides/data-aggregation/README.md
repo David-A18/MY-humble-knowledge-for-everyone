@@ -10,6 +10,7 @@ Run from the repository root using the [tutorial](../../../knowledge/cross-topic
 - `Dockerfile` and `requirements.txt`: digest-pinned Python base and hash-pinned client wheel.
 - `lab-client.py`: synthetic producer, remote group/log positions and read-only state inspection.
 - `crash-after-state.py`: lab-only exit 73 after saving the crash event, before committing its Kafka offset.
+- [Recorded runtime evidence](runtime-evidence.json): eleven passed assertions, final state and offsets, source revision and workflow URL.
 - `lab-versions.json` and `validate-lab.py`: pinned tools and an isolated kind runtime test.
 
 ```bash

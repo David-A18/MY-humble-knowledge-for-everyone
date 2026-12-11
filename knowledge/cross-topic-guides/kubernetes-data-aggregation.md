@@ -207,10 +207,10 @@ sources reviewed on 2026-12-11. The historical teaching baseline pins Kafka
 4.0.0, Kubernetes 1.34.0, kind 0.30.0 and kubectl 1.34.1; it is not a recommendation
 to deploy those versions in production. The
 [workflow](../../.github/workflows/kafka-aggregation-lab.yml) records
-revision-specific execution. Hosted runtime evidence is pending for this revision.
+revision-specific execution. The [recorded pull-request run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/48877914198) passed all eleven checks on 2026-12-11. Its [JSON report](../../examples/cross-topic-guides/data-aggregation/runtime-evidence.json) records Python 3.13.18 in both runner and consumer, Docker 28.0.4, and the pinned broker/client and cluster versions. Subsequent revisions require their own workflow results.
 
-The seven local contracts cover event-time/ID behavior and per-message commit
-ordering. Runtime assertions cover one partition, a broker Pod restart and one
+The seven local contracts cover event-time/ID behavior, per-message commit
+ordering, retryable recovery, and fatal input/authorization errors. Runtime assertions cover one partition, a broker Pod restart and one
 abrupt consumer exit. Node/disk loss, multi-broker failover, rebalancing across
 multiple state owners, poison-record quarantine, backups and migrations require
 separate evidence. No cloud infrastructure is provisioned.
