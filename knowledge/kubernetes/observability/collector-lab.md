@@ -193,9 +193,7 @@ passed ten checks for the original Service-selector outage on 2026-11-30.
 A [later failure](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/48881707341)
 showed the supposed expiry span in the backend log while that test was waiting
 for a drop. The current runner replaces that precondition and adds two runtime
-guards. Its twelve-check execution is pending for this revision; the existing
-[report](../../../examples/kubernetes/observability/runtime-evidence.json) covers
-the earlier implementation. The
+guards. The [guarded pull-request run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/48884011239) passed all twelve checks. Its [report](../../../examples/kubernetes/observability/pod-outage-evidence.json) records three distinct backend Pod UIDs, the observed retry-expiry duration, Python 3.13.18 and Docker 28.0.4. The [earlier report](../../../examples/kubernetes/observability/runtime-evidence.json) remains available for the selector-based implementation. The
 [workflow](../../../.github/workflows/collector-delivery-lab.yml) checks subsequent
 revisions independently.
 

@@ -1,0 +1,38 @@
+{
+  "revision": "8ce7542767712021d12cb1b7d0bbac9b19370805",
+  "branch": "codex/collector-outage-guard",
+  "url": "https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/48884011239",
+  "event": "pull_request",
+  "report": {
+    "checks": {
+      "pinned_gateway_and_backend_ready": true,
+      "receiver_acceptance_and_downstream_delivery": true,
+      "running_backend_rejected_as_outage": true,
+      "backend_outage_accepts_then_retries": true,
+      "buffered_span_delivered_after_reconnect": true,
+      "retry_budget_exhaustion_observed": true,
+      "fresh_delivery_recovers_without_expired_span": true,
+      "backend_pod_deletions_and_replacements_verified": true,
+      "gateway_outage_fails_sender": true,
+      "gateway_restart_restores_delivery": true,
+      "lab_namespace_deleted": true,
+      "cluster_and_nodes_deleted": true
+    },
+    "versions": {
+      "python": "3.13.18",
+      "collector": "0.139.0",
+      "kind": "kind v0.30.0 go1.24.6 linux/amd64",
+      "kubectl": "v1.34.1",
+      "docker": "28.0.4",
+      "kubernetes": "v1.34.0"
+    },
+    "cluster": "kb-collector-z-kx1twi",
+    "backend_pod_uids": [
+      "59a933fa-7d51-4d34-af6e-2340be20927c",
+      "34006732-e593-43e6-a23f-c18a384eab2c",
+      "9b9f39cc-7578-4d3a-b1f5-6771c8cd792f"
+    ],
+    "retry_expiry_elapsed_seconds": 60.52,
+    "status": "passed"
+  }
+}

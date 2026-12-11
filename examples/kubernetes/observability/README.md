@@ -7,7 +7,8 @@ Run commands from the repository root. The [tutorial](../../../knowledge/kuberne
 - `send-span.py`: standard-library synthetic OTLP sender; checks partial rejection and does not retry.
 - `test-sender.py`: mocked receiver acceptance, rejection and connection-failure checks.
 - `lab-versions.json`: checksum-pinned kind/kubectl, node image and Collector image digest.
-- [Recorded runtime evidence](runtime-evidence.json): ten passed assertions from the linked pull-request run.
+- [Current runtime evidence](pod-outage-evidence.json): twelve passed assertions for backend Pod deletion/replacement and all delivery/drop/recovery/cleanup cases.
+- [Earlier runtime evidence](runtime-evidence.json): ten assertions for the previous selector-based implementation.
 - `validate-lab.py`: creates a private kind cluster, checks downstream delivery, backend Pod deletion/replacement, retry expiry, gateway outage/recovery and cleanup.
 
 ```bash
