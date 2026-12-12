@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 318,
+  "concept_count": 319,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5325,6 +5325,27 @@
         "code-review"
       ],
       "title": "Claude Code adds REVIEW.md support to local code reviews",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Claude Code v2.1.345 adds a way to resume workflows from the workflow picker while keeping completed agent work.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/claude-code-workflow-resume.md",
+      "published": "2026-12-12",
+      "source_ids": [
+        "claude-release",
+        "claude-commit"
+      ],
+      "stale_after": "2027-03-12",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "coding-agents",
+        "workflows"
+      ],
+      "title": "Claude Code can resume stopped or failed workflows",
       "type": "News Brief"
     },
     {
