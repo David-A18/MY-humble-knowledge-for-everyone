@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Clarified loopback and NodePort mappings in the kind custom cluster example.
+
 - Updated the December News briefs for Claude Code and Vercel Skills.
 
 - Clarified Git history searches and kind image troubleshooting.

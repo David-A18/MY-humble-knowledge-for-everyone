@@ -3298,7 +3298,9 @@
       "description": "Use this page to create local Kubernetes clusters with kind for development, CI, and platform-tooling labs.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/kind-custom-clusters.md",
-      "source_ids": [],
+      "source_ids": [
+        "kind-nodeport"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
