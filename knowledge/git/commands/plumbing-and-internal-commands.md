@@ -6,6 +6,10 @@ tags: [git, commands, plumbing]
 status: draft
 audience: Engineering learners and practitioners
 maintainer: unassigned
+sources:
+  - id: git-apply
+    title: Git apply command reference
+    resource: https://git-scm.com/docs/git-apply
 ---
 
 # Git plumbing and internal commands
@@ -47,6 +51,23 @@ git write-tree
 ```
 
 What it does: validates patches, computes object IDs, updates index metadata, and writes a tree object from the index.
+
+### Check a patch against its intended destination
+
+Run from the repository root with a patch you have reviewed. Choose the
+check that matches how you plan to apply the patch.[^git-apply]
+
+```bash
+git apply --check fix.patch
+git apply --check --cached fix.patch
+git apply --check --index fix.patch
+```
+
+What it does: checks the working tree, the index (staging area), and both,
+respectively. All three commands leave the patch unapplied. The third
+also requires the affected paths to match between the working tree and
+index. If the third fails while the first two pass, inspect staged and
+unstaged changes to those paths before applying the patch.[^git-apply]
 
 ## Low-level interrogators
 
@@ -200,3 +221,5 @@ What it does: checks Git Credential Manager, configures Git LFS tracking, or lau
 
 - [Complete Git command catalog](complete-command-catalog.md)
 - [Back to index](index.md)
+
+[^git-apply]: [Git apply command reference](https://git-scm.com/docs/git-apply)

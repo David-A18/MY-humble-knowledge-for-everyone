@@ -2,6 +2,8 @@
 
 ## 2026-12-12
 
+- Added repository search and recurring merge-conflict guides, plus CI and patch validation examples.
+
 - Added the Claude Code workflow recovery brief and expanded the platform and developer tooling guides with official references.
 
 ## 2026-12-11
