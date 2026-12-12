@@ -14,6 +14,7 @@ Use [manifest validation and regression tests](../kubernetes/applications-and-to
 
 | Section | Focus |
 | --- | --- |
+| [Search a repository with ripgrep](search-repositories-with-ripgrep.md) | Find literal text and diagnose excluded files. |
 | [Choose jq or yq](jq-and-yq-for-config-checks.md) | Inspect JSON and YAML and identify the expected yq implementation. |
 | [Docker Compose configuration](docker-compose-config.md) | Validate merged files and trace unexpected environment values. |
 | [Code quality](code-quality/index.md) | Static analysis, quality gates, pull request feedback, and CI/CD quality checks. |
