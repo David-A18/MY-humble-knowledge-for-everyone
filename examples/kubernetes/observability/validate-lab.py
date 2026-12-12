@@ -23,6 +23,10 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
+class BackendPresentError(RuntimeError):
+    """The backend has not been removed, so this is not yet a controlled outage."""
+
+
 def run(*command, timeout=180):
     result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8",
                             errors="replace", timeout=timeout)
@@ -55,6 +59,9 @@ def main():
         created = False
         forward = None
         forward_log = None
+        backend_live = True
+        backend_log_archive = []
+        last_backend_uid = None
 
         def kube(*command):
             return run("kubectl", "--kubeconfig", kubeconfig, "--context", context, *command)
@@ -99,25 +106,43 @@ def main():
             wait_for("port-forward", listening, 30)
             return f"http://127.0.0.1:{port}/v1/traces"
 
-        def endpoints_present():
-            slices = json.loads(kube("get", "endpointslices", "-n", "telemetry-lab", "-l",
-                                     "kubernetes.io/service-name=backend", "-o", "json"))["items"]
-            return any(e.get("conditions", {}).get("ready") is True
-                       for item in slices for e in (item.get("endpoints") or []))
+        def backend_pods():
+            return json.loads(kube("get", "pods", "-n", "telemetry-lab", "-l", "app=backend", "-o", "json"))["items"]
+
+        def require_backend_absent():
+            if backend_pods():
+                raise BackendPresentError("Backend Pods still exist; cannot start outage assertion")
 
         def backend_available(available):
-            selector = "backend" if available else "intentionally-unavailable"
-            kube("patch", "service", "backend", "-n", "telemetry-lab", "--type=merge",
-                 "-p", json.dumps({"spec": {"selector": {"app": selector}}}))
-            wait_for("backend endpoints " + str(available), lambda: endpoints_present() == available)
+            nonlocal backend_live, last_backend_uid
+            if not available:
+                pods = backend_pods()
+                require(len(pods) == 1, "Expected one backend Pod before stopping it")
+                last_backend_uid = pods[0]["metadata"]["uid"]
+                backend_log_archive.append(logs("backend"))
+                kube("scale", "deployment/backend", "-n", "telemetry-lab", "--replicas=0")
+                kube("wait", "--for=delete", "pod", "-n", "telemetry-lab", "-l", "app=backend", "--timeout=90s")
+                require_backend_absent()
+                backend_live = False
+            else:
+                kube("scale", "deployment/backend", "-n", "telemetry-lab", "--replicas=1")
+                kube("rollout", "status", "deployment/backend", "-n", "telemetry-lab", "--timeout=120s")
+                pods = backend_pods()
+                require(len(pods) == 1 and pods[0]["metadata"]["uid"] != last_backend_uid,
+                        "Backend must recover in a replacement Pod")
+                report["backend_pod_uids"].append(pods[0]["metadata"]["uid"])
+                backend_live = True
 
-        def send_named(label):
+        def send_named(label, outage=False):
+            if outage:
+                require_backend_absent()
             name = "kb-lab-" + label + "-" + uuid.uuid4().hex
             sender.send(endpoint, name)
             return name
 
         def delivered(name):
-            return name in logs("backend")
+            current = logs("backend") if backend_live else ""
+            return name in "\n".join([*backend_log_archive, current])
 
         try:
             require(cluster not in run("kind", "get", "clusters").split(), "Cluster already exists")
@@ -147,22 +172,33 @@ def main():
             baseline = send_named("baseline")
             wait_for("baseline downstream span", lambda: delivered(baseline))
             report["checks"]["receiver_acceptance_and_downstream_delivery"] = True
+            report["backend_pod_uids"] = [backend_pods()[0]["metadata"]["uid"]]
+            try:
+                require_backend_absent()
+            except BackendPresentError:
+                report["checks"]["running_backend_rejected_as_outage"] = True
+            else:
+                raise RuntimeError("Outage guard accepted a running backend")
 
-            # Keep the backend Pod for its logs; remove only its Service endpoints.
+            # Pod deletion establishes the outage; EndpointSlice updates alone do not.
             backend_available(False)
             retries = logs("collector").count("Exporting failed. Will retry")
-            buffered = send_named("buffered")
+            buffered = send_named("buffered", outage=True)
             wait_for("actual retry", lambda: logs("collector").count("Exporting failed. Will retry") > retries, 15)
             require(not delivered(buffered), "Span reached disconnected backend")
             report["checks"]["backend_outage_accepts_then_retries"] = True
             backend_available(True)
-            wait_for("buffered span after reconnect", lambda: delivered(buffered), 25)
+            wait_for("buffered span after reconnect", lambda: delivered(buffered), 45)
             report["checks"]["buffered_span_delivered_after_reconnect"] = True
 
             backend_available(False)
             drops = logs("collector").count("Dropping data")
-            expired = send_named("expired")
-            wait_for("retry exhaustion and data drop", lambda: logs("collector").count("Dropping data") > drops, 60)
+            retries = logs("collector").count("Exporting failed. Will retry")
+            expiry_started = time.monotonic()
+            expired = send_named("expired", outage=True)
+            wait_for("retry during expiry outage", lambda: logs("collector").count("Exporting failed. Will retry") > retries, 15)
+            wait_for("retry exhaustion and data drop", lambda: logs("collector").count("Dropping data") > drops, 90)
+            report["retry_expiry_elapsed_seconds"] = round(time.monotonic() - expiry_started, 2)
             require(not delivered(expired), "Expired span reached disconnected backend")
             report["checks"]["retry_budget_exhaustion_observed"] = True
             backend_available(True)
@@ -171,6 +207,8 @@ def main():
             time.sleep(5)
             require(not delivered(expired), "Dropped span unexpectedly reappeared")
             report["checks"]["fresh_delivery_recovers_without_expired_span"] = True
+            require(len(set(report["backend_pod_uids"])) == 3, "Expected two backend replacements")
+            report["checks"]["backend_pod_deletions_and_replacements_verified"] = True
 
             kube("scale", "deployment/collector", "-n", "telemetry-lab", "--replicas=0")
             kube("wait", "--for=delete", "pod", "-n", "telemetry-lab", "-l", "app=collector", "--timeout=90s")
@@ -195,6 +233,7 @@ def main():
         except Exception as error:
             report["error"] = str(error)
             if created:
+                print("Archived backend logs\n" + "\n".join(backend_log_archive), file=sys.stderr)
                 for name in ("collector", "backend"):
                     try:
                         print("Diagnostic logs for " + name + "\n" + logs(name), file=sys.stderr)

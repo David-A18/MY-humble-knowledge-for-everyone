@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Allowed images from the website's contributor studio: still WebP files of at most 2048 px a side in an `images/` folder next to their page, each with a description, checked by the repository policy.
+
+- Closed two ways past the link check by parsing Markdown with the same parser the website uses, extended it to frontmatter addresses, and added the already cited mkdocs.org and backstage.io to the domain allowlist.
+
+- Changed the trusted content scan to fetch pull-request files as data, so contributions from forks can be scanned without checking them out.
+
 - Added a Kubernetes PVC troubleshooting check for Pod templates that bypass scheduler placement.
 
 - Added DNS policy troubleshooting for host-networked Kubernetes Pods.
@@ -47,6 +53,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Documented how to identify deletions and replacements when reviewing saved Terraform plans.
 
 ### Added
+
+- Made Collector outage tests wait for backend Pod deletion, reject a running backend, and verify replacements; increased the bounded retry window for restart recovery.
+
+- Added a reproducible Kafka aggregation crash/replay and broker-recovery lab with pinned images, persistent state and runtime CI.
 
 - Added a Claude Code managed marketplace update brief.
 

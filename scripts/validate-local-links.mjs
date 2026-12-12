@@ -84,7 +84,8 @@ function walkMarkdown(root, ignoredParts = defaultIgnoredParts) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const fullPath = path.join(dir, entry.name);
       const rel = toPosix(path.relative(root, fullPath));
-      if (ignoredParts.some((part) => rel === part || rel.startsWith(`${part}/`))) {
+      // Installed packages are never part of the repository, wherever they sit (scripts/node_modules).
+      if (entry.name === "node_modules" || ignoredParts.some((part) => rel === part || rel.startsWith(`${part}/`))) {
         continue;
       }
       if (entry.isDirectory()) {

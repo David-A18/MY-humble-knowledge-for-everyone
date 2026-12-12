@@ -1697,7 +1697,11 @@
       "source_ids": [
         "kafka-docker-guide",
         "kafka-delivery-semantics",
-        "kafka-python-consumer"
+        "kafka-python-consumer",
+        "kafka-python-producer",
+        "sqlite-transactions",
+        "persistent-volumes",
+        "client-errors"
       ],
       "stale_after": null,
       "status": "draft",
@@ -1705,7 +1709,7 @@
         "cross-topic-guides"
       ],
       "title": "Kafka data aggregation on Kubernetes",
-      "type": "Explanation"
+      "type": "Tutorial"
     },
     {
       "audience": "Engineering learners and practitioners",
@@ -4323,7 +4327,11 @@
         "debug-exporter",
         "http-client",
         "kubectl-forward",
-        "service-endpoints"
+        "service-endpoints",
+        "service-proxy-sync",
+        "pod-termination",
+        "kubectl-scale",
+        "kubectl-wait"
       ],
       "stale_after": null,
       "status": "draft",
