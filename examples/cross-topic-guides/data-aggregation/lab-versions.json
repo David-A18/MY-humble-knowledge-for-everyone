@@ -1,0 +1,25 @@
+{
+  "platform": "linux-amd64",
+  "tools": [
+    {
+      "name": "kind",
+      "version": "v0.30.0",
+      "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.30.0/kind-linux-amd64",
+      "sha256": "517ab7fc89ddeed5fa65abf71530d90648d9638ef0c4cde22c2c11f8097b8889",
+      "archive": false
+    },
+    {
+      "name": "kubectl",
+      "version": "v1.34.1",
+      "url": "https://dl.k8s.io/release/v1.34.1/bin/linux/amd64/kubectl",
+      "sha256": "7721f265e18709862655affba5343e85e1980639395d5754473dafaadcaa69e3",
+      "archive": false
+    }
+  ],
+  "kubernetes": "v1.34.0",
+  "node_image": "kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a",
+  "kafka": "4.0.0",
+  "kafka_python": "2.2.15",
+  "kafka_image": "apache/kafka:4.0.0@sha256:3f7b939115cd4872e9cee9369d80bd69712fde55f9902f46d793f64848dedc75",
+  "python_image": "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+}
