@@ -12,6 +12,7 @@ argo-cd.readthedocs.io
 argocd-image-updater.readthedocs.io
 arxiv.org
 aws.amazon.com
+backstage.io
 blog.crossplane.io
 cert-manager.io
 cisa.gov
@@ -71,6 +72,7 @@ learn.microsoft.com
 mariadb.com
 marketplace.upbound.io
 mermaid.js.org
+mkdocs.org
 modelcontextprotocol.io
 nginx.org
 oeil.europarl.europa.eu

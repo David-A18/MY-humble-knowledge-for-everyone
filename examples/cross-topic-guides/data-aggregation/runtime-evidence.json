@@ -1,0 +1,68 @@
+{
+  "revision": "11e5e5c0185ff1cb2eafeac907ad848d83c5bdd5",
+  "branch": "codex/kafka-aggregation-runtime",
+  "url": "https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/48877914198",
+  "event": "pull_request",
+  "report": {
+    "checks": {
+      "single_partition_broker_and_consumer_ready": true,
+      "fixture_totals_duplicates_and_late_events": true,
+      "broker_outage_rejects_producer_and_preserves_aggregate": true,
+      "broker_pvc_preserves_log_and_group_offset": true,
+      "existing_consumer_recovers_delivery": true,
+      "consumer_pod_restart_preserves_state_and_offsets": true,
+      "abrupt_crash_after_state_before_offset_verified": true,
+      "crash_replay_deduplicates_before_offset_commit": true,
+      "full_fixture_replay_preserves_aggregate": true,
+      "namespace_claims_and_local_volumes_deleted": true,
+      "cluster_and_node_containers_deleted": true
+    },
+    "versions": {
+      "python_runner": "3.13.18",
+      "kafka": "4.0.0",
+      "kafka_python": "2.2.15",
+      "kind": "kind v0.30.0 go1.24.6 linux/amd64",
+      "kubectl": "v1.34.1",
+      "docker": "28.0.4",
+      "python_container": "Python 3.13.18",
+      "kubernetes": "v1.34.0"
+    },
+    "cluster": "kb-aggregation-6y10aagl",
+    "final_state": {
+      "watermark": 110,
+      "totals": [
+        {
+          "region": "eu",
+          "window_start": 0,
+          "count": 2,
+          "amount_cents": 350,
+          "finalized": true
+        },
+        {
+          "region": "eu",
+          "window_start": 120,
+          "count": 3,
+          "amount_cents": 1700,
+          "finalized": false
+        }
+      ],
+      "late_count": 1,
+      "seen_ids": [
+        "a",
+        "b",
+        "c",
+        "crash",
+        "d",
+        "late"
+      ]
+    },
+    "final_offsets": {
+      "committed": 12,
+      "end": 12,
+      "partitions": [
+        0
+      ]
+    },
+    "status": "passed"
+  }
+}

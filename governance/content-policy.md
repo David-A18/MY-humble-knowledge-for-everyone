@@ -32,13 +32,22 @@ Every file must be valid UTF-8 text. The checks reject:
 
 Outside code blocks and inline code:
 
-- **No images or embedded media.** Explain ideas in text, tables, or
-  [Mermaid](https://mermaid.js.org/) diagrams.
+- **No embedded media, and images only from the contributor studio.** Explain
+  ideas in text, tables, or [Mermaid](https://mermaid.js.org/) diagrams. The one
+  exception is an image sent through the website's contributor studio, which
+  checks it, re-encodes it, and has the owner look at it: a still WebP of at most
+  2048 px a side in an `images/` folder next to the page, written
+  `![description](images/name.webp)` with a description of what it shows. Images
+  must be the contributor's own work, or CC0 or CC BY 4.0 with the source and
+  author named; no identifiable people; screenshots must hide names, emails,
+  account IDs and keys.
 - **No raw HTML**, except the harmless `<br>`, `<details>`, `<summary>`,
   `<kbd>`, `<sub>`, and `<sup>` without attributes.
-- **Links must be safe:**
+- **Links must be safe**, in the text and in frontmatter (`sources[].resource`
+  above all, which must be `https://` in `knowledge/`):
   - use `https://` (plain `http://` only for `localhost` and `example.com`);
-  - no `javascript:`, `data:`, `file:`, or other schemes;
+  - no `javascript:`, `data:`, `file:`, or other schemes, however written, and
+    no protocol-relative `//` addresses or backslashes;
   - no URL shorteners, raw IP addresses, user information before the host
     (`https://trusted@evil.test`), or internationalized or punycode host names;
   - no direct links to executables, archives, or media downloads;
@@ -51,7 +60,9 @@ maintainer approves each such link individually in the
 [URL prefix allowlist](policy/allowed-link-prefixes.txt).
 
 Code blocks are examples, so the link and HTML rules do not apply inside them.
-Reviewers still read them.
+Reviewers still read them. The checker parses Markdown with
+[micromark](https://github.com/micromark/micromark), which the website also uses,
+so a link is judged the way it renders, not by how its lines look.
 
 ## Respectful language
 
@@ -82,9 +93,11 @@ A pull request runs its own copy of the workflow and scripts, so it could edit a
 checker or a list to make its own content pass. Three controls prevent that:
 
 1. The **trusted content scan** runs after the gate, using the policy checker,
-   moderation scanner, and lists from the default branch. It reads the pull
-   request's files as data and never runs them. It publishes the
-   `trusted-content-scan` commit status.
+   moderation scanner, and lists from the default branch. It
+   [fetches the pull request's files as data](../scripts/fetch-untrusted-tree.py),
+   also from a fork, without checking them out, and never runs them. It publishes
+   the `trusted-content-scan` commit status, which fails when the files cannot
+   be fetched or scanned.
 2. **CODEOWNERS** requires a maintainer review for every change, including
    changes to `scripts/`, `governance/policy/`, and `.github/`.
 3. **Branch protection** requires the checks below before merging.
@@ -134,9 +147,11 @@ Apply these repository settings once. They cannot be stored in files.
 Run the policy and moderation checks before opening a pull request:
 
 ```bash
+python3 -m pip install --require-hashes -r scripts/requirements-policy.txt
+npm ci --prefix scripts --ignore-scripts
 python3 scripts/validate-repository-policy.py
 python3 scripts/moderate-content.py
 ```
 
-What it does: runs the same file, Markdown, link, and language rules as the
+What it does: installs the checker's pinned packages, then runs the same file, Markdown, link, and language rules as the
 repository gate on your working tree.

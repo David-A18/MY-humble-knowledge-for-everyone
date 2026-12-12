@@ -2758,7 +2758,7 @@ Then:
 ```bash
 curl -i \
   -H 'Host: api.example.com' \
-  -H 'apikey: REPLACE_ME' \
+  -H "apikey: ${APISIX_EXAMPLE_API_KEY:?Set APISIX_EXAMPLE_API_KEY}" \
   http://127.0.0.1:9080/orders/get
 ```
 
