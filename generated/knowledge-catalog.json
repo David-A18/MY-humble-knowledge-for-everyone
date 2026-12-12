@@ -3941,7 +3941,12 @@
       "description": "Use this page to understand Kubernetes custom resources, CustomResourceDefinitions, and operators.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/core-objects/custom-resources-and-crds.md",
-      "source_ids": [],
+      "source_ids": [
+        "custom",
+        "versions",
+        "finalizers",
+        "operator"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -3957,7 +3962,12 @@
       "description": "Use this page to understand Kubernetes objects and storage decisions for stateful workloads.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/core-objects/stateful-workloads.md",
-      "source_ids": [],
+      "source_ids": [
+        "statefulset",
+        "pv",
+        "sc",
+        "deployments"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
