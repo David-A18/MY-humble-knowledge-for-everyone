@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a Claude Code workflow recovery brief and expanded the MCP, Docker Compose, Git bisect, kind, Kubernetes rollout, and Terraform guides.
+
 - Updated the December News briefs for Claude Code and Vercel Skills.
 
 - Clarified Git history searches and kind image troubleshooting.

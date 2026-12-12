@@ -19,6 +19,9 @@ sources:
   - id: compose-interpolation
     resource: https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/environment-variables/variable-interpolation.md
     title: Docker Compose variable interpolation
+  - id: compose-service-env
+    resource: https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/environment-variables/set-environment-variables.md
+    title: Set environment variables within a Compose container
   - id: compose-release
     resource: https://github.com/docker/compose/releases/tag/v2.39.4
     title: Docker Compose v2.39.4 release
@@ -98,6 +101,30 @@ with `config --environment` to see the interpolation inputs. Use
 Passing configuration validation is one check before a separate startup and
 health test.[^compose-config]
 
+## Trace which environment file supplies a value
+
+In the example, `--env-file review.env` supplies the input to
+`${APP_MODE:?set APP_MODE}`. The service's `environment` mapping passes
+the resolved `APP_MODE` to the container. A service-level `env_file`
+loads variables into the container environment. Adding `review.env`
+under `app.env_file` alone leaves the required expression unresolved if
+the shell and the default interpolation file also lack
+`APP_MODE`.[^compose-interpolation][^compose-service-env]
+
+To isolate the failure, start with the disposable example, add
+`env_file: review.env` under `services.app`, and leave the required
+expression in place. With `APP_MODE` unset and no default `.env` file,
+run both commands below.[^compose-interpolation][^compose-service-env]
+
+```bash
+docker compose -f compose.yaml -f compose.override.yaml config -q
+docker compose --env-file review.env -f compose.yaml -f compose.override.yaml config -q
+```
+
+What it does: the first command fails at interpolation. The second
+supplies `APP_MODE` to Compose and validates the configuration. Both use
+the same service-level `env_file`.[^compose-config][^compose-interpolation][^compose-service-env]
+
 ## Evidence and limits
 
 On 26 November 2026, the checksum-verified Docker Compose v2.39.4 Linux
@@ -118,3 +145,4 @@ containers.[^compose-release]
 [^compose-merge]: [Merge Compose files](https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/multiple-compose-files/merge.md)
 [^compose-interpolation]: [Docker Compose variable interpolation](https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/environment-variables/variable-interpolation.md)
 [^compose-release]: [Docker Compose v2.39.4 release](https://github.com/docker/compose/releases/tag/v2.39.4)
+[^compose-service-env]: [Set environment variables within a Compose container](https://github.com/docker/docs/blob/main/content/manuals/compose/how-tos/environment-variables/set-environment-variables.md)

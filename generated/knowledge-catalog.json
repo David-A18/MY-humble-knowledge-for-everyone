@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 319,
+  "concept_count": 320,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -172,6 +172,7 @@
       "source_ids": [
         "mcp-base",
         "mcp-tools",
+        "mcp-tools-2025",
         "mcp-resources"
       ],
       "stale_after": null,
@@ -2322,6 +2323,7 @@
         "compose-config",
         "compose-merge",
         "compose-interpolation",
+        "compose-service-env",
         "compose-release"
       ],
       "stale_after": null,
@@ -3298,7 +3300,9 @@
       "description": "Use this page to create local Kubernetes clusters with kind for development, CI, and platform-tooling labs.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/kind-custom-clusters.md",
-      "source_ids": [],
+      "source_ids": [
+        "kind-nodeport"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -4690,7 +4694,9 @@
       "source_ids": [
         "deployments",
         "deployment-api",
-        "rollout-status"
+        "rollout-status",
+        "pod-lifecycle",
+        "probes"
       ],
       "stale_after": null,
       "status": "draft",
@@ -5334,6 +5340,27 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "Claude Code v2.1.345 adds a way to resume workflows from the workflow picker while keeping completed agent work.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/claude-code-workflow-resume.md",
+      "published": "2026-12-12",
+      "source_ids": [
+        "claude-release",
+        "claude-commit"
+      ],
+      "stale_after": "2027-03-12",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "coding-agents",
+        "workflows"
+      ],
+      "title": "Claude Code can resume stopped or failed workflows",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Vercel Skills 1.10.0 promotes install and sync while keeping the experimental command names as aliases.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/vercel-skills-install-and-sync.md",
@@ -5639,6 +5666,7 @@
         "tf-providers",
         "tf-module-providers",
         "tf-lock-file",
+        "tf-providers-lock",
         "local-file"
       ],
       "stale_after": null,
