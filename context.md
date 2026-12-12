@@ -24,7 +24,11 @@ Use the [kro lab](knowledge/kubernetes/applications-and-tools/kro/application-la
 
 ## Collector runtime routing
 
-Use the [Collector lab](knowledge/kubernetes/observability/collector-lab.md) to distinguish OTLP receiver acceptance, downstream debug evidence, bounded backend retries and gateway outage/recovery. Its runner creates an isolated kind cluster and checks cleanup; debug output is not durable trace storage.
+Use the [Collector lab](knowledge/kubernetes/observability/collector-lab.md) to distinguish OTLP receiver acceptance, downstream debug evidence, bounded backend retries and gateway outage/recovery. Its runner creates an isolated kind cluster, requires backend Pod deletion before outage sends, verifies replacement identities and checks cleanup. EndpointSlice API state alone is not a traffic cutoff; debug output is not durable trace storage.
+
+## Kafka aggregation runtime routing
+
+Use the [aggregation tutorial](knowledge/cross-topic-guides/kubernetes-data-aggregation.md) for a one-partition Kafka/SQLite example, exact duplicate/late-event expectations and the crash gap between state and offset commits. Offline contracts and disposable-cluster runtime evidence have separate scopes; the single-node PVCs provide no replica or node-loss protection.
 
 ## AWS identity routing
 
@@ -83,6 +87,7 @@ Use the official [OKF v0.2 specification](https://github.com/GoogleCloudPlatform
 - [`scripts/check-github-labels.py`](scripts/check-github-labels.py) compares declared labels with GitHub; when `gh` is absent it uses the read-only REST API. Its tests cover pagination and failure reporting without credentials.
 - [`scripts/validate-local-links.mjs`](scripts/validate-local-links.mjs) enforces valid internal links and reachability, a stricter rule than OKF consumer conformance.
 - [`scripts/validate-repository-policy.py`](scripts/validate-repository-policy.py) enforces the [content policy](governance/content-policy.md): allowed text file types, no binaries or executables, safe Markdown, and safe, allowlisted links.
+- [`scripts/fetch-untrusted-tree.py`](scripts/fetch-untrusted-tree.py) writes a pull request's files out as plain data for the trusted scan, without checking them out. The checker parses Markdown through [`scripts/markdown-nodes.mjs`](scripts/markdown-nodes.mjs); its packages are pinned in [`scripts/requirements-policy.txt`](scripts/requirements-policy.txt) and [`scripts/package-lock.json`](scripts/package-lock.json).
 - [`scripts/moderate-content.py`](scripts/moderate-content.py) blocks profanity, explicit sexual language, and slurs using hashed term lists.
 - The [repository gate](.github/workflows/repository-gate.yml) runs all checks, a secret scan, external link checks, and Markdown lint on every pull request and on `develop` and `main`. The [trusted content scan](.github/workflows/trusted-content-scan.yml) re-runs the policy and moderation checks from the default branch and records moderation cases.
 
