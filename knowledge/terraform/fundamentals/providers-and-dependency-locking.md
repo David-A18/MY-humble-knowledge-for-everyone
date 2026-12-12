@@ -20,6 +20,9 @@ sources:
 - id: tf-lock-file
   title: Provider dependency lock file
   resource: https://developer.hashicorp.com/terraform/language/files/dependency-lock
+- id: tf-providers-lock
+  title: Terraform providers lock command
+  resource: https://developer.hashicorp.com/terraform/cli/commands/providers/lock
 - id: local-file
   title: local_file v2.9.1
   resource: https://raw.githubusercontent.com/hashicorp/terraform-provider-local/v2.9.1/docs/resources/file.md
@@ -59,6 +62,30 @@ What it does: installs the reviewed locked selection, shows provider requirement
 
 Use `init -upgrade` only as a deliberate dependency change, inspect the resulting lock diff and release notes, and run relevant plans/tests. Checksums prove package consistency; they do not prove the provider's code, signer, or permissions meet your security policy. Cross-platform teams should populate/check the platforms they actually use. The teaching lock includes Windows amd64 and Linux amd64 checksum preparation. Authoring execution used Windows; the repository CI also runs both local labs on Linux, with results tied to each commit.
 
+## Prepare checksums for developer and CI platforms
+
+Run this in a disposable copy of the initialized provider lab. Use the
+operating systems and CPU architectures that actually run Terraform for
+the root module.[^tf-providers-lock]
+
+```bash
+terraform providers lock -platform=linux_amd64 -platform=windows_amd64
+```
+
+What it does: checks package availability for both targets and writes their
+checksums into `.terraform.lock.hcl`. Review the signer information and any
+lock file diff before committing it. If Terraform reports that a provider
+has no package for a required platform, check the selected version and
+runner architecture before changing the lock file. Run
+`terraform init -input=false -lockfile=readonly` on each target to verify
+installation with the reviewed lock.[^tf-providers-lock][^tf-lock-file]
+
+By default, the lock command consults the origin registry. Use the origin
+when you need publisher-signed checksums for packages installed later through
+a mirror. For a private provider distributed only through a mirror, use the
+appropriate mirror flag and review that mirror as the checksum
+source.[^tf-providers-lock]
+
 ## Operational limits and cleanup
 
 Do not place credentials in provider blocks or assume the backend uses the provider's credentials. A provider alias with only an empty configuration can be valid for the local provider; cloud providers may require a real region and identity.
@@ -80,3 +107,4 @@ Sources reviewed on 2026-10-29. Local examples were executed with Terraform 1.17
 [^tf-module-providers]: [Providers within modules](https://developer.hashicorp.com/terraform/language/modules/develop/providers)
 [^tf-lock-file]: [Provider dependency lock file](https://developer.hashicorp.com/terraform/language/files/dependency-lock)
 [^local-file]: [local_file v2.9.1](https://raw.githubusercontent.com/hashicorp/terraform-provider-local/v2.9.1/docs/resources/file.md)
+[^tf-providers-lock]: [Terraform providers lock command](https://developer.hashicorp.com/terraform/cli/commands/providers/lock)

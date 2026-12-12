@@ -5612,6 +5612,7 @@
         "tf-providers",
         "tf-module-providers",
         "tf-lock-file",
+        "tf-providers-lock",
         "local-file"
       ],
       "stale_after": null,
