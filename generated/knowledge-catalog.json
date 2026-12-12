@@ -172,6 +172,7 @@
       "source_ids": [
         "mcp-base",
         "mcp-tools",
+        "mcp-tools-2025",
         "mcp-resources"
       ],
       "stale_after": null,
