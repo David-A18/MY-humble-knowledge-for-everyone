@@ -3957,7 +3957,12 @@
       "description": "Use this page to understand Kubernetes objects and storage decisions for stateful workloads.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/core-objects/stateful-workloads.md",
-      "source_ids": [],
+      "source_ids": [
+        "statefulset",
+        "pv",
+        "sc",
+        "deployments"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
