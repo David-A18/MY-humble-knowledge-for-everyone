@@ -70,6 +70,16 @@ the file check with your own regression test when adapting the example.
 Skipped commits near the boundary can leave more than one possible first
 bad commit.[^bisect]
 
+## When Git reports several possible first bad commits
+
+A skipped revision near the boundary can leave several candidates. Save
+the output of `git bisect log` before resetting, and retain every
+candidate Git lists. Inspect each candidate with `git show`. If you can
+restore the test prerequisites for a skipped revision, rerun the same
+check on it and repeat the bisect with the new result. If it remains
+untestable, report the candidate set and the reason you skipped the
+revision.[^bisect][^show]
+
 ## Inspect the result and clean up
 
 Record the reported commit and inspect its changes. Rerun the check at the
@@ -93,7 +103,13 @@ retrying.[^bisect][^show][^worktree]
 On 26 November 2026, Git 2.53.0 on Ubuntu 26.04 under WSL identified the
 expected first bad commit in a three-commit synthetic repository. The
 rehearsal verified reset to the starting revision and removal of the linked
-worktree. The fixture did not include merge commits or skipped candidates.
+worktree.
+
+On 12 December 2026, Git 2.55.0 on Windows reported two possible first
+bad commits in a separate three-commit fixture when the middle revision
+was skipped. Repeating the bisect and marking the middle revision good
+left the last commit as the sole candidate. Both fixtures used linear
+history.
 
 ## Related links
 
