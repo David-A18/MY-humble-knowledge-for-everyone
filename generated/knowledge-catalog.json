@@ -2322,6 +2322,7 @@
         "compose-config",
         "compose-merge",
         "compose-interpolation",
+        "compose-service-env",
         "compose-release"
       ],
       "stale_after": null,
