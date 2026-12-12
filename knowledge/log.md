@@ -1,5 +1,9 @@
 # Knowledge bundle log
 
+## 2026-12-12
+
+- Added the Claude Code workflow recovery brief and expanded the platform and developer tooling guides with official references.
+
 ## 2026-12-11
 
 - Replaced the Collector lab's Service-selector outage with verified backend Pod deletion and replacement, preserving retry/drop and recovery assertions.
