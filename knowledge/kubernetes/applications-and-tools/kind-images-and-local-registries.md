@@ -6,6 +6,16 @@ tags: [kubernetes, applications-and-tools]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: kind-loading
+    title: kind quick start
+    resource: https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster
+  - id: kind-registry
+    title: kind local registry
+    resource: https://kind.sigs.k8s.io/docs/user/local-registry/
+  - id: pull-policy
+    title: Kubernetes image pull policy
+    resource: https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy
 ---
 
 # kind images and local registries
@@ -16,7 +26,7 @@ Use this guide when a local `kind` cluster cannot pull or see images that were b
 
 ## Mental model
 
-`kind` runs Kubernetes nodes as containers. Building an image on the host does not automatically make that image available inside those node containers.
+`kind` runs Kubernetes nodes as containers. Building an image on the host does not automatically make that image available inside those node containers.[^kind-loading]
 
 ```text
 Host Docker image cache
@@ -26,7 +36,7 @@ kind node container image store
 
 ## How it works
 
-`kind` creates Docker containers that behave like Kubernetes nodes. Each node has its own container runtime image store. Kubernetes pulls images from a registry unless the image already exists on the node and the pull policy allows reuse.
+`kind` creates Docker containers that behave like Kubernetes nodes. Each node has its own container runtime image store. Kubernetes pulls images from a registry unless the image already exists on the node and the pull policy allows reuse.[^pull-policy]
 
 ```text
 docker build on host
@@ -64,7 +74,7 @@ docker build -t orders-api:dev .
 kind load docker-image orders-api:dev --name platform-lab
 ```
 
-What it does: builds an image on the host and copies it into the named `kind` cluster.
+What it does: builds an image on the host and copies it into the named `kind` cluster.[^kind-loading]
 
 > [!IMPORTANT]
 > Include `--name` when the cluster is not named `kind`. Loading into the wrong cluster is a common reason Pods still report image pull errors.
@@ -92,7 +102,13 @@ spec:
           imagePullPolicy: IfNotPresent
 ```
 
-What it does: keeps Kubernetes from trying to pull a local development image from a public registry when it already exists in the node image store.
+What it does: keeps Kubernetes from trying to pull a local development image from a registry when it already exists in the node image store. If the image
+is missing, Kubernetes can still try a registry pull.[^pull-policy]
+
+If you change the image tag later, inspect the live object's pull policy.
+Kubernetes sets the default when the object is created and retains it
+when only the image reference changes. Set the intended policy explicitly
+in the workload template.[^pull-policy]
 
 ### Verify the image is visible
 
@@ -100,9 +116,16 @@ What it does: keeps Kubernetes from trying to pull a local development image fro
 docker exec platform-lab-control-plane crictl images | grep orders-api
 ```
 
-What it does: checks the node container's image store rather than only the host Docker image cache.
+What it does: checks the node container's image store rather than only the host Docker image cache.[^kind-loading]
 
 ### Local registry workflow
+
+Set up the [kind local registry](https://kind.sigs.k8s.io/docs/user/local-registry/)
+for the intended cluster before pushing. Use your configured host port in
+both commands. In the upstream setup, `localhost:5001` is the host-facing
+address and containerd on each node maps it to the registry container.
+A process inside a Pod has its own loopback address, so it needs a
+registry address reachable from the Pod for direct HTTP requests.[^kind-registry]
 
 ```bash
 docker tag orders-api:dev localhost:5001/orders-api:dev
@@ -129,7 +152,7 @@ What it does: pushes a development image to a local registry that a correctly co
 - Set `imagePullPolicy` intentionally.
 - Confirm the Pod spec uses the same tag that was loaded or pushed.
 - Inspect the node image store when troubleshooting.
-- Delete and recreate Pods after changing image availability.
+- Use a new development tag when changing the image, then update the workload image reference.[^pull-policy]
 
 ## Related links
 
@@ -141,3 +164,7 @@ What it does: pushes a development image to a local registry that a correctly co
 - [Back to Kubernetes applications and tools](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^kind-loading]: [kind quick start](https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster)
+[^kind-registry]: [kind local registry](https://kind.sigs.k8s.io/docs/user/local-registry/)
+[^pull-policy]: [Kubernetes image pull policy](https://kubernetes.io/docs/concepts/containers/images/#image-pull-policy)

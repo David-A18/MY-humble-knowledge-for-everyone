@@ -12,6 +12,26 @@ Reviewed Kafka 4.0, kafka-python 2.2.15, Python 3.13 SQLite and Kubernetes stora
 
 Reviewed official OTLP, Collector configuration and versioned 0.139.0 exporter sources on 2026-11-30. Replaced the manual backend-failure suggestion with a private-kind runner that checks named downstream spans, reconnect-before-expiry, retry exhaustion, gateway outage/restart and cleanup. Fixed the command working directory. The three mocked sender contracts pass locally. Twenty-one of twenty-three required local checks pass: the existing POSIX executable-bit fixture fails on Windows, and the live GitHub label check still reports missing dependencies and moderation-review labels. The [hosted pull-request run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/46400291633) passed all ten assertions on Collector 0.139.0, Kubernetes 1.34.0, kind 0.30.0, kubectl 1.34.1, Docker 28.0.4 and Python 3.13.18. The [runtime report](../examples/kubernetes/observability/runtime-evidence.json) records downstream delivery, reconnect-before-expiry, retry exhaustion, gateway outage/restart and complete cleanup. The first run exposed nullable EndpointSlice endpoints; the runner now handles that empty API state. No concept was promoted from draft.
 
+## Catalog source coverage on 2 December 2026
+
+Compared the published catalogs at `ae7a845` and `a0368c2` by counting
+concepts with at least one entry in `source_ids`. Total concepts rose
+from 307 to 318. Concepts with source IDs rose from 178 to 199.
+
+| Area | Earlier concepts with sources | Current concepts with sources | Current concepts without source IDs |
+| --- | ---: | ---: | ---: |
+| Kubernetes | 51 of 96 | 55 of 96 | 41 |
+| Cloud | 49 of 64 | 50 of 65 | 15 |
+| Git | 6 of 23 | 11 of 26 | 15 |
+| Cross-topic guides | 9 of 19 | 9 of 19 | 10 |
+| Migrations | 3 of 12 | 3 of 12 | 9 |
+| Databases | 2 of 12 | 8 of 15 | 7 |
+
+Use the counts to prioritize source review, starting with reader-facing
+Kubernetes material. A missing source ID can coexist with links in the
+article body. A recorded ID only shows that the catalog has a source
+reference. Review each material claim against its upstream source.
+
 ## Catalog source coverage snapshot
 
 Compared published commits `f40a85a` and `ae7a845`. The catalog grew from

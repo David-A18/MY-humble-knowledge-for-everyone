@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Updated the December News briefs for Claude Code and Vercel Skills.
+
+- Clarified Git history searches and kind image troubleshooting.
+
 - Closed two ways past the link check by parsing Markdown with the same parser the website uses, extended it to frontmatter addresses, and added the already cited mkdocs.org and backstage.io to the domain allowlist.
 
 - Changed the trusted content scan to fetch pull-request files as data, so contributions from forks can be scanned without checking them out.

@@ -20,6 +20,8 @@ after which it is history rather than current advice.
 
 ### Latest week of 30 November 2026
 
+- [Vercel Skills promotes install and sync commands](2026/12/vercel-skills-install-and-sync.md) - Check CLI compatibility before updating CI scripts.
+
 - [Claude Code adds REVIEW.md support to local code reviews](2026/12/claude-code-review-guidance.md) - Check which branch supplies review guidance.
 
 - [Docker Compose fixes readiness checks for scaled services](2026/11/docker-compose-replica-wait.md) - Recheck startup and completion waits in scaled CI projects.
