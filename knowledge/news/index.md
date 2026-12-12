@@ -18,7 +18,13 @@ after which it is history rather than current advice.
 
 ## Briefs
 
-### Latest week of 30 November 2026
+### Latest week of 7 December 2026
+
+- [Claude Code can resume stopped or failed workflows](2026/12/claude-code-workflow-resume.md) - Continue interrupted workflows with completed agent work intact.
+
+### Week of 30 November 2026
+
+- [Vercel Skills promotes install and sync commands](2026/12/vercel-skills-install-and-sync.md) - Check CLI compatibility before updating CI scripts.
 
 - [Claude Code adds REVIEW.md support to local code reviews](2026/12/claude-code-review-guidance.md) - Check which branch supplies review guidance.
 
