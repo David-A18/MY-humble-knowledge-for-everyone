@@ -14,6 +14,7 @@ section currently prioritizes safe undo and recovery.
 | [Recover commits from a detached HEAD](recover-detached-head.md) | Preserve a detached commit before or after switching branches. |
 | [Diagnose a rejected Git push](diagnose-rejected-push.md) | Compare branch histories and interpret push rejections. |
 | [Resolve a Git merge conflict](resolve-merge-conflict.md) | Inspect conflict versions, stage a resolution, or abort the merge. |
+| [Reuse a Git conflict resolution with rerere](reuse-git-conflict-resolutions.md) | Record and review a resolution for recurring conflicts. |
 
 ## Expected future content
 
