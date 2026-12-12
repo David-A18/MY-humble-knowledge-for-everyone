@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added Pod readiness checks for stalled Kubernetes Deployment rollouts.
+
 - Allowed images from the website's contributor studio: still WebP files of at most 2048 px a side in an `images/` folder next to their page, each with a description, checked by the repository policy.
 
 - Closed two ways past the link check by parsing Markdown with the same parser the website uses, extended it to frontmatter addresses, and added the already cited mkdocs.org and backstage.io to the domain allowlist.

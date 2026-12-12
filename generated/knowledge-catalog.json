@@ -4686,7 +4686,9 @@
       "source_ids": [
         "deployments",
         "deployment-api",
-        "rollout-status"
+        "rollout-status",
+        "pod-lifecycle",
+        "probes"
       ],
       "stale_after": null,
       "status": "draft",
