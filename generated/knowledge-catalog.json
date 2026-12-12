@@ -2606,7 +2606,9 @@
       "description": "Look up Git's low-level, server, protocol, and internal helper commands that scripts and Git itself use.",
       "maintainer": "unassigned",
       "path": "knowledge/git/commands/plumbing-and-internal-commands.md",
-      "source_ids": [],
+      "source_ids": [
+        "git-apply"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
