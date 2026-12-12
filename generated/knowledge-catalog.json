@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 318,
+  "concept_count": 319,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -2951,6 +2951,25 @@
       ],
       "title": "Resolve a Git merge conflict",
       "type": "Troubleshooting Guide"
+    },
+    {
+      "audience": "Developers maintaining branches with recurring merge conflicts",
+      "description": "Record a merge conflict resolution and review it when the same conflict recurs.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/troubleshooting/reuse-git-conflict-resolutions.md",
+      "source_ids": [
+        "rerere",
+        "merge"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "merge",
+        "troubleshooting"
+      ],
+      "title": "Reuse a Git conflict resolution with rerere",
+      "type": "How-to Guide"
     },
     {
       "audience": "Developers learning safe Git recovery",
