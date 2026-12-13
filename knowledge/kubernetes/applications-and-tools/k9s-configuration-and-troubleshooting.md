@@ -90,6 +90,14 @@ mode limits actions in the interface, and Kubernetes authorization
 determines which API requests the credentials can make.
 [^k9s-rbac][^kubectl-can-i]
 
+## Evidence and limits
+
+A checksum-verified kubectl v1.34.1 under WSL sent both forms of the
+authorization request to a disposable loopback API fixture. The old
+form sent `name: log` and the corrected form sent `subresource: log`.
+The fixture verified the request fields. Actual cluster permissions
+depend on the configured identity and authorization policy.
+
 ## Related links
 
 - [K9s](k9s.md)
