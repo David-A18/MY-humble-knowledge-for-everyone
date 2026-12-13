@@ -13,6 +13,9 @@ sources:
   - id: helm-upgrade
     title: Helm upgrade command reference
     resource: https://helm.sh/docs/helm/helm_upgrade/
+  - id: helm-upgrade-source
+    title: Helm v4.3.3 upgrade implementation
+    resource: https://github.com/helm/helm/blob/v4.3.3/pkg/action/upgrade.go
 ---
 
 # Helm for Kubernetes and Crossplane
@@ -40,7 +43,7 @@ It also explains where Helm ends and Crossplane package management begins.
 | --- | --- | --- |
 | Inspect chart defaults | `helm show values` | Before writing a values file. |
 | Render locally | `helm template` | Before changing a cluster. |
-| Preview a release | `helm upgrade --install --dry-run=client --hide-secret` | Preview without a cluster connection in Helm 4.[^helm-upgrade] |
+| Preview a release | `helm upgrade --install --dry-run=client --hide-secret` | Preview a release against the selected cluster context.[^helm-upgrade][^helm-upgrade-source] |
 | Install or upgrade | `helm upgrade --install` | Idempotent release management. |
 | Inspect release | `helm status` and `helm get values` | Before troubleshooting or changing it. |
 | Review revision history | `helm history` | Before rollback. |
@@ -92,6 +95,12 @@ chart needs live cluster lookups or you want a server-connected preview,
 confirm the Kubernetes context and use `--dry-run=server`. Review the
 output and intended release scope before running the live command.
 [^helm-upgrade][^helm-template]
+
+Helm v4.3.3 still checks cluster reachability during an upgrade preview,
+even in client mode. For an offline render, use `helm template`. On
+Windows, a test with an unreachable API endpoint confirmed that the
+upgrade preview failed while the local render succeeded.
+[^helm-upgrade-source][^helm-template]
 
 > [!WARNING]
 > Review preview output before sharing it. `--hide-secret` hides Kubernetes
@@ -266,3 +275,4 @@ Each layer needs its own tested promotion and rollback strategy.
 
 [^helm-template]: [Helm template command reference](https://helm.sh/docs/helm/helm_template/)
 [^helm-upgrade]: [Helm upgrade command reference](https://helm.sh/docs/helm/helm_upgrade/)
+[^helm-upgrade-source]: [Helm v4.3.3 upgrade implementation](https://github.com/helm/helm/blob/v4.3.3/pkg/action/upgrade.go)

@@ -3182,7 +3182,8 @@
       "path": "knowledge/kubernetes/applications-and-tools/helm.md",
       "source_ids": [
         "helm-template",
-        "helm-upgrade"
+        "helm-upgrade",
+        "helm-upgrade-source"
       ],
       "stale_after": null,
       "status": "draft",
