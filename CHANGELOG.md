@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added Flux checks for fetched and applied Git revisions.
+
+- Clarified GitOps drift, automated sync, self-healing, and pruning with upstream references.
+
 - Added Gateway API conformance checks to the Ingress migration guidance.
 
 - Added a December news brief on the Codex Cloud plugin picker.
