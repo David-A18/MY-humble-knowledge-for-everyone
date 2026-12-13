@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 318,
+  "concept_count": 322,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -172,6 +172,7 @@
       "source_ids": [
         "mcp-base",
         "mcp-tools",
+        "mcp-tools-2025",
         "mcp-resources"
       ],
       "stale_after": null,
@@ -2322,6 +2323,7 @@
         "compose-config",
         "compose-merge",
         "compose-interpolation",
+        "compose-service-env",
         "compose-release"
       ],
       "stale_after": null,
@@ -2356,6 +2358,25 @@
       ],
       "title": "Choose jq or yq for JSON and YAML checks",
       "type": "Explanation"
+    },
+    {
+      "audience": "Developers and documentation contributors",
+      "description": "Find literal text in selected files and diagnose matches hidden by ignore rules.",
+      "maintainer": "unassigned",
+      "path": "knowledge/devops/search-repositories-with-ripgrep.md",
+      "source_ids": [
+        "ripgrep-guide",
+        "ripgrep-install"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "devops",
+        "ripgrep",
+        "search"
+      ],
+      "title": "Search a repository with ripgrep",
+      "type": "How-to Guide"
     },
     {
       "audience": "Platform engineers and cloud cost owners",
@@ -2606,7 +2627,9 @@
       "description": "Look up Git's low-level, server, protocol, and internal helper commands that scripts and Git itself use.",
       "maintainer": "unassigned",
       "path": "knowledge/git/commands/plumbing-and-internal-commands.md",
-      "source_ids": [],
+      "source_ids": [
+        "git-apply"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -2951,6 +2974,25 @@
       ],
       "title": "Resolve a Git merge conflict",
       "type": "Troubleshooting Guide"
+    },
+    {
+      "audience": "Developers maintaining branches with recurring merge conflicts",
+      "description": "Record a merge conflict resolution and review it when the same conflict recurs.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/troubleshooting/reuse-git-conflict-resolutions.md",
+      "source_ids": [
+        "rerere",
+        "merge"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "merge",
+        "troubleshooting"
+      ],
+      "title": "Reuse a Git conflict resolution with rerere",
+      "type": "How-to Guide"
     },
     {
       "audience": "Developers learning safe Git recovery",
@@ -3298,7 +3340,9 @@
       "description": "Use this page to create local Kubernetes clusters with kind for development, CI, and platform-tooling labs.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/kind-custom-clusters.md",
-      "source_ids": [],
+      "source_ids": [
+        "kind-nodeport"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -3314,7 +3358,11 @@
       "description": "Use this guide when a local kind cluster cannot pull or see images that were built on the host machine.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/kind-images-and-local-registries.md",
-      "source_ids": [],
+      "source_ids": [
+        "kind-loading",
+        "kind-registry",
+        "pull-policy"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -4686,7 +4734,9 @@
       "source_ids": [
         "deployments",
         "deployment-api",
-        "rollout-status"
+        "rollout-status",
+        "pod-lifecycle",
+        "probes"
       ],
       "stale_after": null,
       "status": "draft",
@@ -5314,7 +5364,8 @@
       "path": "knowledge/news/2026/12/claude-code-review-guidance.md",
       "published": "2026-12-01",
       "source_ids": [
-        "claude-release"
+        "claude-release",
+        "claude-folder-review"
       ],
       "stale_after": "2027-03-01",
       "status": "draft",
@@ -5325,6 +5376,49 @@
         "code-review"
       ],
       "title": "Claude Code adds REVIEW.md support to local code reviews",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Claude Code v2.1.345 adds a way to resume workflows from the workflow picker while keeping completed agent work.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/claude-code-workflow-resume.md",
+      "published": "2026-12-12",
+      "source_ids": [
+        "claude-release",
+        "claude-commit"
+      ],
+      "stale_after": "2027-03-12",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "coding-agents",
+        "workflows"
+      ],
+      "title": "Claude Code can resume stopped or failed workflows",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Vercel Skills 1.10.0 promotes install and sync while keeping the experimental command names as aliases.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/vercel-skills-install-and-sync.md",
+      "published": "2026-12-02",
+      "source_ids": [
+        "skills-release",
+        "skills-commands",
+        "skills-readme"
+      ],
+      "stale_after": "2027-03-02",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "agent-skills",
+        "open-source"
+      ],
+      "title": "Vercel Skills promotes install and sync commands",
       "type": "News Brief"
     },
     {
@@ -5612,6 +5706,7 @@
         "tf-providers",
         "tf-module-providers",
         "tf-lock-file",
+        "tf-providers-lock",
         "local-file"
       ],
       "stale_after": null,

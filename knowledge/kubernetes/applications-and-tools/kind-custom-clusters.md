@@ -6,6 +6,10 @@ tags: [kubernetes, applications-and-tools, kind-custom-clusters]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: kind-nodeport
+    title: kind NodePort with port mappings
+    resource: https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings
 ---
 
 # kind custom clusters
@@ -61,11 +65,16 @@ nodes:
     extraPortMappings:
       - containerPort: 30080
         hostPort: 8080
+        listenAddress: "127.0.0.1"
         protocol: TCP
   - role: worker
 ```
 
-What it does: creates a two-node local cluster and maps host port `8080` to a node port for local testing.
+What it does: defines two nodes and forwards host loopback port `8080`
+to port `30080` on the control-plane node. For a NodePort Service, set
+`spec.ports[].nodePort` to `30080` so it matches the mapping's
+`containerPort`. The Service must exist before the host endpoint can
+reach it.[^kind-nodeport]
 
 ## Related links
 
@@ -77,3 +86,5 @@ What it does: creates a two-node local cluster and maps host port `8080` to a no
 - [Back to Kubernetes applications and tools](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^kind-nodeport]: [kind NodePort with port mappings](https://kind.sigs.k8s.io/docs/user/configuration/#nodeport-with-port-mappings)

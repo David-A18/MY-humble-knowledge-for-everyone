@@ -49,9 +49,19 @@ and its uncommitted changes stay untouched.[^git-worktree]
 git log -S "retry_limit" --oneline
 ```
 
-What it does: lists the commits that added or removed the text `retry_limit`.
-It is the fastest way to answer "when did this setting change, and why?"
-Add `-p` to see each diff.[^git-log]
+What it does: finds commits that changed how many times the literal text
+`retry_limit` appears in a file. If a commit changes `retry_limit=2` to
+`retry_limit=5`, the count stays the same. Use `-G` to match added or
+removed patch lines by regular expression.[^git-log]
+
+```bash
+git log -G 'retry_limit' -p -- app.conf
+```
+
+What it does: shows matching commits and their patches for `app.conf`.
+Replace the path with the file you are investigating. A local fixture on
+Git 2.55.0 for Windows confirmed that `-S` found the introduction and
+`-G` found both the introduction and the value change.[^git-log]
 
 ## Recover "lost" commits with `git reflog`
 
