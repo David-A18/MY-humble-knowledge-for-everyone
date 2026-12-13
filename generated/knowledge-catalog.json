@@ -3125,7 +3125,11 @@
       "description": "Use this page to understand Flux as a GitOps toolkit for Kubernetes.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/flux.md",
-      "source_ids": [],
+      "source_ids": [
+        "flux-components",
+        "flux-git-repository",
+        "flux-kustomization"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -3177,7 +3181,10 @@
       "description": "Use this page to understand GitOps as an operating model for Kubernetes delivery.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/gitops.md",
-      "source_ids": [],
+      "source_ids": [
+        "open-gitops",
+        "argo-sync"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
