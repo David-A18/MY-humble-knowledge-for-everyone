@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
 
+- Clarified Helm client and server previews and how to hide Secret manifests.
+
 - Added Kubernetes CRD checks for served versions and stored versions before retirement.
 
 - Explained how Kubernetes StatefulSet claim retention and volume reclaim policies interact.
