@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 322,
+  "concept_count": 323,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5407,6 +5407,27 @@
         "workflows"
       ],
       "title": "Claude Code can resume stopped or failed workflows",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Codex CLI 0.177.0 lets Cloud users find installed ChatGPT plugins and mention them from the composer.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/codex-cloud-plugin-picker.md",
+      "published": "2026-12-13",
+      "source_ids": [
+        "codex-release",
+        "codex-picker"
+      ],
+      "stale_after": "2027-03-13",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "codex",
+        "plugins"
+      ],
+      "title": "Codex Cloud adds a searchable picker for installed ChatGPT plugins",
       "type": "News Brief"
     },
     {

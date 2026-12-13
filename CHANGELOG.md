@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a December news brief on the Codex Cloud plugin picker.
+
 - Added Kubernetes CRD checks for served versions and stored versions before retirement.
 
 - Explained how Kubernetes StatefulSet claim retention and volume reclaim policies interact.
