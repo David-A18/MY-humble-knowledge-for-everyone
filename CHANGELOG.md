@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added Kubernetes checks for StatefulSet storage retention and CRD version retirement.
+
 - Added ripgrep and Git rerere guides and expanded the jq and Git patch checks.
 
 - Added a Claude Code workflow recovery brief and expanded the MCP, Docker Compose, Git bisect, kind, Kubernetes rollout, and Terraform guides.
