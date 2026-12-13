@@ -8,7 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
 
-- Added Kubernetes checks for StatefulSet storage retention and CRD version retirement.
+- Added Kubernetes CRD checks for served versions and stored versions before retirement.
+
+- Explained how Kubernetes StatefulSet claim retention and volume reclaim policies interact.
+
+- Allowed images from the website's contributor studio: still WebP files of at most 2048 px a side in an `images/` folder next to their page, each with a description, checked by the repository policy.
 
 - Added ripgrep and Git rerere guides and expanded the jq and Git patch checks.
 
