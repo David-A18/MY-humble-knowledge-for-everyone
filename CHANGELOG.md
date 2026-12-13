@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added source-backed guidance on checking Argo CD and Flux resource ownership.
+
 - Added Flux checks for fetched and applied Git revisions.
 
 - Clarified GitOps drift, automated sync, self-healing, and pruning with upstream references.
