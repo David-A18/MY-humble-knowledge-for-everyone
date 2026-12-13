@@ -81,6 +81,13 @@ Correct one route, reference, listener, or certificate problem through its owner
 
 Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace angle-bracket placeholders before running. No live cluster walkthrough was executed for this revision. Record client/server and controller versions during reproduction. Keep diagnostic logs private and redact credentials, customer data, and internal addresses before sharing.
 
+On 13 December 2026, curl 8.18.0 under WSL used `--resolve` with a
+disposable loopback HTTPS server and a test certificate. The request
+with the correct URL hostname reached the server with the expected TLS
+server name and HTTP Host. The request with a mismatched URL hostname
+failed certificate verification even when the HTTP Host was set to the
+certificate name. The rehearsal covered curl behavior only.
+
 ## Related routes
 
 - [Gateway API and Ingress](../applications-and-tools/gateway-api-and-ingress.md).
