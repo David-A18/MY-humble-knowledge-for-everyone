@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Expanded Gateway API migration, route status, and TLS troubleshooting guidance.
+
 - Added a December news brief on the Codex Cloud plugin picker.
 
 - Clarified Helm client and server previews and how to hide Secret manifests.
