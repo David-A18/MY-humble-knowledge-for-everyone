@@ -3133,7 +3133,12 @@
       "description": "Use this page to choose between Kubernetes Ingress, Gateway API, and gateway-specific custom resources.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/gateway-api-and-ingress.md",
-      "source_ids": [],
+      "source_ids": [
+        "ingress",
+        "gateway",
+        "conformance",
+        "features"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
