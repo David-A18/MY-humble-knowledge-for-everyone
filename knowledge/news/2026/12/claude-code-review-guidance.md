@@ -12,6 +12,9 @@ sources:
   - id: claude-release
     title: Claude Code v2.1.333 release notes
     resource: https://github.com/anthropics/claude-code/releases/tag/v2.1.333
+  - id: claude-folder-review
+    title: Claude Code v2.1.334 release notes
+    resource: https://github.com/anthropics/claude-code/releases/tag/v2.1.334
 ---
 
 # Claude Code adds REVIEW.md support to local code reviews
@@ -21,6 +24,10 @@ sources:
 Anthropic added `REVIEW.md` support to `/code-review` in Claude Code
 v2.1.333. The release notes specify that local reviews follow the file
 at the repository root on the default branch.[^claude-release]
+
+On 1 December, Anthropic released v2.1.334. It extends local reviews
+to follow folder-level `REVIEW.md` files in directories above a committed
+change.[^claude-folder-review]
 
 ## Why it matters
 
@@ -35,6 +42,10 @@ Try the feature in a disposable repository. Put one concrete review
 criterion in the default branch's root `REVIEW.md` and check whether
 a local review of a sample change applies it.[^claude-release]
 
+On v2.1.334, add a separate criterion in a folder's `REVIEW.md` and
+make a sample commit below that folder. Review the commit and check which
+guidance the review uses.[^claude-folder-review]
+
 ## Related links
 
 - [December 2026](index.md)
@@ -42,3 +53,4 @@ a local review of a sample change applies it.[^claude-release]
 - [Knowledge home](../../../index.md)
 
 [^claude-release]: [Claude Code v2.1.333 release notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.333)
+[^claude-folder-review]: [Claude Code v2.1.334 release notes](https://github.com/anthropics/claude-code/releases/tag/v2.1.334)

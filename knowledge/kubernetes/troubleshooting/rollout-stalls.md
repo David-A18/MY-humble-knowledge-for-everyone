@@ -21,6 +21,12 @@ sources:
 - id: rollout-status
   title: kubectl rollout status reference
   resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
+- id: pod-lifecycle
+  title: Pod lifecycle and readiness gates
+  resource: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+- id: probes
+  title: Liveness, readiness, and startup probes
+  resource: https://kubernetes.io/docs/concepts/workloads/pods/probes/
 ---
 
 # Deployment rollout stalls
@@ -50,6 +56,30 @@ What it does: checks observed rollout progress, controller conditions, retained 
 | Ready but not yet available | `minReadySeconds`, readiness stability, and desired replica counts. |
 
 Read the Deployment's actual strategy. `maxSurge` can require temporary extra capacity; `maxUnavailable` constrains availability during an update. Quota can reject the extra Pod before scheduling begins. A paused Deployment requires a deliberate resume decision. Do not simply increase the progress deadline to hide persistent failures.
+
+## Diagnose a running Pod that stays unready
+
+Use the name of a Pod in the new ReplicaSet. In this example, replace
+`example-pod` and `app` with that Pod's name and namespace.
+
+```bash
+kubectl describe pod example-pod -n app
+kubectl get pod example-pod -n app -o yaml
+```
+
+What it does: displays container states and recent events, then shows the
+Pod's declared readiness gates and reported conditions.[^pod-lifecycle][^probes]
+
+- If `ContainersReady=False`, inspect the affected container's readiness
+  probe and events. Check its target and whether a configured startup
+  probe is still gating readiness checks.[^probes]
+- If `ContainersReady=True` and `Ready=False`, compare each entry in
+  `spec.readinessGates` with `status.conditions`. A missing gate condition
+  counts as false. Check the controller or integration responsible for
+  reporting that condition.[^pod-lifecycle]
+- If `Ready=True`, check whether the Pod stayed ready for the Deployment's
+  `minReadySeconds`. A Pod can be ready before the Deployment counts it
+  as available.[^deployment-api]
 
 ## Watch the revision you intend to verify
 
@@ -103,3 +133,5 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 [^deployments]: [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
 [^deployment-api]: [Deployment API](https://kubernetes.io/docs/reference/kubernetes-api/apps/deployment-v1/)
 [^rollout-status]: [kubectl rollout status reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/)
+[^pod-lifecycle]: [Pod lifecycle and readiness gates](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
+[^probes]: [Liveness, readiness, and startup probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)

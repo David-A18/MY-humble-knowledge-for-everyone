@@ -13,6 +13,9 @@ sources:
   - id: mcp-tools
     resource: https://modelcontextprotocol.io/specification/2026-07-28/server/tools
     title: MCP tools specification
+  - id: mcp-tools-2025
+    resource: https://modelcontextprotocol.io/specification/2025-11-25/server/tools
+    title: MCP tools specification for revision 2025-11-25
   - id: mcp-resources
     resource: https://modelcontextprotocol.io/specification/2026-07-28/server/resources
     title: MCP resources specification
@@ -98,6 +101,24 @@ Tool definitions should include:
 | Input schema | Use JSON Schema, preferably 2020-12 when no explicit dialect is required. |
 | Output schema | Return predictable structured results where the host or model may continue from the output. |
 | Annotations | Mark read-only, destructive, or open-world behavior truthfully. |
+
+#### Choose an output shape for your clients
+
+MCP revision `2025-11-25` requires a JSON object in `structuredContent`.
+Revision `2026-07-28` allows any JSON value that conforms to the advertised
+`outputSchema`, including arrays and scalars. Both revisions recommend also
+sending the serialized result in a text content block for compatibility.[^mcp-tools-2025][^mcp-tools]
+
+If you support both revisions, define an object schema and wrap collections in
+a named property such as `items`. For example, return `{"items":[]}` when a
+search has no matches. Keep the advertised schema, structured result, and text
+representation in agreement. This gives clients one result shape across both
+revisions.[^mcp-tools-2025][^mcp-tools]
+
+Before shipping, call `tools/list` and `tools/call` through each supported
+client. Check that the advertised schema matches a populated result and an
+empty result, and confirm that a client displaying only text can still show
+the same data.[^mcp-tools-2025][^mcp-tools]
 
 ### Resources
 
@@ -270,3 +291,5 @@ What it does: creates a Python MCP server with a search tool and a dynamic resou
 [^mcp-base]: [MCP base protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic/index)
 [^mcp-tools]: [MCP tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 [^mcp-resources]: [MCP resources specification](https://modelcontextprotocol.io/specification/2026-07-28/server/resources)
+
+[^mcp-tools-2025]: [MCP tools specification for revision 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)

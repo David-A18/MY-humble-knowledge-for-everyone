@@ -72,6 +72,23 @@ yq -o=json '.' service.yaml | jq -e '.service.replicas == 2'
 What it does: emits JSON for jq to read. The final check is still the same
 assertion.[^go-yq][^jq-manual]
 
+## Require exactly one JSON document in CI
+
+jq can read multiple JSON values from one file. With `-e`, if the filter
+prints `false` for the first value and `true` for the last, the command can
+still succeed. If the file should contain exactly one configuration, check
+the document count and the field in one assertion.[^jq-manual]
+
+```bash
+jq -e -s 'length == 1 and (.[0].service.replicas == 2)' service.json
+```
+
+What it does: `-s` collects the input values into one array. The assertion
+passes for the single example object above. It fails for an empty file or
+if you append a second JSON object, even when both objects have the expected
+replica count. Use this for small configuration files because jq reads the
+whole input into memory.[^jq-manual]
+
 ## Evidence and limits
 
 On 26 November 2026, jq 1.8.1 and Mike Farah's yq v4.47.2 on Ubuntu 26.04
