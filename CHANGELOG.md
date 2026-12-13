@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
+
 - Added Kubernetes checks for StatefulSet storage retention and CRD version retirement.
 
 - Added ripgrep and Git rerere guides and expanded the jq and Git patch checks.

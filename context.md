@@ -30,6 +30,10 @@ Use the [Collector lab](knowledge/kubernetes/observability/collector-lab.md) to 
 
 Use the [aggregation tutorial](knowledge/cross-topic-guides/kubernetes-data-aggregation.md) for a one-partition Kafka/SQLite example, exact duplicate/late-event expectations and the crash gap between state and offset commits. Offline contracts and disposable-cluster runtime evidence have separate scopes; the single-node PVCs provide no replica or node-loss protection.
 
+## CDK contract routing
+
+Use the [paired CDK lab](knowledge/cloud/aws/cdk/typescript-and-python-labs.md) for local synthesis and template regression checks. Its driver compares complete resource maps and submits sixteen weakened fixtures to both language contracts. Exact TLS statement matching guards principal/resource scope and added narrowing conditions. Keep template evidence separate from executed AWS authorization, deployment and retained-resource cleanup.
+
 ## AWS identity routing
 
 Use [governance and human access](knowledge/cloud/aws/governance-and-access/index.md) for organization/account ownership, workforce federation, guardrails and offboarding. Use [AWS security](knowledge/cloud/aws/security/index.md) for request evaluation, credential behavior, workload identity and data/security operations. The access-review lab is a synthetic inventory join, never an IAM evaluator or session-containment attestation.
