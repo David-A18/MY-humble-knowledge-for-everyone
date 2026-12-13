@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added source-backed guidance on checking Argo CD and Flux resource ownership.
+
+- Expanded Argo CD sync policy and Flux revision troubleshooting guidance.
+
 - Expanded Gateway API migration, route status, and TLS troubleshooting guidance.
 
 - Added a December news brief on the Codex Cloud plugin picker.
