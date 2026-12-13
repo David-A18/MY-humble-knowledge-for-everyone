@@ -3093,7 +3093,12 @@
       "description": "Use this page to compare Argo CD and Flux for Kubernetes GitOps delivery.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/argo-cd-vs-flux.md",
-      "source_ids": [],
+      "source_ids": [
+        "argo-overview",
+        "argo-sync-options",
+        "flux-components",
+        "flux-inventory"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
