@@ -13,7 +13,7 @@ media, and shell scripts are rejected; see the
 | Folder | Used by |
 | --- | --- |
 | [AI tooling: OKF v0.2 example bundle](ai/ai-tooling/knowledge-bases/README.md) | [OKF v0.2 knowledge bases](../knowledge/ai/ai-tooling/knowledge-bases/okf-v0.2.md) |
-| [AWS CDK](cloud/aws/cdk/README.md) | [AWS CDK v2](../knowledge/cloud/aws/cdk/index.md) |
+| [AWS CDK](cloud/aws/cdk/README.md) | [Paired synthesis and mutation lab](../knowledge/cloud/aws/cdk/typescript-and-python-labs.md) |
 | [AWS governance and access](cloud/aws/governance-and-access/README.md) | [Access review lab](../knowledge/cloud/aws/governance-and-access/access-review-lab.md) |
 | [AWS security](cloud/aws/security/README.md) | [Policy contract lab](../knowledge/cloud/aws/security/policy-contract-lab.md) |
 | [Data aggregation](cross-topic-guides/README.md) | [Kubernetes data aggregation](../knowledge/cross-topic-guides/kubernetes-data-aggregation.md) |

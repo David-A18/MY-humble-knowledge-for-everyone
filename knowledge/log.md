@@ -1,5 +1,9 @@
 # Knowledge bundle log
 
+## 2026-12-13
+
+- Expanded the paired CDK lab with exact TLS policy checks, sixteen mutations per language, positive controls, malformed-input handling and an active synthesis-only workflow.
+
 ## 2026-12-12
 
 - Added repository search and recurring merge-conflict guides, plus CI and patch validation examples.
