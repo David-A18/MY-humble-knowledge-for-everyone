@@ -10,6 +10,9 @@ sources:
   - id: helm-template
     title: Helm template command reference
     resource: https://helm.sh/docs/helm/helm_template/
+  - id: helm-install
+    title: Helm install command reference
+    resource: https://helm.sh/docs/helm/helm_install/
   - id: helm-upgrade
     title: Helm upgrade command reference
     resource: https://helm.sh/docs/helm/helm_upgrade/
@@ -106,6 +109,19 @@ upgrade preview failed while the local render succeeded.
 > Review preview output before sharing it. `--hide-secret` hides Kubernetes
 > Secret manifests, and charts can also render sensitive values into other
 > resources.[^helm-upgrade]
+
+For an offline install preview, use a local chart with its dependencies
+already available.[^helm-install]
+
+```bash
+helm install demo ./demo --dry-run=client --hide-secret
+```
+
+What it does: renders a proposed install and omits Kubernetes Secret
+manifests. Replace `./demo` with your local chart directory. In the
+Windows rehearsal, Helm v4.3.3 completed this command with the API
+endpoint unreachable and omitted the synthetic Secret value.
+[^helm-install]
 
 ### Inspect, roll back, and uninstall
 
@@ -276,3 +292,4 @@ Each layer needs its own tested promotion and rollback strategy.
 [^helm-template]: [Helm template command reference](https://helm.sh/docs/helm/helm_template/)
 [^helm-upgrade]: [Helm upgrade command reference](https://helm.sh/docs/helm/helm_upgrade/)
 [^helm-upgrade-source]: [Helm v4.3.3 upgrade implementation](https://github.com/helm/helm/blob/v4.3.3/pkg/action/upgrade.go)
+[^helm-install]: [Helm install command reference](https://helm.sh/docs/helm/helm_install/)
