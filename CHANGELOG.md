@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a December news brief on the Codex Cloud plugin picker.
+
 - Clarified Helm client and server previews and how to hide Secret manifests.
 
 - Added Kubernetes checks for StatefulSet storage retention and CRD version retirement.
