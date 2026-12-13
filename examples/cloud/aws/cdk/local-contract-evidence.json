@@ -1,0 +1,67 @@
+{
+  "scope": "local synthesis and contract regression; no AWS deployment",
+  "versions": {
+    "python": "3.13.17",
+    "node": "v24.24.0",
+    "aws-cdk-lib": "2.275.0",
+    "constructs": "10.8.1"
+  },
+  "languages": {
+    "typescript": {
+      "baseline-before": "accepted",
+      "harmless-tags": "accepted",
+      "missing-explicit-encryption": "rejected",
+      "BlockPublicAcls": "rejected",
+      "BlockPublicPolicy": "rejected",
+      "IgnorePublicAcls": "rejected",
+      "RestrictPublicBuckets": "rejected",
+      "versioning-suspended": "rejected",
+      "deletion-delete": "rejected",
+      "replacement-delete": "rejected",
+      "missing-policy": "rejected",
+      "tls-allow": "rejected",
+      "tls-condition-true": "rejected",
+      "restricted-principal": "rejected",
+      "bucket-only-resource": "rejected",
+      "object-only-resource": "rejected",
+      "extra-condition": "rejected",
+      "wrong-policy-bucket": "rejected",
+      "baseline-after": "accepted"
+    },
+    "python": {
+      "baseline-before": "accepted",
+      "harmless-tags": "accepted",
+      "missing-explicit-encryption": "rejected",
+      "BlockPublicAcls": "rejected",
+      "BlockPublicPolicy": "rejected",
+      "IgnorePublicAcls": "rejected",
+      "RestrictPublicBuckets": "rejected",
+      "versioning-suspended": "rejected",
+      "deletion-delete": "rejected",
+      "replacement-delete": "rejected",
+      "missing-policy": "rejected",
+      "tls-allow": "rejected",
+      "tls-condition-true": "rejected",
+      "restricted-principal": "rejected",
+      "bucket-only-resource": "rejected",
+      "object-only-resource": "rejected",
+      "extra-condition": "rejected",
+      "wrong-policy-bucket": "rejected",
+      "baseline-after": "accepted"
+    }
+  },
+  "equivalent_resources": true,
+  "malformed_input_fails": true,
+  "temporary_directory_removed": true,
+  "executed": "2026-12-13",
+  "environment": "Local Windows PowerShell; no AWS credentials or infrastructure used",
+  "source_sha256": {
+    "validate-lab.py": "bd21fb8399b45ba81ef7687713e8de16a78a2a0a8c324525786d1f64fa7613dd",
+    "typescript/contract.ts": "e97fe2dd75fdbaa81947f202a18ebb8abed0beaa4ba4bba376c056995541437d",
+    "typescript/test.ts": "d2abcdbcd8412dad21b41c69f7d3187d551f232922f6c27ce778aa95265d1207",
+    "typescript/stack.ts": "e15b5eff401a3e608df341e118cc1cb74247eb180736dc5bd2c9b80126b91897",
+    "python/contract.py": "0969ace7817b9e502602d9cd71270a83f95db1ee0b2fc64376a3510041819585",
+    "python/test_stack.py": "220415a0777b09b10ffad937e3e5edee7984aba9e88cc056fc24b8de70a937b5",
+    "python/stack.py": "50a8c05bf44f752fcc7663fecead5ce5cdca9da14026c7e05eb9fdf0115df112"
+  }
+}

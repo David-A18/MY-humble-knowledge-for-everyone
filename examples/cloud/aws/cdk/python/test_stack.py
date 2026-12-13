@@ -1,21 +1,31 @@
+"""Run the positive stack contract or the driver's temporary mutation cases."""
+import json
+from pathlib import Path
+import sys
+
 from aws_cdk import App
-from aws_cdk.assertions import Template, Match
+from aws_cdk.assertions import Template
+from contract import assert_contract
 from stack import create_stack
 
-template = Template.from_stack(create_stack(App()))
-template.resource_count_is("AWS::S3::Bucket", 1)
-template.has_resource_properties("AWS::S3::Bucket", {
-    "BucketEncryption": {"ServerSideEncryptionConfiguration": [
-        {"ServerSideEncryptionByDefault": {"SSEAlgorithm": "AES256"}}]},
-    "PublicAccessBlockConfiguration": {"BlockPublicAcls": True, "BlockPublicPolicy": True,
-        "IgnorePublicAcls": True, "RestrictPublicBuckets": True},
-    "VersioningConfiguration": {"Status": "Enabled"},
-})
-template.has_resource("AWS::S3::Bucket", {"DeletionPolicy": "Retain", "UpdateReplacePolicy": "Retain"})
-template.has_resource_properties("AWS::S3::BucketPolicy", {
-    "PolicyDocument": {"Statement": Match.array_with([Match.object_like({
-        "Effect": "Deny", "Action": "s3:*",
-        "Condition": {"Bool": {"aws:SecureTransport": "false"}},
-    })])},
-})
-print("CDK Python security assertions passed")
+if len(sys.argv) > 1 and sys.argv[1] == "--cases":
+    cases = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+    results = {}
+    for item in cases:
+        # Invalid JSON and template construction failures are execution errors.
+        template = Template.from_json(json.loads(Path(item["path"]).read_text(encoding="utf-8")))
+        accepted = True
+        try:
+            assert_contract(template)
+        except RuntimeError as error:
+            # jsii wraps CDK's AssertionError in RuntimeError in this pinned SDK.
+            if not str(error).startswith("AssertionError:"):
+                raise
+            accepted = False
+        if accepted != item["accepted"]:
+            raise AssertionError(f"Unexpected contract result: {item['name']}")
+        results[item["name"]] = "accepted" if accepted else "rejected"
+    print("CDK_CONTRACT_REPORT=" + json.dumps(results))
+else:
+    assert_contract(Template.from_stack(create_stack(App())))
+    print("CDK Python security assertions passed")

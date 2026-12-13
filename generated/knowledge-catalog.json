@@ -254,18 +254,23 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Test infrastructure intent before CloudFormation deployment.",
+      "description": "Check that infrastructure assertions reject weakened templates in both languages.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/cdk/assertions-and-ci.md",
       "source_ids": [
-        "cdk-assertions",
-        "cdk-cli-compatibility"
+        "cdk-testing",
+        "cdk-matchers",
+        "s3-policy",
+        "iam-conditions",
+        "iam-principal",
+        "s3-encryption"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "cloud",
-        "cdk"
+        "cdk",
+        "testing"
       ],
       "title": "CDK assertions and CI",
       "type": "Explanation"
@@ -309,18 +314,21 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Synthesize the same encrypted, private, versioned S3 bucket in both languages.",
+      "description": "Synthesize matching S3 stacks and test that weakened security and retention templates fail.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/cdk/typescript-and-python-labs.md",
       "source_ids": [
         "cdk-testing",
-        "s3-bucket-construct"
+        "s3-bucket-construct",
+        "deletion-policy",
+        "replacement-policy"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "cloud",
-        "cdk"
+        "cdk",
+        "testing"
       ],
       "title": "Equivalent TypeScript and Python CDK labs",
       "type": "Tutorial"

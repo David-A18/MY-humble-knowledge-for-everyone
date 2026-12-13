@@ -10,8 +10,8 @@ Read in order, or choose a task from the table.
 | --- | --- |
 | [Fundamentals and comparisons](fundamentals-and-comparisons.md) | Choose CDK, CloudFormation, Terraform, or controllers. |
 | [Apps, stacks, and constructs](apps-stacks-and-constructs.md) | Understand synthesis, environments, context, and dependencies. |
-| [TypeScript and Python labs](typescript-and-python-labs.md) | Build the same protected S3 stack in both languages. |
-| [Assertions and CI](assertions-and-ci.md) | Test generated infrastructure and compare language outputs. |
+| [TypeScript and Python labs](typescript-and-python-labs.md) | Synthesize matching S3 stacks and reject weakened temporary templates. |
+| [Assertions and CI](assertions-and-ci.md) | Understand exact policy matching, mutation controls and active CI. |
 | [Deployment and troubleshooting](deployment-and-troubleshooting.md) | Bootstrap, review, deploy, recover, and retain data. |
 
 ## Related links

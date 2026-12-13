@@ -1,22 +1,26 @@
+import { readFileSync } from "node:fs";
 import { App } from "aws-cdk-lib";
-import { Template, Match } from "aws-cdk-lib/assertions";
+import { Template } from "aws-cdk-lib/assertions";
 import { createStack } from "./stack";
-const template = Template.fromStack(createStack(new App()));
-template.resourceCountIs("AWS::S3::Bucket", 1);
-template.hasResourceProperties("AWS::S3::Bucket", {
-  BucketEncryption: { ServerSideEncryptionConfiguration: [
-    { ServerSideEncryptionByDefault: { SSEAlgorithm: "AES256" } }] },
-  PublicAccessBlockConfiguration: { BlockPublicAcls: true, BlockPublicPolicy: true,
-    IgnorePublicAcls: true, RestrictPublicBuckets: true },
-  VersioningConfiguration: { Status: "Enabled" },
-});
-template.hasResource("AWS::S3::Bucket", {
-  DeletionPolicy: "Retain", UpdateReplacePolicy: "Retain",
-});
-template.hasResourceProperties("AWS::S3::BucketPolicy", {
-  PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({
-    Effect: "Deny", Action: "s3:*",
-    Condition: { Bool: { "aws:SecureTransport": "false" } },
-  })]) },
-});
-console.log("CDK TypeScript security assertions passed");
+import { assertContract } from "./contract";
+
+if (process.argv[2] === "--cases") {
+  const cases = JSON.parse(readFileSync(process.argv[3], "utf8"));
+  const results: Record<string, string> = {};
+  for (const item of cases) {
+    // Parsing/SDK construction errors must fail the run, never count as rejection.
+    const template = Template.fromJSON(JSON.parse(readFileSync(item.path, "utf8")));
+    let accepted = true;
+    try { assertContract(template); }
+    catch (error) {
+      if (!(error instanceof Error) || error.name !== "AssertionError") throw error;
+      accepted = false;
+    }
+    if (accepted !== item.accepted) throw new Error(`Unexpected contract result: ${item.name}`);
+    results[item.name] = accepted ? "accepted" : "rejected";
+  }
+  console.log("CDK_CONTRACT_REPORT=" + JSON.stringify(results));
+} else {
+  assertContract(Template.fromStack(createStack(new App())));
+  console.log("CDK TypeScript security assertions passed");
+}
