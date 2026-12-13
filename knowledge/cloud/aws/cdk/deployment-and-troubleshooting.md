@@ -61,7 +61,7 @@ aws cloudformation describe-stack-events --stack-name KbDocsLab \
   --output table --no-cli-pager
 ```
 
-What it does: reads the newest events for the named stack in a specific account profile and Region. Replace the illustrative target with your intended stack. Use the unique stack ID for a deleted stack, and inspect earlier pages if the relevant failure is outside the first twenty events. The command needs AWS access; no sample output here claims a real account run.[^stack-events]
+What it does: reads the newest events for the named stack in a specific account profile and Region. Replace the illustrative target with your intended stack. Use the unique stack ID for a deleted stack, and rerun without `--max-items 20` if the relevant failure is outside the first twenty events. The command needs AWS access; no sample output here claims a real account run.[^stack-events]
 
 ## Locate the failing stage
 
