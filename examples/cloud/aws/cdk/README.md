@@ -2,6 +2,7 @@
 
 - [TypeScript](typescript/README.md)
 - [Python](python/README.md)
+- [Identity demonstration](typescript/identity-lab.ts) and [local identity evidence](local-identity-evidence.json): passing security contracts do not prove stable resource identity.
 - [Local execution report](local-contract-evidence.json): observed results and source hashes; no AWS deployment.
 - [Regression driver](validate-lab.py): paired synthesis, exact resource comparison, sixteen negative mutations per language, positive controls and malformed-input checks.
 - [Active repository workflow](../../../../.github/workflows/cdk-example-contracts.yml): runs the driver without AWS authentication or deployment.

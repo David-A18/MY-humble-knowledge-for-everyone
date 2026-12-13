@@ -1,69 +1,122 @@
 ---
 type: Explanation
 title: CDK apps, stacks, constructs, and synthesis
-description: Understand the object model before deploying infrastructure.
-tags:
-- cloud
-- cdk
+description: Understand synthesis, environment selection and the resource identities hidden by passing property tests.
+tags: [cloud, cdk, refactoring]
 status: draft
 audience: Engineering learners and practitioners
 maintainer: unassigned
 sources:
 - id: stacks
   resource: https://docs.aws.amazon.com/cdk/v2/guide/stacks.html
-  title: Stacks
+  title: CDK stack API and dependencies
 - id: identifiers
   resource: https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html
-  title: Identifiers
+  title: Construct paths and logical IDs
+- id: resource-identity
+  resource: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html
+  title: CloudFormation logical and physical resource IDs
 - id: context
   resource: https://docs.aws.amazon.com/cdk/v2/guide/context.html
-  title: Context
+  title: Context values and caching
+- id: environments
+  resource: https://docs.aws.amazon.com/cdk/v2/guide/configure-env.html
+  title: CDK environment configuration and precedence
+- id: synthesis
+  resource: https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-synth.html
+  title: CDK synthesis command
+- id: refactor
+  resource: https://docs.aws.amazon.com/cdk/v2/guide/refactor.html
+  title: Resource-preserving CDK refactoring
 ---
 
 # CDK apps, stacks, constructs, and synthesis
 
-## Purpose
+An app contains stacks, and each stack contains a tree of constructs. A construct's position in that tree helps determine the CloudFormation identity of its resources. Understanding that identity matters when reorganizing code, especially around stored data.[^stacks][^identifiers]
 
-Understand the object model before deploying infrastructure.
+For example:
 
-Sources reviewed: 2026-10-29. See the [validation record](../../../../governance/archive/knowledge-base-audit.md) for executed checks and unexecuted runtime labs.
+```text
+App
+  KbIdentityLab (stack)
+    Data (bucket construct)
+      Resource (CloudFormation bucket)
+```
 
-## Object model
+What it does: shows the relationship between the program's containers and the resource CloudFormation will track. The TypeScript variable holding `Data` is separate from the construct ID and its path.[^identifiers]
 
-An App contains Stacks. Each Stack maps to a CloudFormation stack and has an account/region environment. Constructs form a tree of resources and abstractions. L1 constructs closely expose CloudFormation resources; L2 constructs add defaults and conveniences; L3 patterns compose higher-level solutions.[^stacks][^identifiers][^context]
+## Four different identities
 
-Construct IDs contribute to paths and generated logical IDs. Renaming or moving constructs can cause CloudFormation to see a new resource and replace the old one. Review stateful-resource moves carefully.
+| Name | Meaning | Review concern |
+| --- | --- | --- |
+| Source variable | A language reference such as `dataBucket`. | Renaming a variable alone does not rename the construct. |
+| Construct ID/path | The ID supplied under a scope, such as `KbIdentityLab/Data`. | Changing a scope or ID can change generated resource IDs. |
+| Logical ID | A key in the template's `Resources` map. | CloudFormation tracks the resource through deployments using this ID. |
+| Physical resource | The actual AWS bucket, table or other object. | A new logical resource is not a data migration. |
+
+Logical and physical IDs serve different purposes in CloudFormation.[^resource-identity]
+
+Construct IDs must be unique within their scope. CDK derives logical IDs from construct paths with documented normalization rules; do not guess an ID by concatenating source names.[^identifiers]
+
+## See an identity change locally
+
+After the TypeScript dependency installation in the [paired lab](typescript-and-python-labs.md), run from the repository root:
+
+```bash
+pnpm --dir examples/cloud/aws/cdk/typescript exec tsx identity-lab.ts
+```
+
+What it does: synthesizes five temporary variants of a protected bucket: baseline, repeat, renamed ID, an added parent scope, and a wrapper using `Default`. It runs the existing security contract against every variant, compares resource maps, and removes its generated assemblies. This script makes no AWS calls.
+
+Expected result: all security contracts pass, but the rename and added-scope cases each show removed and added bucket/policy IDs. A property assertion can verify encryption and TLS while missing a resource identity change. Read the actual `changes` output rather than hard-coding the generated ID in your own application.
+
+The `Default` wrapper case demonstrates a documented path-normalization technique for extracting a construct while preserving its generated identity. The script requires the complete resource maps to remain equal for this particular example. That result does not prove that every wrapper or third-party construct preserves identity.[^identifiers]
+
+A changed logical ID can lead to creating a new resource and removing the old logical resource during ordinary deployment. Retention can leave the old physical bucket behind, but does not move its objects into the new bucket. Review this separately from a property's CloudFormation replacement behavior.[^identifiers]
 
 ## Synthesis and context
 
-`cdk synth` emits a cloud assembly containing templates and metadata/assets. It can be local-only for environment-agnostic examples. Context lookups, bundling, and assets may require credentials, network access, Docker, or cached environment information.
+Synthesis turns the construct tree into a **cloud assembly**: templates plus information the Toolkit uses for deployment. In the paired lab, `pnpm synth` runs `tsx app.ts`, which calls `App.synth()` directly. It does not run the CDK CLI command with the same name.[^synthesis]
 
-```bash
-pnpm exec cdk synth --app 'pnpm exec tsx app.ts'
-pnpm exec cdk diff --app 'pnpm exec tsx app.ts'
-```
+Context is configuration attached to constructs. Some values are cached results of AWS lookups, such as available zones or an AMI choice. Review relevant `cdk.json` and `cdk.context.json` changes alongside source code; refreshing cached context can change the next generated template.[^context]
 
-What it does: synthesizes a TypeScript app and compares it with a target stack when access/configuration permit. Run from the TypeScript example directory after installing dependencies. `diff` behavior and credentials differ from purely local assertions.
+The supplied examples have no lookups or asset bundling. That is why their synthesis is local. A different app can execute lookups, bundling programs or arbitrary application code during synthesis. Do not equate every synthesis job with an offline or credential-free operation.
 
-## Environments and dependencies
+## Environments and stack dependencies
 
-Use explicit account/region inputs for real deployments. Keep environment-specific context under review. Avoid placing secrets in context, stack outputs, CLI arguments, or committed synthesized templates. Asset hashes identify built artifacts; asset buckets and deployment roles belong to the bootstrap environment.
+A deployment environment is an AWS account and Region. A stack can bind these explicitly through `env`, obtain them from CLI-provided configuration, or remain environment-agnostic until deployment. Explicit stack configuration takes precedence over profile defaults. A profile supplying credentials does not automatically retarget an explicitly configured stack.[^environments]
 
-Cross-stack references add ordering and coupling. Removing an exported value while another stack imports it can block an update. Favor intentional interfaces and avoid building a single tightly coupled stack graph across unrelated services.
+Recommendation: name the intended account and Region in the deployment review, inspect the app's `env` logic, and verify credentials separately. Keep secrets out of committed configuration and synthesized outputs. Do not use account discovery as a substitute for checking the intended target.
 
-## Safe refactoring
+Cross-stack references introduce dependencies, often using CloudFormation exports/imports. An export that another stack still imports cannot simply disappear. Treat those interfaces as a lifecycle decision; splitting code into more stacks does not remove deployment coupling.[^stacks]
 
-Before reorganizing constructs, compare logical IDs and replacement-sensitive properties. A passing unit test on one property does not prove a refactor preserves resource identity. Inspect the diff, removal policies, and data migration plan.
+## Resource-preserving refactoring is a separate operation
+
+AWS also provides the preview `cdk refactor` workflow for supported identity moves against deployed state. It requires `--unstable=refactor`, operates separately from property changes or resource additions/deletions, and has environment and mapping limitations. A local template comparison does not execute this workflow.[^refactor]
+
+Use the [deployment guide](deployment-and-troubleshooting.md#separate-refactoring-from-updating) to distinguish that account-backed operation from this local identity demonstration.
+
+## Evidence and limits
+
+Official sources reviewed on 2026-12-13. The identity example targets aws-cdk-lib 2.275.0 and constructs 10.8.1 with the existing tsx 4.23.15/Node 24 toolchain. The [local report](../../../../examples/cloud/aws/cdk/local-identity-evidence.json) records seven passing checks on Windows with Node 24.24.0, including five accepted security contracts, changed rename/move IDs, the preserved Default-wrapper map, per-resource retention and temporary cleanup. Source hashes identify the tested code. Exact generated IDs are version-specific observations, not a stable naming API.
+
+No deployed resource was renamed, moved, replaced or deleted. CloudFormation exports, context lookups and cross-account behavior remain source-reviewed explanations, not executed AWS drills. This page remains draft with no assigned human reviewer.
 
 ## Related links
 
-- [Stacks](https://docs.aws.amazon.com/cdk/v2/guide/stacks.html)
-- [Identifiers](https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html)
-- [Context](https://docs.aws.amazon.com/cdk/v2/guide/context.html)
+- [Fundamentals and comparisons](fundamentals-and-comparisons.md)
+- [Identity example source](../../../../examples/cloud/aws/cdk/typescript/identity-lab.ts)
+- [Assertions and CI](assertions-and-ci.md)
+- [Deployment and troubleshooting](deployment-and-troubleshooting.md)
 - [Back to parent index](index.md)
 - [Back to major area](../../index.md)
 - [Back to root index](../../../../README.md)
 
-[^stacks]: [Stacks](https://docs.aws.amazon.com/cdk/v2/guide/stacks.html).
-[^identifiers]: [Identifiers](https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html).
-[^context]: [Context](https://docs.aws.amazon.com/cdk/v2/guide/context.html).
+[^stacks]: [CDK stack API and dependencies](https://docs.aws.amazon.com/cdk/v2/guide/stacks.html).
+[^identifiers]: [Construct paths and logical IDs](https://docs.aws.amazon.com/cdk/v2/guide/identifiers.html).
+[^context]: [Context values and caching](https://docs.aws.amazon.com/cdk/v2/guide/context.html).
+[^environments]: [CDK environment configuration and precedence](https://docs.aws.amazon.com/cdk/v2/guide/configure-env.html).
+[^synthesis]: [CDK synthesis command](https://docs.aws.amazon.com/cdk/v2/guide/ref-cli-cmd-synth.html).
+[^refactor]: [Resource-preserving CDK refactoring](https://docs.aws.amazon.com/cdk/v2/guide/refactor.html).
+
+[^resource-identity]: [CloudFormation logical and physical resource IDs](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resources-section-structure.html).
