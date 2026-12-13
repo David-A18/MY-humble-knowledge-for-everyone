@@ -3333,7 +3333,10 @@
       "description": "Configure K9s aliases, hotkeys, plugins, and read-only mode for daily use, and fix common K9s start-up and display problems.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/k9s-configuration-and-troubleshooting.md",
-      "source_ids": [],
+      "source_ids": [
+        "k9s-rbac",
+        "kubectl-can-i"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
