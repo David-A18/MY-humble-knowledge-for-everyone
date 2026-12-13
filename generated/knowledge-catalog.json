@@ -4649,7 +4649,8 @@
       "path": "knowledge/kubernetes/troubleshooting/gateway-route-and-tls.md",
       "source_ids": [
         "gateway-status",
-        "gateway-api"
+        "gateway-api",
+        "curl-resolve"
       ],
       "stale_after": null,
       "status": "draft",
