@@ -1,18 +1,31 @@
 ---
 type: "Explanation"
 title: "Helm for Kubernetes and Crossplane"
-description: "Use this page to understand Helm's chart and release model, safely inspect and"
+description: "Inspect Helm charts and releases, preview changes, and use Helm to install Crossplane."
 tags: [kubernetes, applications-and-tools, helm]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: helm-template
+    title: Helm template command reference
+    resource: https://helm.sh/docs/helm/helm_template/
+  - id: helm-install
+    title: Helm install command reference
+    resource: https://helm.sh/docs/helm/helm_install/
+  - id: helm-upgrade
+    title: Helm upgrade command reference
+    resource: https://helm.sh/docs/helm/helm_upgrade/
+  - id: helm-upgrade-source
+    title: Helm v4.3.3 upgrade implementation
+    resource: https://github.com/helm/helm/blob/v4.3.3/pkg/action/upgrade.go
 ---
 
 # Helm for Kubernetes and Crossplane
 
 ## Purpose
 
-Use this page to understand Helm's chart and release model, safely inspect and
+Inspect Helm charts and releases, preview changes, and use Helm to install Crossplane.
 operate Helm deployments, and install or upgrade Crossplane in Kubernetes.
 It also explains where Helm ends and Crossplane package management begins.
 
@@ -33,7 +46,7 @@ It also explains where Helm ends and Crossplane package management begins.
 | --- | --- | --- |
 | Inspect chart defaults | `helm show values` | Before writing a values file. |
 | Render locally | `helm template` | Before changing a cluster. |
-| Preview server interaction | `helm upgrade --install --dry-run --debug` | Before an install or upgrade. |
+| Preview a release | `helm upgrade --install --dry-run=client --hide-secret` | Preview a release against the selected cluster context.[^helm-upgrade][^helm-upgrade-source] |
 | Install or upgrade | `helm upgrade --install` | Idempotent release management. |
 | Inspect release | `helm status` and `helm get values` | Before troubleshooting or changing it. |
 | Review revision history | `helm history` | Before rollback. |
@@ -66,7 +79,7 @@ kubectl apply --dry-run=server -f rendered.yaml
 
 What it does: renders the chart locally and asks the Kubernetes API to validate
 the generated resources without storing them. Review `rendered.yaml` carefully;
-some charts use hooks or resources that a static render cannot fully model.
+some charts use hooks or resources that a static render cannot fully model.[^helm-template]
 
 ### Install or upgrade a release
 
@@ -76,12 +89,39 @@ helm upgrade --install <release-name> <repository-alias>/<chart-name> \
   --create-namespace \
   --version <reviewed-version> \
   --values values.yaml \
-  --dry-run --debug
+  --dry-run=client --hide-secret
 ```
 
-What it does: previews the same idempotent command used for an installation or
-upgrade. Remove `--dry-run --debug` only after reviewing the rendered output,
-the selected values, and the scope of resources it can change.
+What it does: previews the installation or upgrade with Helm 4 in client
+mode and omits Kubernetes Secret manifests from the preview. If the
+chart needs live cluster lookups or you want a server-connected preview,
+confirm the Kubernetes context and use `--dry-run=server`. Review the
+output and intended release scope before running the live command.
+[^helm-upgrade][^helm-template]
+
+Helm v4.3.3 still checks cluster reachability during an upgrade preview,
+even in client mode. For an offline render, use `helm template`. On
+Windows, a test with an unreachable API endpoint confirmed that the
+upgrade preview failed while the local render succeeded.
+[^helm-upgrade-source][^helm-template]
+
+> [!WARNING]
+> Review preview output before sharing it. `--hide-secret` hides Kubernetes
+> Secret manifests, and charts can also render sensitive values into other
+> resources.[^helm-upgrade]
+
+For an offline install preview, use a local chart with its dependencies
+already available.[^helm-install]
+
+```bash
+helm install demo ./demo --dry-run=client --hide-secret
+```
+
+What it does: renders a proposed install and omits Kubernetes Secret
+manifests. Replace `./demo` with your local chart directory. In the
+Windows rehearsal, Helm v4.3.3 completed this command with the API
+endpoint unreachable and omitted the synthetic Secret value.
+[^helm-install]
 
 ### Inspect, roll back, and uninstall
 
@@ -145,7 +185,7 @@ helm upgrade --install crossplane crossplane-stable/crossplane \
   --create-namespace \
   --version <reviewed-version> \
   --values crossplane-values.yaml \
-  --dry-run --debug
+  --dry-run=client --hide-secret
 
 helm upgrade --install crossplane crossplane-stable/crossplane \
   --namespace crossplane-system \
@@ -248,3 +288,8 @@ Each layer needs its own tested promotion and rollback strategy.
 - [Back to Kubernetes applications and tools](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^helm-template]: [Helm template command reference](https://helm.sh/docs/helm/helm_template/)
+[^helm-upgrade]: [Helm upgrade command reference](https://helm.sh/docs/helm/helm_upgrade/)
+[^helm-upgrade-source]: [Helm v4.3.3 upgrade implementation](https://github.com/helm/helm/blob/v4.3.3/pkg/action/upgrade.go)
+[^helm-install]: [Helm install command reference](https://helm.sh/docs/helm/helm_install/)
