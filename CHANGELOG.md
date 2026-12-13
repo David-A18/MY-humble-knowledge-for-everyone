@@ -6,7 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
-- Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
+- Added a December news brief on the Codex Cloud plugin picker.
+
+- Clarified Helm client and server previews and how to hide Secret manifests.
 
 - Added Kubernetes checks for StatefulSet storage retention and CRD version retirement.
 
@@ -63,6 +65,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Documented how to identify deletions and replacements when reviewing saved Terraform plans.
 
 ### Added
+
+- Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
 
 - Made Collector outage tests wait for backend Pod deletion, reject a running backend, and verify replacements; increased the bounded retry window for restart recovery.
 

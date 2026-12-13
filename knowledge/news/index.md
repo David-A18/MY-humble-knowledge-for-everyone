@@ -20,6 +20,8 @@ after which it is history rather than current advice.
 
 ### Latest week of 7 December 2026
 
+- [Codex Cloud adds a searchable picker for installed ChatGPT plugins](2026/12/codex-cloud-plugin-picker.md) - Find account plugins in a Cloud session.
+
 - [Claude Code can resume stopped or failed workflows](2026/12/claude-code-workflow-resume.md) - Continue interrupted workflows with completed agent work intact.
 
 ### Week of 30 November 2026
