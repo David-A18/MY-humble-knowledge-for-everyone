@@ -3177,10 +3177,13 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Use this page to understand Helm's chart and release model, safely inspect and",
+      "description": "Inspect Helm charts and releases, preview changes, and use Helm to install Crossplane.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/helm.md",
-      "source_ids": [],
+      "source_ids": [
+        "helm-template",
+        "helm-upgrade"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
