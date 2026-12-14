@@ -6,6 +6,10 @@ tags: [ai, ai-tooling, knowledge-bases]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: sentence-transformers-retrieve-rerank
+    title: Sentence Transformers retrieve and rerank guide
+    resource: https://github.com/huggingface/sentence-transformers/blob/main/examples/sentence_transformer/applications/retrieve_rerank/README.md
 ---
 
 # Retrieval and context efficiency
@@ -40,15 +44,26 @@ The serving layer should make each level explicit. A search call should not retu
 
 ## Lexical-first retrieval
 
-Start with lexical search when the corpus is Markdown in Git. BM25, ripgrep-backed local search, SQLite FTS, OpenSearch, or similar lexical systems are easier to inspect, debug, and tune than semantic-only retrieval.
+Start with a lexical baseline and include questions with exact flags, product
+names, error messages, and paraphrases. Sentence Transformers documents a
+two-stage pipeline in which lexical or embedding search produces candidates
+and a CrossEncoder scores each query-candidate pair.[^sentence-transformers-retrieve-rerank]
 
-Add semantic reranking when measured failures show vocabulary mismatch. Examples:
+Record the candidates and the final ranked results for each reference question.
+Use the stage where expected evidence disappears to choose the next experiment.[^sentence-transformers-retrieve-rerank]
 
-- The golden question uses "identity federation" but the relevant page says "OIDC trust".
-- Readers search "stale docs" but the concept uses "producer reconciliation".
-- Product names and abbreviations vary across producers.
+| Observation | Next check |
+| --- | --- |
+| The expected evidence never enters the candidate list. | Inspect indexing, filters, aliases, and query terms. For repeated paraphrase misses, compare embedding retrieval with the lexical baseline. |
+| The expected evidence is a candidate but falls below the final cutoff. | Inspect the rank order and compare reranking on the same candidate set. |
+| The evidence reaches the final results but the answer omits it. | Check which sections actually reach the model and review the answer separately. |
 
-Use a vector database only when measured retrieval requirements justify persistent vector infrastructure. Embeddings are optional derived artifacts, not authoritative knowledge.
+For example, if the query "identity federation" misses a page indexed as
+"OIDC trust," test a synonym or embedding-based candidate search. If the
+page already appears at rank 8 and the model receives only the top 3 results,
+test whether reranking moves it into the supplied context. Compare candidate
+recall, final evidence recall, and retrieval latency on the same reference
+questions.[^sentence-transformers-retrieve-rerank]
 
 ## Result shape
 
@@ -130,3 +145,5 @@ A useful target for this repository's example architecture is that the expected 
 - [Back to agent knowledge bases](index.md)
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^sentence-transformers-retrieve-rerank]: [Sentence Transformers retrieve and rerank guide](https://github.com/huggingface/sentence-transformers/blob/main/examples/sentence_transformer/applications/retrieve_rerank/README.md)

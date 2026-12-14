@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Documented snapshot consistency and the MCP adapter in the knowledge-base reference architecture.
 
+- Added source-backed diagnostics for knowledge-base retrieval and reranking.
+
 - Clarified knowledge-base retrieval and answer evaluation with official sources and a worked ranking example.
 
 - Clarified the EU AI Act news brief using the enacted regulation.
