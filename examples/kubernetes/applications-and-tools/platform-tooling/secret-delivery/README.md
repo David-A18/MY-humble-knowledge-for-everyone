@@ -16,6 +16,6 @@ python examples/kubernetes/applications-and-tools/platform-tooling/secret-delive
 
 What it does: checks the chart locally with Helm/Python; it does not run reconciliation. Omit `--render-only` only in the documented disposable Docker environment to run the full cluster exercise.
 
-Runtime evidence is pending; a render pass is not a cluster pass. Existing local applications and shared Kubernetes contexts are outside the runner's scope.
+The [recorded Linux run](runtime-evidence.json) passed nineteen cluster checks at the stated source revision. Its fake-provider scope does not validate real external-store identity, revocation or CSI behavior. A separate local render pass is not cluster execution. Existing local applications and shared Kubernetes contexts are outside the runner's scope.
 
 [Back to platform tools](../../../../../knowledge/kubernetes/applications-and-tools/platform-tooling/index.md) | [Back to examples](../../../../README.md)
