@@ -10,11 +10,11 @@ published: 2026-11-19
 stale_after: 2027-05-19
 sources:
   - id: eu-regulation-2026-1744
-    resource: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng
+    resource: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf
     title: Regulation (EU) 2026/1744 (Digital Omnibus on AI)
-  - id: ep-summary
-    resource: https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1910754
-    title: European Parliament Legislative Observatory summary
+  - id: ec-omnibus
+    resource: https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force
+    title: European Commission overview of the AI Omnibus
 ---
 
 # EU AI Act changes take effect on a new timeline
@@ -22,41 +22,37 @@ sources:
 ## What happened
 
 Regulation (EU) 2026/1744, known as the Digital Omnibus on AI, amends the EU AI
-Act. It entered into force on 27 July 2026.[^eu-regulation-2026-1744]
-According to the European Parliament's summary, it:[^ep-summary]
+Act. It entered into force on 27 July 2026.[^ec-omnibus] The amended Article 113
+sets these application dates.[^eu-regulation-2026-1744]
 
-- adds new prohibitions, applying from **2 December 2026**, on AI systems that
-  produce non-consensual intimate images or child sexual abuse material;
-- moves the main obligations for stand-alone high-risk systems (Annex III, such
-  as hiring, credit scoring, and education tools) to **2 December 2027**;
-- moves obligations for AI built into regulated products (Annex I) to
-  **2 August 2028**;
-- requires providers and deployers to support AI literacy among the people who
-  operate their AI systems.
+- **2 December 2026** for the specified prohibitions on AI systems that generate
+  or manipulate non-consensual intimate material or child sexual abuse material.
+  The amended Article 5 sets the scope and conditions.
+- **2 December 2027** for the main Chapter III requirements for systems classified
+  as high-risk under Article 6(2) and Annex III.
+- **2 August 2028** for the main Chapter III requirements for systems classified
+  as high-risk under Article 6(1) and Annex I.
+
+The amendment also revises the AI literacy provision in Article 4. Providers and
+deployers must take measures to support AI literacy for people who operate or use
+AI systems on their behalf.[^eu-regulation-2026-1744]
 
 ### Content marking for systems already on the market
 
-The Parliament summary identifies a separate **2 December 2026** deadline
-for providers whose synthetic-content systems were already on the market
-before 2 August 2026. Those providers must comply with the content-marking
-obligations by that date.[^ep-summary]
+Under amended Article 111(4), providers of systems that generate synthetic
+audio, images, video, or text and were placed on the market before 2 August 2026
+had until **2 December 2026** to comply with Article 50(2). This deadline
+specifically concerns providers' content-marking obligations under that
+paragraph.[^eu-regulation-2026-1744]
 
-## Why it matters
+## What to check
 
-Teams that build or use AI for people in the EU have a firm date for the new
-prohibitions and more time, but not an exemption, for high-risk requirements.
-The delay exists because standards and national authorities were not ready.
-
-## What to do
-
-- Check now that no product can generate the newly prohibited content, before
-  2 December 2026.
-- If you provide a system that generates synthetic content, check when it
-  entered the market and whether the content-marking deadline applies.
-- If you build or deploy AI in a high-risk area, use the extra time to prepare:
-  document data sources, risk controls, and human oversight.
-- Confirm exact obligations in the regulation text or with legal advice; this
-  brief is a summary, not legal guidance.
+- Review Article 5 for the scope of the prohibitions and the conditions that
+  apply to providers and deployers.[^eu-regulation-2026-1744]
+- For a synthetic-content system, confirm the date it was placed on the market
+  before using the Article 111(4) transition date.[^eu-regulation-2026-1744]
+- Before planning around a high-risk deadline, confirm which Article 6
+  classification applies to the system.[^eu-regulation-2026-1744]
 
 ## Related links
 
@@ -64,5 +60,5 @@ The delay exists because standards and national authorities were not ready.
 - [News](../../index.md)
 - [News editorial policy](../../../../governance/news-editorial-policy.md)
 
-[^eu-regulation-2026-1744]: [Regulation (EU) 2026/1744 (Digital Omnibus on AI)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng)
-[^ep-summary]: [European Parliament Legislative Observatory summary](https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1910754)
+[^eu-regulation-2026-1744]: [Regulation (EU) 2026/1744 (Digital Omnibus on AI)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf)
+[^ec-omnibus]: [European Commission overview of the AI Omnibus](https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force)
