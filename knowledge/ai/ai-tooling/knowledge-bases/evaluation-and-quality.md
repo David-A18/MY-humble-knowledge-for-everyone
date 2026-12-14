@@ -6,6 +6,13 @@ tags: [ai, ai-tooling, knowledge-bases]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: elastic-ranking-evaluation
+    title: Elasticsearch ranking evaluation guide
+    resource: https://github.com/elastic/elasticsearch/blob/main/docs/reference/elasticsearch/rest-apis/search-rank-eval.md
+  - id: ragas-faithfulness
+    title: Ragas faithfulness metric
+    resource: https://github.com/vibrantlabsai/ragas/blob/main/docs/concepts/metrics/available_metrics/faithfulness.md
 ---
 
 # Evaluation and quality
@@ -16,7 +23,7 @@ This guide defines how to measure whether an AI knowledge base works. A corpus i
 
 ## Retrieval evaluation
 
-Use a golden question dataset. For each question, define:
+Build a reference set of representative questions and judge which evidence is relevant to each question.[^elastic-ranking-evaluation] For each question, record the following.
 
 - Expected relevant concepts.
 - Expected source IDs.
@@ -25,21 +32,30 @@ Use a golden question dataset. For each question, define:
 - Expected top-k result behavior.
 - Whether the answer needs a section, whole document, or source evidence.
 
-Useful metrics:
+Use the same relevance judgments and cutoff for each candidate retriever.[^elastic-ranking-evaluation]
 
 | Metric | What it shows |
 | --- | --- |
-| Recall@k | Whether expected evidence appears in the first `k` results. |
+| Recall@k | Fraction of all judged-relevant results retrieved in the first `k` positions. |
 | Precision@k | How much of the first `k` results is relevant. |
-| MRR | How high the first relevant result appears. |
-| nDCG@k | Whether highly relevant results rank above weaker results. |
-| Top-k hit rate | Whether at least one expected concept appears in the first `k` results. |
+| MRR | Mean of the reciprocal rank of the first relevant result across questions. |
+| nDCG@k | Rank-discounted relevance score relative to the ideal ordering, using graded relevance. |
+| Top-k hit rate | Fraction of questions with at least one relevant result in the first `k` positions. |
 
-For the example architecture, a practical target is that the expected authoritative concept appears within the top 3 retrieval results for golden-set questions. This is not universal; calibrate by domain risk, corpus size, and tool cost.
+For a question with four judged-relevant documents, suppose ranks 1 and 3 contain relevant
+evidence and rank 2 is irrelevant. Precision@3 is 2/3, recall@3 is 2/4, and reciprocal rank
+is 1. This example shows how a system can find usable evidence early while missing half
+the evidence required for a complete answer.[^elastic-ranking-evaluation]
+
+For the example architecture, track top-3 hits alongside recall@3. Use recall for
+questions that need evidence from multiple sources.
 
 ## Answer evaluation
 
-Evaluate answer generation separately from retrieval.
+Evaluate answer generation separately from retrieval. For groundedness, break the answer
+into factual claims and check each claim against the retrieved context. A claim can be
+supported by the context and still fail the separate freshness or source-authority
+check.[^ragas-faithfulness]
 
 | Dimension | Check |
 | --- | --- |
@@ -166,3 +182,6 @@ When the corpus SHA changes, derived cache state should be invalidatable or rebu
 - [Back to agent knowledge bases](index.md)
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^elastic-ranking-evaluation]: [Elasticsearch ranking evaluation guide](https://github.com/elastic/elasticsearch/blob/main/docs/reference/elasticsearch/rest-apis/search-rank-eval.md)
+[^ragas-faithfulness]: [Ragas faithfulness metric](https://github.com/vibrantlabsai/ragas/blob/main/docs/concepts/metrics/available_metrics/faithfulness.md)

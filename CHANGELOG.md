@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added source-backed diagnostics for knowledge-base retrieval and reranking.
 
+- Clarified knowledge-base retrieval and answer evaluation with official sources and a worked ranking example.
+
 - Clarified the EU AI Act news brief using the enacted regulation.
 
 - Corrected the K9s guide's Kubernetes authorization check for Pod logs.
@@ -77,6 +79,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Documented how to identify deletions and replacements when reviewing saved Terraform plans.
 
 ### Added
+
+- Expanded CDK fundamentals, construct identity and deployment diagnostics; added a local identity demonstration and clarified AWS-backed diff/refactor and retention limits.
 
 - Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
 

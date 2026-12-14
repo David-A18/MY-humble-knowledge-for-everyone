@@ -32,7 +32,7 @@ Use the [aggregation tutorial](knowledge/cross-topic-guides/kubernetes-data-aggr
 
 ## CDK contract routing
 
-Use the [paired CDK lab](knowledge/cloud/aws/cdk/typescript-and-python-labs.md) for local synthesis and template regression checks. Its driver compares complete resource maps and submits sixteen weakened fixtures to both language contracts. Exact TLS statement matching guards principal/resource scope and added narrowing conditions. Keep template evidence separate from executed AWS authorization, deployment and retained-resource cleanup.
+Use the [paired CDK lab](knowledge/cloud/aws/cdk/typescript-and-python-labs.md) for local synthesis and template regression checks. Its driver compares complete resource maps and submits sixteen weakened fixtures to both language contracts. Exact TLS statement matching guards principal/resource scope and added narrowing conditions. Keep template evidence separate from executed AWS authorization, deployment and retained-resource cleanup. The [construct identity guide](knowledge/cloud/aws/cdk/apps-stacks-and-constructs.md) adds a local rename/move/Default-wrapper demonstration. Use the deployment guide to distinguish local synthesis, AWS-backed diff methods and preview refactoring.
 
 ## AWS identity routing
 
