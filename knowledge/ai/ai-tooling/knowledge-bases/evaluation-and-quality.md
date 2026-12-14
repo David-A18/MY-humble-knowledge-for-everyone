@@ -9,10 +9,10 @@ maintainer: "unassigned"
 sources:
   - id: elastic-ranking-evaluation
     title: Elasticsearch ranking evaluation guide
-    resource: https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval
+    resource: https://github.com/elastic/elasticsearch/blob/main/docs/reference/elasticsearch/rest-apis/search-rank-eval.md
   - id: ragas-faithfulness
     title: Ragas faithfulness metric
-    resource: https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/
+    resource: https://github.com/vibrantlabsai/ragas/blob/main/docs/concepts/metrics/available_metrics/faithfulness.md
 ---
 
 # Evaluation and quality
@@ -183,5 +183,5 @@ When the corpus SHA changes, derived cache state should be invalidatable or rebu
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
 
-[^elastic-ranking-evaluation]: [Elasticsearch ranking evaluation guide](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval)
-[^ragas-faithfulness]: [Ragas faithfulness metric](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/)
+[^elastic-ranking-evaluation]: [Elasticsearch ranking evaluation guide](https://github.com/elastic/elasticsearch/blob/main/docs/reference/elasticsearch/rest-apis/search-rank-eval.md)
+[^ragas-faithfulness]: [Ragas faithfulness metric](https://github.com/vibrantlabsai/ragas/blob/main/docs/concepts/metrics/available_metrics/faithfulness.md)
