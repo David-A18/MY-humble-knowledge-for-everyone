@@ -1,0 +1,50 @@
+{
+  "scope": "local synthesis; no deployed-resource refactor",
+  "changes": {
+    "renamed": {
+      "bucket_before": "Data666C94C7",
+      "bucket_after": "Records091F6ECA",
+      "removed": [
+        "Data666C94C7",
+        "DataPolicyB80589C3"
+      ],
+      "added": [
+        "Records091F6ECA",
+        "RecordsPolicy228CC23D"
+      ]
+    },
+    "moved": {
+      "bucket_before": "Data666C94C7",
+      "bucket_after": "StorageData6BB23F4E",
+      "removed": [
+        "Data666C94C7",
+        "DataPolicyB80589C3"
+      ],
+      "added": [
+        "StorageData6BB23F4E",
+        "StorageDataPolicy6B7BFF8E"
+      ]
+    }
+  },
+  "node": "v24.24.0",
+  "checks": {
+    "all_five_security_contracts_pass": true,
+    "repeat_resources_identical": true,
+    "renamed_identity_changes_despite_passing_contract": true,
+    "moved_identity_changes_despite_passing_contract": true,
+    "default_wrapper_resources_identical": true,
+    "retention_is_per_resource": true,
+    "temporary_directory_removed": true
+  },
+  "executed": "2026-12-13",
+  "environment": "Local Windows PowerShell; no AWS account operations",
+  "versions": {
+    "aws-cdk-lib": "2.275.0",
+    "constructs": "10.8.1",
+    "tsx": "4.23.15"
+  },
+  "source_sha256": {
+    "identity-lab.ts": "aa56be5c08b5c6f260e335b77ec5dd8fb1247466eb00bf97a82acffdd4d5941b",
+    "contract.ts": "e97fe2dd75fdbaa81947f202a18ebb8abed0beaa4ba4bba376c056995541437d"
+  }
+}

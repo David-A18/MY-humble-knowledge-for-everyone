@@ -1,5 +1,9 @@
 # Section quality progress
 
+## CDK fundamentals and lifecycle review
+
+Reviewed the remaining three CDK concepts against official AWS, Terraform and Crossplane references on 2026-12-13. All five CDK concepts now have a focused source-review pass in this cycle, with draft/unassigned status retained. The new [local identity evidence](../examples/cloud/aws/cdk/local-identity-evidence.json) records seven passing checks on Node 24.24.0/aws-cdk-lib 2.275.0: all five security contracts pass while rename/move variants change bucket and policy IDs; a `Default` wrapper preserves this example's resource map; retention is per resource; temporary assemblies are removed. CLI 2.1146.1 help confirms reviewed diff methods and refactor options. AWS-backed previews, bootstrap, deployment, authorization, replacement, rollback and cleanup were not executed. The paired mutation lab remains intact. Required local repository checks pass 24/26; the existing Windows executable-bit fixture and missing live dependencies/moderation-review labels remain separate limitations. All 23 cited source URLs respond successfully. Python transitive locking, SDK upgrade comparisons and account-backed lifecycle drills remain open.
+
 ## CDK assertion regression coverage
 
 The October audit already recorded successful paired synthesis and assertions. On 2026-12-13, both original tests were reproduced accepting narrowed TLS policies: restricted principal, bucket-only resource coverage, and an additional endpoint condition. The shared contracts now match the full required deny statement and bucket attachment. The [local report](../examples/cloud/aws/cdk/local-contract-evidence.json) records exact resource equivalence, sixteen rejected mutations and three accepted fixtures in each language, malformed-input execution failures and temporary-directory removal on Windows, Node 24.24.0 and Python 3.13.17. Source hashes identify the tested files. The paired tutorial and assertion explanation have official source review; the other three CDK concepts remain pending. An active synthesis-only workflow runs the same driver. Required local checks: 24/26 pass; the existing Windows POSIX file-mode fixture and missing live dependencies/moderation-review labels remain separate limitations. Python transitive locking, SDK upgrade comparisons and account-backed authorization/deletion/replacement remain open. No AWS infrastructure was provisioned and no draft was promoted.
@@ -378,8 +382,8 @@ The table is an on-disk snapshot of every knowledge directory index. Direct coun
 | [cloud/aws/architecture](../knowledge/cloud/aws/architecture/index.md) | 3 | Pending |
 | [cloud/aws/cdk/examples](../examples/cloud/aws/cdk/README.md) | 0 | Regression driver added; execution recorded above |
 | [cloud/aws/cdk/examples/python](../examples/cloud/aws/cdk/python/README.md) | 0 | Shared contract and mutation adapter reviewed |
-| [cloud/aws/cdk/examples/typescript](../examples/cloud/aws/cdk/typescript/README.md) | 0 | Shared contract and mutation adapter reviewed |
-| [cloud/aws/cdk](../knowledge/cloud/aws/cdk/index.md) | 5 | Paired lab and assertions reviewed; other three concepts pending |
+| [cloud/aws/cdk/examples/typescript](../examples/cloud/aws/cdk/typescript/README.md) | 0 | Contract, mutation adapter and identity demonstration locally executed |
+| [cloud/aws/cdk](../knowledge/cloud/aws/cdk/index.md) | 5 | All five concepts source-reviewed; local synthesis/identity evidence; AWS lifecycle evidence open |
 | [cloud/aws/compute](../knowledge/cloud/aws/compute/index.md) | 4 | Pending |
 | [cloud/aws/databases](../knowledge/cloud/aws/databases/index.md) | 3 | Pending |
 | [cloud/aws/finops](../knowledge/cloud/aws/finops/index.md) | 5 | Reviewed 2026-10-29; real billing/workload evidence open |

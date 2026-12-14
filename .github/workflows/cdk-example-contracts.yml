@@ -34,3 +34,5 @@ jobs:
           python -m pip install -r examples/cloud/aws/cdk/python/requirements.txt
       - name: Synthesize compare and reject weakened contracts
         run: python examples/cloud/aws/cdk/validate-lab.py --report cdk-contract-report.json
+      - name: Demonstrate logical identity changes despite passing property assertions
+        run: pnpm --dir examples/cloud/aws/cdk/typescript exec tsx identity-lab.ts
