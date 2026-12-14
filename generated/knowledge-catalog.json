@@ -1925,7 +1925,10 @@
       "description": "Use this page to operate Kafka by watching the signals that usually explain reliability, performance, and consumer health.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/kafka/operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "kafka-group-positions",
+        "kafka-broker-metrics"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
