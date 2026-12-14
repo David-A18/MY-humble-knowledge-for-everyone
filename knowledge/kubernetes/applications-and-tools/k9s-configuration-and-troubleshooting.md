@@ -6,6 +6,13 @@ tags: [kubernetes, k9s, troubleshooting]
 status: draft
 audience: Engineering learners and practitioners
 maintainer: unassigned
+sources:
+  - id: k9s-rbac
+    title: K9s RBAC guidance
+    resource: https://k9scli.io/topics/rbac/
+  - id: kubectl-can-i
+    title: kubectl auth can-i reference
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/
 ---
 
 # K9s configuration and troubleshooting
@@ -64,14 +71,37 @@ What it does: creates shortcuts for a filtered Pod view and the Deployment view.
 ### Confirm access outside K9s
 
 ```bash
-kubectl auth can-i list pods -n app
-kubectl auth can-i get pods/log -n app
-kubectl auth can-i update deployments -n app
+kubectl --context example-context auth can-i list pods -n app
+kubectl --context example-context auth can-i get pods --subresource=log -n app
+kubectl --context example-context auth can-i update deployments.apps -n app
 ```
 
-What it does: checks whether your identity can list Pods, read Pod logs, and update Deployments in the `app` namespace.
+What it does: checks whether the selected identity can list Pods, read
+Pod logs, and update Deployments. Substitute the same context and
+namespace you selected in K9s. The log check uses `--subresource=log`
+because the slash syntax selects a resource by name. For example,
+`pods/log` selects a Pod named `log`.[^kubectl-can-i]
+
+If Pod listing returns `yes` and the log check returns `no`, report the
+log subresource denial to the access owner. A working Pod list only
+confirms the permission for that operation. For inspection, choose
+credentials scoped to the views and namespaces you need. K9s read-only
+mode limits actions in the interface, and Kubernetes authorization
+determines which API requests the credentials can make.
+[^k9s-rbac][^kubectl-can-i]
+
+## Evidence and limits
+
+A checksum-verified kubectl v1.34.1 under WSL sent both forms of the
+authorization request to a disposable loopback API fixture. The old
+form sent `name: log` and the corrected form sent `subresource: log`.
+The fixture verified the request fields. Actual cluster permissions
+depend on the configured identity and authorization policy.
 
 ## Related links
 
 - [K9s](k9s.md)
 - [Back to index](index.md)
+
+[^k9s-rbac]: [K9s RBAC guidance](https://k9scli.io/topics/rbac/)
+[^kubectl-can-i]: [kubectl auth can-i reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/)
