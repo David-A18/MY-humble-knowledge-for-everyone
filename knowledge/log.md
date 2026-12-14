@@ -2,6 +2,8 @@
 
 ## 2026-12-13
 
+- Expanded the remaining CDK guides with source-reviewed deployment boundaries, identity/refactoring explanations and a local five-variant identity example.
+
 - Expanded the paired CDK lab with exact TLS policy checks, sixteen mutations per language, positive controls, malformed-input handling and an active synthesis-only workflow.
 
 ## 2026-12-12

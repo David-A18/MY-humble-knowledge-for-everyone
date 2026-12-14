@@ -146,7 +146,7 @@ Common terms used across the knowledge base.
 | XRD | Composite Resource Definition; the Crossplane object that defines a platform API schema. |
 | Ambient mesh | Istio deployment model using ztunnel for secure L4 transport and optional waypoint proxies for L7 processing. |
 | BM25 | Lexical relevance-ranking function used by search engines such as SQLite FTS5. |
-| CDK | AWS Cloud Development Kit; constructs that synthesize CloudFormation infrastructure. Try the [paired synthesis and regression lab](cloud/aws/cdk/typescript-and-python-labs.md). |
+| CDK | AWS Cloud Development Kit; constructs that synthesize CloudFormation infrastructure. Try the [paired synthesis lab](cloud/aws/cdk/typescript-and-python-labs.md) and [resource identity guide](cloud/aws/cdk/apps-stacks-and-constructs.md). |
 | CEL | Common Expression Language; bounded expressions used by systems such as kro to connect resource inputs and outputs. |
 | cert-manager | Kubernetes certificate controller managing issuance and renewal through Certificate and Issuer APIs. |
 | Data aggregation | Combining records into summaries such as grouped counts, sums, or time-window results; try the [Kafka aggregation lab](cross-topic-guides/kubernetes-data-aggregation.md). |

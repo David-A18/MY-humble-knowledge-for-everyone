@@ -235,19 +235,24 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Understand the object model before deploying infrastructure.",
+      "description": "Understand synthesis, environment selection and the resource identities hidden by passing property tests.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/cdk/apps-stacks-and-constructs.md",
       "source_ids": [
         "stacks",
         "identifiers",
-        "context"
+        "resource-identity",
+        "context",
+        "environments",
+        "synthesis",
+        "refactor"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "cloud",
-        "cdk"
+        "cdk",
+        "refactoring"
       ],
       "title": "CDK apps, stacks, constructs, and synthesis",
       "type": "Explanation"
@@ -277,37 +282,53 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Review account changes and retain a recovery path before deploying.",
+      "description": "Diagnose CDK deployment failures while keeping environment, preview, refactoring and retention boundaries clear.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/cdk/deployment-and-troubleshooting.md",
       "source_ids": [
+        "stack-events",
+        "caller-identity",
+        "environments",
         "cdk-bootstrap",
+        "cdk-diff",
+        "cdk-versioning",
         "cdk-troubleshooting",
-        "cloudformation-rollback-recovery"
+        "rollback-recovery",
+        "deletion-policy",
+        "replacement-policy",
+        "cdk-deploy",
+        "cdk-destroy",
+        "refactor"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "cloud",
-        "cdk"
+        "cdk",
+        "troubleshooting"
       ],
       "title": "CDK deployment, updates, and troubleshooting",
       "type": "Troubleshooting Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Understand why code-based infrastructure still requires declarative lifecycle review.",
+      "description": "Choose CDK by understanding how application code becomes a CloudFormation deployment.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/cdk/fundamentals-and-comparisons.md",
       "source_ids": [
         "aws-cdk-v2",
-        "cdk-constructs"
+        "cdk-constructs",
+        "cdk-stacks",
+        "terraform-model",
+        "crossplane-model",
+        "cdk-versioning"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "cloud",
-        "cdk"
+        "cdk",
+        "infrastructure-as-code"
       ],
       "title": "AWS CDK fundamentals and comparisons",
       "type": "Explanation"
