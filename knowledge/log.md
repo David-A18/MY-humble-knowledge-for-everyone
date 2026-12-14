@@ -1,5 +1,9 @@
 # Knowledge bundle log
 
+## 2026-12-14
+
+- Expanded secret-delivery, ESO and CSI guidance with a synthetic rotation/recovery/ownership lab; controller execution remains explicitly pending until recorded.
+
 ## 2026-12-13
 
 - Expanded the remaining CDK guides with source-reviewed deployment boundaries, identity/refactoring explanations and a local five-variant identity example.

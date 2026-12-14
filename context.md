@@ -30,6 +30,10 @@ Use the [Collector lab](knowledge/kubernetes/observability/collector-lab.md) to 
 
 Use the [aggregation tutorial](knowledge/cross-topic-guides/kubernetes-data-aggregation.md) for a one-partition Kafka/SQLite example, exact duplicate/late-event expectations and the crash gap between state and offset commits. Offline contracts and disposable-cluster runtime evidence have separate scopes; the single-node PVCs provide no replica or node-loss protection.
 
+## Secret-delivery routing
+
+Use [platform secret management](knowledge/kubernetes/applications-and-tools/platform-tooling/secret-management.md) to separate source storage, retrieval identity, delivery and application adoption. The [synthetic ESO lab](knowledge/kubernetes/applications-and-tools/platform-tooling/secret-delivery-lab.md) has a locally checked render path and a Linux controller workflow; keep pending/runtime evidence explicit. Fake-provider results cannot establish real-store authorization, revocation or CSI behavior. CSI release-specific flags are checked against the 1.6.2 source.
+
 ## CDK contract routing
 
 Use the [paired CDK lab](knowledge/cloud/aws/cdk/typescript-and-python-labs.md) for local synthesis and template regression checks. Its driver compares complete resource maps and submits sixteen weakened fixtures to both language contracts. Exact TLS statement matching guards principal/resource scope and added narrowing conditions. Keep template evidence separate from executed AWS authorization, deployment and retained-resource cleanup. The [construct identity guide](knowledge/cloud/aws/cdk/apps-stacks-and-constructs.md) adds a local rename/move/Default-wrapper demonstration. Use the deployment guide to distinguish local synthesis, AWS-backed diff methods and preview refactoring.
