@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Clarified knowledge-base retrieval and answer evaluation with official sources and a worked ranking example.
+
 - Clarified the EU AI Act news brief using the enacted regulation.
 
 - Corrected the K9s guide's Kubernetes authorization check for Pod logs.
