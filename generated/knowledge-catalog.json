@@ -1998,7 +1998,11 @@
       "description": "Use this page to operate MongoDB with attention to query performance, replication, sharding, backup, and recovery.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-mongodump",
+        "mongodb-restore-examples",
+        "mongodb-sharded-dump"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
