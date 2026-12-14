@@ -1963,7 +1963,11 @@
       "description": "Use this page to choose MongoDB document shapes that match application access patterns.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/data-modeling.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-embedding",
+        "mongodb-referencing",
+        "mongodb-schema-validation"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
