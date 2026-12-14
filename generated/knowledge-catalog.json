@@ -1983,7 +1983,11 @@
       "description": "Use this page to understand MongoDB's core data model and when document databases are useful.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/fundamentals.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-documents",
+        "mongodb-extended-json",
+        "mongodb-atomicity"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
