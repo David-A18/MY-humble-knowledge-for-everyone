@@ -6,6 +6,16 @@ tags: [ai, ai-tooling, knowledge-bases]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: okf-bundle-structure
+    title: Open Knowledge Format bundle structure
+    resource: https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure
+  - id: mcp-resources
+    title: MCP 2025-11-25 resources specification
+    resource: https://modelcontextprotocol.io/specification/2025-11-25/server/resources
+  - id: mcp-tools
+    title: MCP 2025-11-25 tools specification
+    resource: https://modelcontextprotocol.io/specification/2025-11-25/server/tools
 ---
 
 # Reference architecture
@@ -61,7 +71,12 @@ flowchart TB
 | Knowledge source of truth | The Git-backed derived corpus that agents and humans review and serve. |
 | Derived serving state | Rebuildable indexes, embeddings, caches, and retrieval views. |
 
-Git is the knowledge source of truth because it gives reviewable diffs, history, authorship, rollback, branches, PRs, and reproducible corpus revisions. A database can serve the corpus, but it should not become the record of authority unless a concrete architecture explicitly accepts that trade-off.
+Use a reviewed Git revision as the authoritative snapshot of the curated corpus.
+The OKF specification recommends Git as one way to distribute a Markdown
+bundle and defines the roles of the optional index and log files.[^okf-bundle-structure]
+Build the catalog and any serving indexes from the same revision. Include
+that revision in search results so a subsequent fetch can retrieve the same
+snapshot after the default branch advances.
 
 ## Deterministic facts and reasoned meaning
 
@@ -133,6 +148,17 @@ Keep normal serving read-only:
 | `fetch_knowledge_entry` | Fetches a specific document or section by stable ID. |
 | `fetch_source_evidence` | Fetches related evidence only when needed and authorized. |
 
+For an MCP adapter implementing the 2025-11-25 specification, use a tool
+with a defined input schema for parameterized search. A client can fetch
+known Markdown content by URI through `resources/read` when the server
+advertises resources. The operation names above belong to this example
+architecture.[^mcp-tools][^mcp-resources]
+
+Validate the revision contract by indexing commit A, searching, then changing
+the default branch to commit B and fetching with the identifier from the
+original search result. The content should come from A. If A is unavailable,
+return a clear error so the client can repeat the search against B.
+
 Do not expose a generic "modify production knowledge" operation through the normal serving interface. Maintenance tools may create branches, patches, or PRs, but they belong behind a separate security boundary with stronger authorization, validation, and audit logging.
 
 ## Implementation procedure
@@ -173,3 +199,7 @@ Do not expose a generic "modify production knowledge" operation through the norm
 - [Back to agent knowledge bases](index.md)
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^okf-bundle-structure]: [Open Knowledge Format bundle structure](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md#3-bundle-structure)
+[^mcp-resources]: [MCP 2025-11-25 resources specification](https://modelcontextprotocol.io/specification/2025-11-25/server/resources)
+[^mcp-tools]: [MCP 2025-11-25 tools specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
