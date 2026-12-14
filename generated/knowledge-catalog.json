@@ -2014,7 +2014,12 @@
       "description": "Use this guide to decide when MongoDB needs replica sets, sharding, read preferences, write concern, and restore testing.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/replication-sharding-and-consistency.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-replication",
+        "mongodb-query-routing",
+        "mongodb-read-preference",
+        "mongodb-causal-consistency"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
