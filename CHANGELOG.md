@@ -24,6 +24,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added a December news brief on the Codex Cloud plugin picker.
 
+- Added a December news brief on Vercel Skills 1.11.0 sync behavior when the root package manifest is invalid.
+
 - Clarified Helm client and server previews and how to hide Secret manifests.
 
 - Added Kubernetes checks for StatefulSet storage retention and CRD version retirement.

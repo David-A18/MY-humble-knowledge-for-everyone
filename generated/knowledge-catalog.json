@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 323,
+  "concept_count": 324,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5513,6 +5513,27 @@
         "open-source"
       ],
       "title": "Vercel Skills promotes install and sync commands",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Vercel Skills 1.11.0 stops sync before reconciliation when the root package manifest cannot be read or parsed.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/vercel-skills-invalid-manifest.md",
+      "published": "2026-12-14",
+      "source_ids": [
+        "skills-111-release",
+        "skills-manifest-fix"
+      ],
+      "stale_after": "2027-03-14",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "agent-skills",
+        "open-source"
+      ],
+      "title": "Vercel Skills sync stops on invalid package manifests",
       "type": "News Brief"
     },
     {

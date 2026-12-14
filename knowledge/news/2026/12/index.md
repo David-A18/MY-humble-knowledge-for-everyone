@@ -1,5 +1,9 @@
 # December 2026
 
+## Week of 14 December 2026
+
+- [Vercel Skills sync stops on invalid package manifests](vercel-skills-invalid-manifest.md) - Diagnose root manifest errors before retrying sync.
+
 ## Week of 7 December 2026
 
 - [Codex Cloud adds a searchable picker for installed ChatGPT plugins](codex-cloud-plugin-picker.md) - Find account plugins in a Cloud session.
