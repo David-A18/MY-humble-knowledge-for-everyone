@@ -1963,7 +1963,11 @@
       "description": "Use this page to choose MongoDB document shapes that match application access patterns.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/data-modeling.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-embedding",
+        "mongodb-referencing",
+        "mongodb-schema-validation"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1994,7 +1998,11 @@
       "description": "Use this page to operate MongoDB with attention to query performance, replication, sharding, backup, and recovery.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-mongodump",
+        "mongodb-restore-examples",
+        "mongodb-sharded-dump"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -2010,7 +2018,12 @@
       "description": "Use this guide to decide when MongoDB needs replica sets, sharding, read preferences, write concern, and restore testing.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/replication-sharding-and-consistency.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-replication",
+        "mongodb-query-routing",
+        "mongodb-read-preference",
+        "mongodb-causal-consistency"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
