@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 324,
+  "concept_count": 325,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -103,7 +103,11 @@
       "description": "This guide defines an agent-first, Git-backed, standards-aware knowledge system. It is for engineers, platform engineers, AI or LLMOps engineers, solutions architects, and agents that need a trustworthy corpus for retrieval, reasoning, citation, and maintenance.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/knowledge-bases/reference-architecture.md",
-      "source_ids": [],
+      "source_ids": [
+        "okf-bundle-structure",
+        "mcp-resources",
+        "mcp-tools"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -119,7 +123,9 @@
       "description": "This guide explains how to design retrieval for agent knowledge bases as a measurable context budget rather than a race to return more text.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/knowledge-bases/retrieval-and-context-efficiency.md",
-      "source_ids": [],
+      "source_ids": [
+        "sentence-transformers-retrieve-rerank"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1900,7 +1906,11 @@
       "description": "Use this page to understand the core Kafka mental model before designing producers, consumers, or AWS streaming architectures.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/kafka/fundamentals.md",
-      "source_ids": [],
+      "source_ids": [
+        "kafka-42-introduction",
+        "kafka-42-producer-config",
+        "kafka-42-consumer"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1915,7 +1925,10 @@
       "description": "Use this page to operate Kafka by watching the signals that usually explain reliability, performance, and consumer health.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/kafka/operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "kafka-group-positions",
+        "kafka-broker-metrics"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1931,7 +1944,10 @@
       "description": "Use this page to design Kafka topics and events that are understandable, replayable, and operable.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/kafka/topic-and-event-design.md",
-      "source_ids": [],
+      "source_ids": [
+        "kafka-topic-operations",
+        "kafka-topic-configs"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -5541,6 +5557,27 @@
         "open-source"
       ],
       "title": "Vercel Skills promotes install and sync commands",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Vercel Skills 1.11.0 stops sync before reconciliation when the root package manifest cannot be read or parsed.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/vercel-skills-invalid-manifest.md",
+      "published": "2026-12-14",
+      "source_ids": [
+        "skills-111-release",
+        "skills-manifest-fix"
+      ],
+      "stale_after": "2027-03-14",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai-tools",
+        "agent-skills",
+        "open-source"
+      ],
+      "title": "Vercel Skills sync stops on invalid package manifests",
       "type": "News Brief"
     },
     {
