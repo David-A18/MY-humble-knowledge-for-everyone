@@ -1,0 +1,45 @@
+{
+  "revision": "4938bc3290725203547e0de32cff9da32de908a6",
+  "branch": "codex/secret-delivery-lab",
+  "url": "https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/49244958661",
+  "report": {
+    "mode": "cluster",
+    "checks": {
+      "checksum_pinned_chart_and_v1_render": true,
+      "pinned_controller_ready": true,
+      "periodic_owner_secret_created": true,
+      "initial_consumer_accepts_original": true,
+      "periodic_refresh_updates_same_secret": true,
+      "projected_file_refresh_without_restart": true,
+      "restart_refreshes_environment_and_subpath": true,
+      "missing_key_not_ready_retains_target": true,
+      "restored_reference_recovers": true,
+      "onchange_and_createdonce_hold_during_source_change": true,
+      "onchange_annotation_refreshes": true,
+      "createdonce_owner_recreates_deleted_target": true,
+      "controller_outage_preserves_existing_blocks_new_sync": true,
+      "controller_recovery_delivers_latest": true,
+      "owner_delete_garbage_collects_despite_retain": true,
+      "orphan_delete_keeps_target": true,
+      "namespaces_removed": true,
+      "isolated_cluster_removed": true,
+      "private_files_removed": true
+    },
+    "versions": {
+      "python": "3.13.18",
+      "pyyaml": "6.0.3",
+      "eso": "2.15.0",
+      "helm": "v3.19.1",
+      "kind": "v0.33.0",
+      "kubectl": "v1.37.0",
+      "docker": "28.0.4",
+      "kubernetes": "v1.37.0",
+      "consumer_python": "Python 3.13.18"
+    },
+    "scope": "synthetic fake-provider delivery; no external-provider authorization or real credential revocation",
+    "cluster": "kb-secret-e6nyg40k",
+    "controller_image": "ghcr.io/external-secrets/external-secrets:v2.15.0@sha256:6888f243e5f8f7592c6d7fae2a5547c9e33531441b47b53807b9093b25a00e31",
+    "status": "passed"
+  },
+  "executed": "2026-12-14"
+}

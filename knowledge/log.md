@@ -2,7 +2,7 @@
 
 ## 2026-12-14
 
-- Expanded secret-delivery, ESO and CSI guidance with a synthetic rotation/recovery/ownership lab; controller execution remains explicitly pending until recorded.
+- Expanded secret-delivery, ESO and CSI guidance and recorded nineteen synthetic ESO rotation/recovery/ownership and cleanup checks on a pinned private Linux cluster; real-provider and CSI evidence remain separate.
 
 ## 2026-12-13
 

@@ -32,7 +32,7 @@ Use the [aggregation tutorial](knowledge/cross-topic-guides/kubernetes-data-aggr
 
 ## Secret-delivery routing
 
-Use [platform secret management](knowledge/kubernetes/applications-and-tools/platform-tooling/secret-management.md) to separate source storage, retrieval identity, delivery and application adoption. The [synthetic ESO lab](knowledge/kubernetes/applications-and-tools/platform-tooling/secret-delivery-lab.md) has a locally checked render path and a Linux controller workflow; keep pending/runtime evidence explicit. Fake-provider results cannot establish real-store authorization, revocation or CSI behavior. CSI release-specific flags are checked against the 1.6.2 source.
+Use [platform secret management](knowledge/kubernetes/applications-and-tools/platform-tooling/secret-management.md) to separate source storage, retrieval identity, delivery and application adoption. The [synthetic ESO lab](knowledge/kubernetes/applications-and-tools/platform-tooling/secret-delivery-lab.md) records nineteen passing Linux cluster checks for refresh/reload, policy triggers, missing-key and controller-outage recovery, ownership and cleanup; retain the exact source-revision evidence boundary. Fake-provider results cannot establish real-store authorization, revocation or CSI behavior. CSI release-specific flags are checked against the 1.6.2 source.
 
 ## CDK contract routing
 

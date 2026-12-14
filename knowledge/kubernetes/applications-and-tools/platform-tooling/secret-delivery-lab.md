@@ -94,7 +94,7 @@ The [active workflow](../../../../.github/workflows/secret-delivery-lab.yml) run
 
 Sources and release metadata reviewed on 2026-12-14. The local Windows rendering check passed with Python 3.13.17 and Helm 3.19.1; Docker/kind execution is unavailable on that host. The baseline pins ESO/chart 2.15.0, kind 0.33.0, Kubernetes/kubectl 1.37.0 and digest-pinned controller, node and Python images.
 
-Full controller execution is pending at this authoring stage. A successful hosted run and its exact source revision must be recorded before presenting runtime results. Real external-store identities, JSON-property extraction, network-provider failure, credential revocation and CSI behavior remain unexecuted. The page remains draft with no assigned human reviewer.
+The [hosted run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/49244958661) passed all nineteen checks at source revision `4938bc3290725203547e0de32cff9da32de908a6`. The [runtime report](../../../../examples/kubernetes/applications-and-tools/platform-tooling/secret-delivery/runtime-evidence.json) records Python/consumer 3.13.18, PyYAML 6.0.3, Docker 28.0.4 and the pinned controller/tool versions. It confirms unchanged Pod/container identity during file refresh, an intentional restart for startup values, controller Pod-deletion outage/recovery, target lifecycle and cleanup. The OnChange/CreatedOnce hold checks are bounded observations, not proof about every future reconcile. Real external-store identities, JSON-property extraction, network-provider failure, credential revocation and CSI behavior remain unexecuted. The page remains draft with no assigned human reviewer.
 
 ## Related links
 
