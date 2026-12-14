@@ -1941,7 +1941,10 @@
       "description": "Use this page to design Kafka topics and events that are understandable, replayable, and operable.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/kafka/topic-and-event-design.md",
-      "source_ids": [],
+      "source_ids": [
+        "kafka-topic-operations",
+        "kafka-topic-configs"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
