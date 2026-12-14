@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Clarified knowledge-base retrieval and answer evaluation with official sources and a worked ranking example.
+
 - Corrected the K9s guide's Kubernetes authorization check for Pod logs.
 
 - Added source-backed guidance on checking Argo CD and Flux resource ownership.
