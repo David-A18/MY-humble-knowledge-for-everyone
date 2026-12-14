@@ -6,6 +6,16 @@ tags: [databases, kafka]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: kafka-42-introduction
+    title: Apache Kafka 4.2 introduction
+    resource: https://kafka.apache.org/42/getting-started/introduction/
+  - id: kafka-42-producer-config
+    title: Apache Kafka 4.2 producer configuration
+    resource: https://kafka.apache.org/42/configuration/producer-configs/
+  - id: kafka-42-consumer
+    title: Apache Kafka 4.2 Java consumer reference
+    resource: https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html
 ---
 
 # Kafka fundamentals
@@ -16,7 +26,9 @@ Use this page to understand the core Kafka mental model before designing produce
 
 ## What Kafka does
 
-Apache Kafka stores streams of records in durable partitioned logs. Producers append records to topics, brokers replicate and serve those records, and consumers read them independently using offsets.
+Apache Kafka stores streams of records in partitioned logs. Producers append
+records, brokers replicate and serve partitions, and consumers track a position
+for each partition they read.[^kafka-42-introduction][^kafka-42-consumer]
 
 Kafka is useful when several systems need to react to the same facts at different speeds without the producer knowing every consumer.
 
@@ -28,9 +40,9 @@ Kafka is useful when several systems need to react to the same facts at differen
 | Topic | Named append-only log split into partitions. | It organizes related events and retention policy. |
 | Partition | Ordered shard of a topic. | It controls ordering, parallelism, and broker distribution. |
 | Broker | Kafka server that stores partitions and serves clients. | More brokers can increase capacity and resilience. |
-| Producer | Client that writes records to topics. | Key choice controls which partition receives a record. |
+| Producer | Client that writes records to topics. | The Java producer's default partitioning logic can use the key to choose a partition.[^kafka-42-producer-config] |
 | Consumer group | Consumers sharing work for a topic. | Each partition is consumed by one group member at a time. |
-| Offset | Position of a record in a partition. | Consumers commit offsets to track progress. |
+| Offset | Record identifier within one partition. | A committed consumer offset records where consumption should resume.[^kafka-42-consumer] |
 
 ## Component model
 
@@ -48,10 +60,13 @@ Each component affects a different design concern: producer settings affect dura
 ## Message flow
 
 1. A producer serializes an event and sends it to a topic.
-2. Kafka chooses a partition, often from the record key.
+2. The producer selects a partition. With the Java producer's default
+   partitioning and a key, the selection uses the key unless configured to
+   ignore it.[^kafka-42-producer-config]
 3. The partition leader appends the record to the log.
 4. Followers replicate the record.
-5. Consumers fetch records and commit offsets after processing.
+5. Consumers fetch records. Applications that manage their own commits can
+   commit the next offset after completing processing.[^kafka-42-consumer]
 
 ### Event example
 
@@ -73,10 +88,22 @@ What it does: records a fact that happened. Consumers such as payment, inventory
 
 ## Design reminders
 
-- Ordering is guaranteed inside one partition, not across all partitions in a topic.
-- More partitions can increase parallelism, but they add operational overhead.
-- Consumer lag means consumers are behind the latest produced offset.
-- Retention allows replay, but it is not a substitute for a permanent database.
+- Define the entity whose events need a common order. For an order lifecycle,
+  use the order ID as the key with a partitioning policy that keeps those
+  records together. Kafka's ordering guarantee is per partition.[^kafka-42-introduction][^kafka-42-producer-config]
+- In an ordinary consumer group, the number of subscribed partitions bounds
+  how many group members can work in parallel. Use another group when a
+  separate application needs its own read progress.[^kafka-42-consumer]
+- Kafka retains records according to topic settings. Check the available
+  offset range before planning a replay.[^kafka-42-introduction][^kafka-42-consumer]
+
+## Worked example
+
+Suppose a Java consumer finishes processing offset 42 in a partition and
+commits offset 43. If it restarts before committing additional progress, it
+resumes at position 43. If there is no record at 43, it gets the next available
+record. Compare the current position and the committed position when
+investigating records that reappear after a restart.[^kafka-42-consumer]
 
 ## Related links
 
@@ -88,3 +115,7 @@ What it does: records a fact that happened. Consumers such as payment, inventory
 - [Back to Kafka index](index.md)
 - [Back to databases index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^kafka-42-introduction]: [Apache Kafka 4.2 introduction](https://kafka.apache.org/42/getting-started/introduction/)
+[^kafka-42-producer-config]: [Apache Kafka 4.2 producer configuration](https://kafka.apache.org/42/configuration/producer-configs/)
+[^kafka-42-consumer]: [Apache Kafka 4.2 Java consumer reference](https://kafka.apache.org/42/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html)

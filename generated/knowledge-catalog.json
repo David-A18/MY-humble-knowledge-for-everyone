@@ -1906,7 +1906,11 @@
       "description": "Use this page to understand the core Kafka mental model before designing producers, consumers, or AWS streaming architectures.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/kafka/fundamentals.md",
-      "source_ids": [],
+      "source_ids": [
+        "kafka-42-introduction",
+        "kafka-42-producer-config",
+        "kafka-42-consumer"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

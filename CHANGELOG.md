@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Clarified Kafka partition selection and committed offsets with Apache Kafka references and a restart example.
+
 - Documented snapshot consistency and the MCP adapter in the knowledge-base reference architecture.
 
 - Added source-backed diagnostics for knowledge-base retrieval and reranking.
