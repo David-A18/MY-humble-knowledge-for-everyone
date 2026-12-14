@@ -12,9 +12,6 @@ sources:
   - id: eu-regulation-2026-1744
     resource: https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf
     title: Regulation (EU) 2026/1744 (Digital Omnibus on AI)
-  - id: ec-omnibus
-    resource: https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force
-    title: European Commission overview of the AI Omnibus
 ---
 
 # EU AI Act changes take effect on a new timeline
@@ -22,7 +19,7 @@ sources:
 ## What happened
 
 Regulation (EU) 2026/1744, known as the Digital Omnibus on AI, amends the EU AI
-Act. It entered into force on 27 July 2026.[^ec-omnibus] The amended Article 113
+Act. It entered into force on 27 July 2026.[^eu-regulation-2026-1744] The amended Article 113
 sets these application dates.[^eu-regulation-2026-1744]
 
 - **2 December 2026** for the specified prohibitions on AI systems that generate
@@ -61,4 +58,3 @@ paragraph.[^eu-regulation-2026-1744]
 - [News editorial policy](../../../../governance/news-editorial-policy.md)
 
 [^eu-regulation-2026-1744]: [Regulation (EU) 2026/1744 (Digital Omnibus on AI)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng/pdf)
-[^ec-omnibus]: [European Commission overview of the AI Omnibus](https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force)
