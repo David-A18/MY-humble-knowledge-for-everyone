@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
-- Added a December news brief on Vercel Skills 1.11.0 sync behavior when the root package manifest is invalid.
+- Added source-backed diagnostics for knowledge-base retrieval and reranking.
 
 - Clarified knowledge-base retrieval and answer evaluation with official sources and a worked ranking example.
 
@@ -21,6 +21,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Expanded Gateway API migration, route status, and TLS troubleshooting guidance.
 
 - Added a December news brief on the Codex Cloud plugin picker.
+
+- Added a December news brief on Vercel Skills 1.11.0 sync behavior when the root package manifest is invalid.
 
 - Clarified Helm client and server previews and how to hide Secret manifests.
 

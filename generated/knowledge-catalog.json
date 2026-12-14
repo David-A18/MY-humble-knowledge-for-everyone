@@ -119,7 +119,9 @@
       "description": "This guide explains how to design retrieval for agent knowledge bases as a measurable context budget rather than a race to return more text.",
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/knowledge-bases/retrieval-and-context-efficiency.md",
-      "source_ids": [],
+      "source_ids": [
+        "sentence-transformers-retrieve-rerank"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
