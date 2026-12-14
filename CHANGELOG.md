@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added source-backed MongoDB logical backup and restore verification guidance.
 
+- Clarified MongoDB document identity, Extended JSON types, and single-document atomicity.
+
 - Clarified Kafka partition selection and committed offsets with Apache Kafka references and a restart example.
 
 - Added Kafka topic-design checks for partition expansion and replay retention.
