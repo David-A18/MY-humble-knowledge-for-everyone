@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added Kafka topic-design checks for partition expansion and replay retention.
 
+- Added Kafka operations guidance for inspecting consumer positions and distinguishing replica health metrics.
+
 - Documented snapshot consistency and the MCP adapter in the knowledge-base reference architecture.
 
 - Added source-backed diagnostics for knowledge-base retrieval and reranking.
