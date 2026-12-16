@@ -1482,7 +1482,10 @@
       "description": "Use this guide to operate more than one CDN provider without creating inconsistent cache, security, DNS, logging, or rollback behavior.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/edge/multi-cdn-operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "route53-weighted-records",
+        "route53-health-routing"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

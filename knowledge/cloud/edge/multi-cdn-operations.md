@@ -6,6 +6,13 @@ tags: [cloud, edge, multi-cdn-operations]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: route53-weighted-records
+    title: AWS Route 53 weighted record settings
+    resource: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-values-weighted.html
+  - id: route53-health-routing
+    title: AWS Route 53 health-based record selection
+    resource: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html
 ---
 
 # Multi-CDN operations
@@ -117,7 +124,23 @@ What it does: describes the intended behavior once, then each CDN implementation
   -> keep provider A ready until rollback window closes
 ```
 
-What it does: moves traffic gradually while collecting evidence that both providers behave the same for real users.
+The percentages are intended DNS weights. Route 53 applies weights when
+choosing a DNS answer. Recursive resolvers can reuse that answer for its
+TTL, so use CDN request metrics to measure the actual traffic split.[^route53-weighted-records]
+
+### Test a shared-origin failure
+
+For example, consider two Route 53 weighted records with health checks,
+each pointing to a CDN that uses the same origin. If both checks fail,
+Route 53 treats the records as healthy for DNS selection and can return
+either endpoint. A DNS response therefore cannot confirm that either
+CDN can serve the application.[^route53-health-routing]
+
+In a test environment, probe each CDN through its own hostname and
+compare application responses with the steering record's DNS answers.
+Exercise both a one-provider failure and a shared-origin failure. Record
+the DNS TTL and compare fresh lookups with an existing resolver's cached
+answer before evaluating the rollback timing.[^route53-weighted-records][^route53-health-routing]
 
 ## Operational checklist
 
@@ -164,3 +187,6 @@ When behavior differs between providers, compare:
 - [Back to edge and CDN](index.md)
 - [Back to cloud index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^route53-weighted-records]: [AWS Route 53 weighted record settings](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-values-weighted.html)
+[^route53-health-routing]: [AWS Route 53 health-based record selection](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html)
