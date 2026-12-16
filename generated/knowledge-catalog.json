@@ -1449,7 +1449,9 @@
       "description": "Use this page to understand the basic CDN and edge-computing vocabulary used by CloudFront, Akamai, and multi-CDN designs.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/edge/cdn-and-edge-fundamentals.md",
-      "source_ids": [],
+      "source_ids": [
+        "cloudfront-cache-policy-ttl"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
