@@ -1433,7 +1433,10 @@
       "description": "Use this page to choose between Akamai, Amazon CloudFront, or a multi-CDN approach.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/edge/akamai-vs-cloudfront.md",
-      "source_ids": [],
+      "source_ids": [
+        "akamai-purge-methods",
+        "cloudfront-invalidation-paths"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

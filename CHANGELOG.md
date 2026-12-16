@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added guidance for verifying Akamai and CloudFront cache purges across query variants.
+
 - Added a CloudFront minimum TTL example to the CDN and edge fundamentals guide.
 
 - Added a shared-origin failure scenario and Route 53 DNS verification to the multi-CDN guide.

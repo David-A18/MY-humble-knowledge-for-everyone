@@ -6,6 +6,13 @@ tags: [cloud, edge, akamai-vs-cloudfront]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: akamai-purge-methods
+    title: Akamai Fast Purge invalidate and delete methods
+    resource: https://techdocs.akamai.com/purge-cache/docs/purge-methods
+  - id: cloudfront-invalidation-paths
+    title: CloudFront invalidation path rules
+    resource: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/invalidation-specifying-objects.html
 ---
 
 # Akamai vs. CloudFront
@@ -66,6 +73,25 @@ The CDN is not just a performance layer. It is also a control point for TLS, WAF
 - Caching personalized or auth-sensitive responses without a deliberate cache key.
 - Leaving origins directly reachable when the CDN should be the controlled entry point.
 
+## Verify a cache purge across both providers
+
+For CloudFront, when query strings produce multiple cached versions of
+`/images/banner.jpg`, include each intended query string in the
+invalidation or use a trailing wildcard such as `/images/banner.jpg*`.
+Review the wildcard's scope because it also matches paths that begin
+with that prefix.[^cloudfront-invalidation-paths]
+
+For Akamai Fast Purge, invalidate marks the object for revalidation
+with the origin on its next request. Delete removes the cached object
+so the next request retrieves a fresh copy from the origin if available.
+Expect more origin traffic if delete forces many full downloads.[^akamai-purge-methods]
+
+Rehearse with a disposable asset that has a visible version marker.
+Request two query variants through each provider before updating the
+origin, then purge the intended variants and request the same URLs
+again. Compare their response bodies with the new origin version and
+check the origin logs for conditional requests or full fetches.
+
 ## Related links
 
 - [CDN and edge fundamentals](cdn-and-edge-fundamentals.md)
@@ -78,3 +104,6 @@ The CDN is not just a performance layer. It is also a control point for TLS, WAF
 - [Back to edge and CDN index](index.md)
 - [Back to cloud index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^akamai-purge-methods]: [Akamai Fast Purge invalidate and delete methods](https://techdocs.akamai.com/purge-cache/docs/purge-methods)
+[^cloudfront-invalidation-paths]: [CloudFront invalidation path rules](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/invalidation-specifying-objects.html)
