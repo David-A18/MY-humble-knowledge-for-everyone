@@ -405,7 +405,10 @@
       "description": "Use this guide to choose between Amazon ECS and Amazon EKS for container workloads on AWS.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/compute/ecs-vs-eks.md",
-      "source_ids": [],
+      "source_ids": [
+        "ecs-iam-roles",
+        "eks-pod-identity"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

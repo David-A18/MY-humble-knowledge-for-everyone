@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added an application IAM migration example to the ECS and EKS comparison.
+
 - Added Amazon ECS rolling deployment diagnostics and clarified rollback eligibility.
 
 - Clarified which IAM role to inspect for ECR image pulls on EKS EC2 nodes and Fargate.
