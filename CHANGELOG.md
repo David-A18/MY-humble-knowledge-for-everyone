@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added ECS target group health checks to the EKS-to-ECS migration guide.
+
 - Added an application IAM migration example to the ECS and EKS comparison.
 
 - Added Amazon ECS rolling deployment diagnostics and clarified rollback eligibility.
