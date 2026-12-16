@@ -365,10 +365,13 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Use this page to understand Amazon Elastic Container Registry (ECR), secure",
+      "description": "Manage private Amazon ECR repositories, publish images and Helm charts, and diagnose EKS image pulls.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/compute/amazon-ecr.md",
-      "source_ids": [],
+      "source_ids": [
+        "ecr-eks-image-pulls",
+        "eks-fargate-execution"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
