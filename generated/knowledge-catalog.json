@@ -443,7 +443,11 @@
       "description": "Use this page to understand when Amazon Managed Streaming for Apache Kafka is the right AWS home for Kafka workloads.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/databases/amazon-msk.md",
-      "source_ids": [],
+      "source_ids": [
+        "msk-bootstrap-cli",
+        "msk-connectivity",
+        "msk-iam-client"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

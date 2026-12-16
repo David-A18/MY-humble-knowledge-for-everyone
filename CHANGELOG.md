@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added Amazon MSK bootstrap endpoint selection and connection troubleshooting.
+
 - Added ECS target group health checks to the EKS-to-ECS migration guide.
 
 - Added an application IAM migration example to the ECS and EKS comparison.
