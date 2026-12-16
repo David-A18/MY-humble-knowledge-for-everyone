@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added pre-cutover and bake-period verification for ECS-managed blue-green deployments.
+
 - Added retryable-write compatibility checks to the DocumentDB and MongoDB Atlas comparison.
 
 - Added Amazon MSK bootstrap endpoint selection and connection troubleshooting.
