@@ -463,7 +463,10 @@
       "description": "Use this page to compare Amazon DocumentDB and MongoDB Atlas for MongoDB-oriented workloads on AWS.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/databases/documentdb-vs-mongodb-atlas.md",
-      "source_ids": [],
+      "source_ids": [
+        "documentdb-retryable-writes",
+        "mongodb-retryable-writes"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
