@@ -6,6 +6,10 @@ tags: [cloud, edge, cdn-and-edge-fundamentals]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: cloudfront-cache-policy-ttl
+    title: CloudFront cache policy time-to-live settings
+    resource: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.html#cache-policy-ttl
 ---
 
 # CDN and edge fundamentals
@@ -32,6 +36,21 @@ Use this page to understand the basic CDN and edge-computing vocabulary used by 
 - Monitor cache hit ratio, origin latency, errors, and edge security events.
 - Plan DNS, TLS, and rollback before CDN migrations.
 
+## Check the CDN policy alongside origin headers
+
+CloudFront combines the cache policy's TTL settings with cache headers
+from the origin. A positive minimum TTL can make a cacheable response
+stay in the edge cache even when the origin sends
+`Cache-Control: no-store`. Setting the minimum, default, and maximum
+TTL to zero disables CloudFront caching for that policy.[^cloudfront-cache-policy-ttl]
+
+For example, if a test API response with `Cache-Control: no-store`
+appears to be reused, identify the cache behavior that matched the path
+and check its minimum TTL. Use a disposable route that returns a
+different marker on each origin request. Send repeated requests with
+the same cache-key inputs and compare the markers with origin logs
+before and after changing the policy.[^cloudfront-cache-policy-ttl]
+
 ## Related links
 
 - [Akamai vs. CloudFront](akamai-vs-cloudfront.md)
@@ -40,3 +59,5 @@ Use this page to understand the basic CDN and edge-computing vocabulary used by 
 - [Back to edge and CDN index](index.md)
 - [Back to cloud index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^cloudfront-cache-policy-ttl]: [CloudFront cache policy time-to-live settings](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-key-understand-cache-policy.html#cache-policy-ttl)

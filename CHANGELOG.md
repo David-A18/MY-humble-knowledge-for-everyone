@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a CloudFront minimum TTL example to the CDN and edge fundamentals guide.
+
 - Added a shared-origin failure scenario and Route 53 DNS verification to the multi-CDN guide.
 
 - Added pre-cutover and bake-period verification for ECS-managed blue-green deployments.
