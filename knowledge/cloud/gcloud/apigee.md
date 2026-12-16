@@ -6,6 +6,10 @@ tags: [cloud, gcloud, apigee]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: apigee-key-policy
+    title: Google Cloud Apigee VerifyAPIKey policy and fault codes
+    resource: https://cloud.google.com/apigee/docs/api-platform/reference/policies/verify-api-key-policy
 ---
 
 # Apigee API management
@@ -108,11 +112,28 @@ Useful automation checks:
 
 | Symptom | Likely cause | Next step |
 | --- | --- | --- |
-| Client receives `401` or `403` | Missing, revoked, unapproved, or invalid app credential. | Check the developer app, API product approval, and verification policy variables. |
+| Client receives `401` at the `VerifyAPIKey` step | The credential may be invalid, unapproved, or ineligible for the resource. | Use the policy fault code to select the next check.[^apigee-key-policy] |
 | Client receives quota errors | API product or operation quota is reached and enforced by a quota policy. | Confirm whether the quota is product-level or operation-level and whether the caller is on the right product tier. |
 | Proxy deploys but traffic does not route | Environment group hostname, deployment target, DNS, or TLS mapping is wrong. | Check the proxy revision deployment, environment group hostname, certificate, and client URL. |
 | Backend receives unexpected payload | Transformation or mediation policy changed the request. | Use debug tracing to inspect flow variables and request content at each policy step. |
 | Hybrid runtime does not receive updates | Runtime plane cannot synchronize with the control plane. | Check hybrid synchronizer health, Kubernetes resources, service accounts, and network connectivity. |
+
+### Diagnose a VerifyAPIKey failure
+
+When the proxy returns the policy's fault response, use
+`fault.detail.errorcode` to distinguish failures that share an HTTP
+status. In a proxy with custom fault handling, inspect the policy fault
+through approved diagnostics and redact credential values.[^apigee-key-policy]
+
+| Policy fault | First check |
+| --- | --- |
+| `oauth.v2.InvalidApiKey` | Verify that the client is using the current key. An older key can fail after regeneration.[^apigee-key-policy] |
+| `oauth.v2.InvalidApiKeyForGivenResource` | Verify that the developer app has an approved key for the product associated with the proxy and that the product covers the requested resource.[^apigee-key-policy] |
+| `FailedToResolveAPIKey` | Check the field referenced by the policy and the app key's approval status. A revoked or pending key can also produce this fault.[^apigee-key-policy] |
+
+For example, if the same key works on one path but fails on another
+with `InvalidApiKeyForGivenResource`, compare both paths with the API
+product's allowed resources before rotating the credential.[^apigee-key-policy]
 
 ## Related links
 
@@ -126,3 +147,5 @@ Useful automation checks:
 - [Back to Google Cloud index](index.md)
 - [Back to cloud index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^apigee-key-policy]: [Google Cloud Apigee VerifyAPIKey policy and fault codes](https://cloud.google.com/apigee/docs/api-platform/reference/policies/verify-api-key-policy)

@@ -1506,7 +1506,9 @@
       "description": "Use this page to understand where Google Cloud Apigee fits, how its main objects work together, and what to check before using it as an API management platform.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/gcloud/apigee.md",
-      "source_ids": [],
+      "source_ids": [
+        "apigee-key-policy"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
