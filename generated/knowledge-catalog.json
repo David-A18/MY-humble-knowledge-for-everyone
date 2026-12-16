@@ -1514,7 +1514,10 @@
       "description": "Use this page to understand what blue-green deployment means, what kind of cloud solution it is, how to recognize it in real environments, and which services usually participate.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/solutions/blue-green-deployment.md",
-      "source_ids": [],
+      "source_ids": [
+        "ecs-blue-green",
+        "ecs-blue-green-alb"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
