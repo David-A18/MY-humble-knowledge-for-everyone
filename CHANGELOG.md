@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Corrected the stateless replica replacement commands and added a session continuity check.
+
 - Added a worked RPO and RTO restore-drill example to the AWS stateful design checklist.
 
 - Added Google Cloud Apigee API key fault diagnostics.

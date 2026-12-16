@@ -233,7 +233,11 @@
       "description": "Use this guide to move application compute toward replaceable, horizontally scalable replicas while keeping required state in services designed to persist, replicate, secure, and recover it.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/architecture/stateless-application-patterns.md",
-      "source_ids": [],
+      "source_ids": [
+        "aws-stateless",
+        "aws-terminate-instance",
+        "kubectl-delete"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
