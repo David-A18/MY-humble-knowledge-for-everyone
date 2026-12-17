@@ -1567,7 +1567,10 @@
       "description": "Use this guide to place a CDN such as CloudFront or Akamai in front of workloads running on Amazon EKS.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/cdn-in-front-of-eks.md",
-      "source_ids": [],
+      "source_ids": [
+        "cloudfront-origin-https",
+        "cloudfront-origin-502"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
