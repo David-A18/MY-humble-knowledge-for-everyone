@@ -6,6 +6,10 @@ tags: [cross-topic-guides, eks-operations]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: eks-describe-addon
+    title: AWS CLI describe-addon reference
+    resource: https://docs.aws.amazon.com/cli/latest/reference/eks/describe-addon.html
 ---
 
 # EKS operations
@@ -93,6 +97,26 @@ kubectl get pods -n kube-system -o wide
 
 What it does: lists EKS-managed add-ons and checks whether cluster system pods are running.
 
+### Read the managed add-on health report
+
+Set `EKS_CLUSTER` and `AWS_REGION` to the same cluster and Region you
+intend to inspect with kubectl. This example retrieves the managed
+VPC CNI add-on's status, version, and health issues.[^eks-describe-addon]
+
+```bash
+aws eks describe-addon --cluster-name "$EKS_CLUSTER" --region "$AWS_REGION" \
+  --addon-name vpc-cni \
+  --query 'addon.{Status:status,Version:addonVersion,Issues:health.issues}' \
+  --output json
+```
+
+If EKS reports `DEGRADED`, use the issue's code, message, and resource
+IDs where provided to narrow the investigation. Compare those details
+with the relevant system Pods and events from the same cluster.
+In the AWS example, `ACTIVE` with an empty issue list is the control-plane
+report. Verify the affected workload separately before closing an
+incident.[^eks-describe-addon]
+
 ## Nodes and capacity
 
 | Task | Command | When to use it |
@@ -153,3 +177,5 @@ Use `eksctl` when the operation changes AWS/EKS infrastructure rather than norma
 - [AWS index](../cloud/aws/index.md)
 - [Back to cross-topic guides](index.md)
 - [Back to root index](../../README.md)
+
+[^eks-describe-addon]: [AWS CLI describe-addon reference](https://docs.aws.amazon.com/cli/latest/reference/eks/describe-addon.html)

@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Expanded Vault authentication/delivery/lease guidance and SOPS/Sealed Secrets recovery boundaries; added a local 21-check encryption lab with Windows evidence and Linux/Windows CI jobs.
 
+- Added IAM consumer authorization checks to the EKS-to-MSK guide.
+
+- Added a read-only EKS managed add-on health check.
+
+- Added an EBS volume placement example to the stateful versus stateless guide.
+
 - Added a Kubernetes 1.38 news brief with client and API compatibility checks.
 
 - Corrected the stateless replica replacement commands and added a session continuity check.

@@ -217,7 +217,10 @@
       "description": "Use this page to classify AWS application components by where state lives and how that affects scaling, recovery, and operations.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/architecture/stateful-vs-stateless.md",
-      "source_ids": [],
+      "source_ids": [
+        "ebs-attachment-zone",
+        "kubernetes-storage-binding"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1612,7 +1615,9 @@
       "description": "Collect practical Amazon EKS operations that combine AWS CLI checks with kubectl workflows.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/eks-operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "eks-describe-addon"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1627,7 +1632,10 @@
       "description": "Use this guide to connect Kubernetes applications on EKS to Amazon MSK.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/eks-to-msk-applications.md",
-      "source_ids": [],
+      "source_ids": [
+        "msk-iam-consumer-actions",
+        "msk-iam-role-policy"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
