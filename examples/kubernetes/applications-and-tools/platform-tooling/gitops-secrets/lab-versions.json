@@ -1,0 +1,50 @@
+{
+  "source_verification_date": "2026-12-17",
+  "digest_source": "SHA256 release asset digests from official GitHub release APIs",
+  "linux": [
+    {
+      "name": "sops",
+      "version": "3.13.3",
+      "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.linux.amd64",
+      "sha256": "e5bec3346a873ae91d871550f3e698c1aad962aff462a080e40f25fde17fef6b",
+      "archive": ""
+    },
+    {
+      "name": "age-keygen",
+      "version": "1.4.0",
+      "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz",
+      "sha256": "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd",
+      "archive": "tar.gz"
+    },
+    {
+      "name": "kubeseal",
+      "version": "0.41.2",
+      "url": "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-linux-amd64.tar.gz",
+      "sha256": "666b5db6788ad1dedb56e2d97064e1cc3779aa77bbd6f4b56b62beeb1941ed79",
+      "archive": "tar.gz"
+    }
+  ],
+  "windows": [
+    {
+      "name": "sops.exe",
+      "version": "3.13.3",
+      "url": "https://github.com/getsops/sops/releases/download/v3.13.3/sops-v3.13.3.amd64.exe",
+      "sha256": "a4a9a398858fe8b2ef72d9686d930bf7c5cece9be74ad83ac3b53cfdd70e6b1c",
+      "archive": ""
+    },
+    {
+      "name": "age-keygen.exe",
+      "version": "1.4.0",
+      "url": "https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip",
+      "sha256": "127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f",
+      "archive": "zip"
+    },
+    {
+      "name": "kubeseal.exe",
+      "version": "0.41.2",
+      "url": "https://github.com/bitnami/sealed-secrets/releases/download/v0.41.2/kubeseal-0.41.2-windows-amd64.tar.gz",
+      "sha256": "024375f645364b45fd543468885ed2b589fd3d04c721026e136605cebce58a3c",
+      "archive": "tar.gz"
+    }
+  ]
+}
