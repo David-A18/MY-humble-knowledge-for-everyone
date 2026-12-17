@@ -6,6 +6,10 @@ tags: [cloud, aws, compute]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: ecs-circuit-breaker
+    title: AWS ECS deployment circuit breaker
+    resource: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html
 ---
 
 # Amazon ECS
@@ -211,6 +215,25 @@ What it does: starts a standalone Fargate task in selected subnets and security 
 - [Amazon ECS task networking](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-networking-awsvpc.html)
 - [Amazon ECS storage options](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html)
 
+## Diagnose a failed rolling deployment
+
+For an ECS rolling deployment with the circuit breaker enabled, inspect
+`rolloutState` and `rolloutStateReason` in the `DescribeServices` response.
+The circuit breaker first tracks whether tasks reach `RUNNING`. If they
+do, it checks health signals such as container, load balancer, or Cloud Map
+health checks where configured.[^ecs-circuit-breaker]
+
+- If tasks fail to reach `RUNNING`, start with the stopped task reason and
+  service events. Check image pulls, startup errors, and task placement.
+- If tasks reach `RUNNING` and are then replaced, inspect the failing
+  health check and compare its target port, path, and timing against
+  application startup.[^ecs-circuit-breaker]
+
+When automatic rollback is enabled, ECS looks for the most recent
+deployment in `COMPLETED` state. A failed first deployment can stall
+because it has no completed deployment to roll back to. Check deployment
+history before relying on automatic recovery.[^ecs-circuit-breaker]
+
 ## Related links
 
 - [ECS vs. EKS](ecs-vs-eks.md)
@@ -218,3 +241,5 @@ What it does: starts a standalone Fargate task in selected subnets and security 
 - [AWS compute](index.md)
 - [AWS index](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^ecs-circuit-breaker]: [AWS ECS deployment circuit breaker](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html)

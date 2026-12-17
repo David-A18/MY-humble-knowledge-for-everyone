@@ -6,6 +6,16 @@ tags: [cloud, aws, architecture]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: aws-stateless
+    title: AWS Well-Architected stateless systems guidance
+    resource: https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_mitigate_interaction_failure_stateless.html
+  - id: aws-terminate-instance
+    title: AWS CLI Auto Scaling instance termination
+    resource: https://docs.aws.amazon.com/cli/latest/reference/autoscaling/terminate-instance-in-auto-scaling-group.html
+  - id: kubectl-delete
+    title: Kubernetes kubectl delete reference
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/
 ---
 
 # Stateless application patterns on AWS
@@ -73,25 +83,34 @@ Any healthy replica can serve the next request because required state is retriev
 
 ### Prove replaceability
 
+In a disposable environment, establish a session with a synthetic user
+and record which replica serves it. Replace that replica, then repeat
+the request with the same session and verify that a different replica
+serves it with the expected state.[^aws-stateless]
+
+> [!WARNING]
+> The following commands remove a running replica. Confirm the account or
+> cluster and select one interchangeable application replica in the test
+> environment.
+
 ```bash
 aws autoscaling terminate-instance-in-auto-scaling-group \
   --instance-id i-0123456789abcdef0 \
-  --should-decrement-desired-capacity false
+  --no-should-decrement-desired-capacity
 ```
 
-What it does: removes one Auto Scaling instance while keeping desired capacity, forcing replacement.
-
-> [!WARNING]
-> Run replacement tests only in an approved environment and window. Confirm the target is an interchangeable application replica, not a stateful database, broker, firewall, or manually configured singleton.
+The request terminates one Auto Scaling instance while preserving the
+group's desired capacity so Auto Scaling can replace it.[^aws-terminate-instance]
 
 ### Kubernetes replacement example
 
 ```bash
-kubectl delete pod -n payments -l app=payments-api
-kubectl rollout status deployment/payments-api -n payments
+kubectl delete pod -n payments "$TEST_POD"
 ```
 
-What it does: removes current application Pods and verifies that the Deployment replaces them successfully.
+Set `TEST_POD` to the name of the test replica that served the original
+request. Confirm a different replica serves the follow-up request and
+check that the Deployment returns to its expected ready replica count.[^kubectl-delete][^aws-stateless]
 
 ## AWS patterns
 
@@ -131,3 +150,7 @@ What it does: removes current application Pods and verifies that the Deployment 
 - [Back to AWS architecture](index.md)
 - [Back to AWS index](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^aws-stateless]: [AWS Well-Architected stateless systems guidance](https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/rel_mitigate_interaction_failure_stateless.html)
+[^aws-terminate-instance]: [AWS CLI Auto Scaling instance termination](https://docs.aws.amazon.com/cli/latest/reference/autoscaling/terminate-instance-in-auto-scaling-group.html)
+[^kubectl-delete]: [Kubernetes kubectl delete reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/)

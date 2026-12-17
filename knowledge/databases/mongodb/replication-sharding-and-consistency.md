@@ -6,6 +6,19 @@ tags: [databases, mongodb]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: mongodb-replication
+    title: MongoDB replica set fundamentals
+    resource: https://www.mongodb.com/docs/manual/replication/
+  - id: mongodb-query-routing
+    title: MongoDB query routing with mongos
+    resource: https://www.mongodb.com/docs/manual/core/sharded-cluster-query-router/
+  - id: mongodb-read-preference
+    title: MongoDB read preference
+    resource: https://www.mongodb.com/docs/manual/core/read-preference/
+  - id: mongodb-causal-consistency
+    title: MongoDB read isolation, consistency, and recency
+    resource: https://www.mongodb.com/docs/manual/core/read-isolation-consistency-recency/
 ---
 
 # MongoDB replication, sharding, and consistency
@@ -38,7 +51,9 @@ primary
   -> secondary
 ```
 
-The primary accepts writes. Secondaries replicate from the primary and can become primary during an election.
+The primary accepts writes and records changes in its oplog. Secondaries apply
+oplog entries asynchronously. If the primary becomes unavailable, eligible
+members can elect a replacement.[^mongodb-replication]
 
 ## Replica set components
 
@@ -114,8 +129,8 @@ What it does: a tenant/order key can support targeted lookups, while low-cardina
 
 | Query type | Behavior |
 | --- | --- |
-| Includes shard key or prefix. | Can target fewer shards. |
-| Does not include shard key. | May scatter across shards. |
+| Includes the full shard key or a leading prefix of a compound shard key. | `mongos` can target one shard or a subset, depending on the filter and chunk distribution.[^mongodb-query-routing] |
+| Filters only on a trailing field of a compound shard key. | The filter does not provide a shard-key prefix for targeting.[^mongodb-query-routing] |
 | Uses a hot shard-key value. | Can overload one shard. |
 | Sorts without supporting index. | Can become expensive across shards. |
 
@@ -124,10 +139,20 @@ What it does: a tenant/order key can support targeted lookups, while low-cardina
 | Concept | Practical meaning |
 | --- | --- |
 | Write concern | How many members acknowledge a write. |
-| Read concern | Which committed state a read can observe. |
-| Read preference | Which member type receives reads. |
+| Read concern | The isolation and visibility guarantees requested for a read.[^mongodb-causal-consistency] |
+| Read preference | Which replica-set members are eligible to serve a read. Reads from secondaries can be stale.[^mongodb-read-preference] |
 | Transactions | Useful, but not a substitute for good document modeling. |
 | Change streams | Useful for event-driven reactions, but consumers still need idempotency. |
+
+### Reading your own write from a secondary
+
+Suppose a customer updates their shipping address and the confirmation screen
+immediately reads it. If that read goes to a secondary, asynchronous replication
+can leave the old value visible. For a read-your-own-write guarantee in this
+flow, use the same causally consistent session, acknowledge the write with
+`w: "majority"`, and request read concern `"majority"` on the read. The
+secondary must reflect the earlier write before returning the causally
+dependent result.[^mongodb-read-preference][^mongodb-causal-consistency]
 
 ## Operations checks
 
@@ -166,3 +191,8 @@ What it does: summarizes shards, databases, sharded collections, and chunk distr
 - [Back to MongoDB](index.md)
 - [Back to databases index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^mongodb-replication]: [MongoDB replica set fundamentals](https://www.mongodb.com/docs/manual/replication/)
+[^mongodb-query-routing]: [MongoDB query routing with mongos](https://www.mongodb.com/docs/manual/core/sharded-cluster-query-router/)
+[^mongodb-read-preference]: [MongoDB read preference](https://www.mongodb.com/docs/manual/core/read-preference/)
+[^mongodb-causal-consistency]: [MongoDB read isolation, consistency, and recency](https://www.mongodb.com/docs/manual/core/read-isolation-consistency-recency/)

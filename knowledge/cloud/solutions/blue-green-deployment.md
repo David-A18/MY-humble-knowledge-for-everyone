@@ -6,6 +6,13 @@ tags: [cloud, solutions, blue-green-deployment]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: ecs-blue-green
+    title: Amazon ECS blue/green deployments
+    resource: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-blue-green.html
+  - id: ecs-blue-green-alb
+    title: AWS Application Load Balancer resources for ECS blue/green deployment
+    resource: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/alb-resources-for-blue-green.html
 ---
 
 # Blue-green deployment
@@ -86,7 +93,7 @@ You are probably not looking at blue-green deployment when a single Deployment, 
 
 | Platform | Common implementation |
 | --- | --- |
-| AWS ECS | ECS service with blue-green deployment through CodeDeploy, task sets, a load balancer, and traffic shifting. |
+| AWS ECS | ECS-managed blue/green service revisions with traffic shifting through a supported integration such as an Application Load Balancer.[^ecs-blue-green] |
 | AWS EC2 | Two Auto Scaling groups or instance fleets behind a load balancer, with traffic moved between target groups or DNS records. |
 | AWS Lambda | Function versions and aliases with traffic shifting, usually managed by CodeDeploy or deployment tooling. |
 | Azure App Service | Production and staging deployment slots, then a slot swap when the new version is ready. |
@@ -104,6 +111,20 @@ users -> dns -> load balancer -> blue target group -> current version
 ```
 
 What it shows: the public endpoint stays stable while the routing layer changes which backend group receives production traffic.
+
+### Verify an ECS-managed cutover
+
+With an Application Load Balancer, ECS manages the production rule
+between two target groups. An optional test listener can route to the
+green revision before the production shift.[^ecs-blue-green-alb]
+
+Before promoting green, send a representative request through the test
+listener. Check that the response identifies the expected revision and
+that a critical dependency works. After the production shift, check that
+the production route serves green and review the service's acceptance
+metrics during the bake period. Both revisions run during that period,
+so include enough capacity for both and choose a duration that gives the
+team time to detect its relevant failure signals.[^ecs-blue-green][^ecs-blue-green-alb]
 
 ### Kubernetes service switch
 
@@ -179,3 +200,6 @@ Use blue-green deployment when all of these are true:
 - [End-to-end deployment](../../cross-topic-guides/end-to-end-deployment.md)
 - [GitHub Actions with Kubernetes](../../cross-topic-guides/github-actions-with-kubernetes.md)
 - [Back to root index](../../../README.md)
+
+[^ecs-blue-green]: [Amazon ECS blue/green deployments](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-blue-green.html)
+[^ecs-blue-green-alb]: [AWS Application Load Balancer resources for ECS blue/green deployment](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/alb-resources-for-blue-green.html)

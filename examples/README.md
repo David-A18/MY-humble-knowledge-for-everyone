@@ -23,6 +23,7 @@ media, and shell scripts are rejected; see the
 | [Istio](kubernetes/applications-and-tools/istio/README.md) | [Istio security lab](../knowledge/kubernetes/applications-and-tools/istio/security-lab.md) |
 | [kro](kubernetes/applications-and-tools/kro/README.md) | [kro](../knowledge/kubernetes/applications-and-tools/kro/index.md) |
 | [Secret delivery](kubernetes/applications-and-tools/platform-tooling/secret-delivery/README.md) | [Synthetic ESO delivery lab](../knowledge/kubernetes/applications-and-tools/platform-tooling/secret-delivery-lab.md) |
+| [GitOps encryption](kubernetes/applications-and-tools/platform-tooling/gitops-secrets/README.md) | [Local encryption and recovery lab](../knowledge/kubernetes/applications-and-tools/platform-tooling/gitops-encryption-lab.md) |
 | [Manifest validation](kubernetes/applications-and-tools/manifest-validation/README.md) | [Manifest validation](../knowledge/kubernetes/applications-and-tools/manifest-validation/index.md) |
 | [Observability](kubernetes/observability/README.md) | [Observability, eBPF, and Pixie](../knowledge/kubernetes/observability/index.md) |
 | [RAG](llm/rag/README.md) | [RAG repository lab](../knowledge/llm/rag/repository-lab.md) |

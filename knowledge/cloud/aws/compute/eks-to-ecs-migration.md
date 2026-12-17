@@ -6,6 +6,13 @@ tags: [cloud, aws, compute]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: ecs-alb
+    title: AWS guidance for Application Load Balancers on ECS
+    resource: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/alb.html
+  - id: alb-target-health
+    title: AWS Application Load Balancer target health checks
+    resource: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
 ---
 
 # EKS to ECS migration
@@ -249,6 +256,23 @@ Implementation pattern:
 
 Stay on EKS when the platform relies on CRDs and operators as the main control plane. Examples include Crossplane platform APIs, custom controllers, admission webhooks, policy engines, and developer workflows that depend on `kubectl`, Helm, Argo CD, or Flux. In this case, reducing Kubernetes operations may be better handled by EKS Auto Mode, managed add-ons, or platform simplification rather than moving to ECS.
 
+## Verify the ECS target group before cutover
+
+For an ECS service using `awsvpc` networking behind an Application Load
+Balancer, use an `ip` target group. Check that ECS registered the task IPs
+on the intended container port and that the load balancer reports them
+healthy before shifting traffic.[^ecs-alb][^alb-target-health]
+
+If a target reports `Target.ResponseCodeMismatch`, compare the health-check
+path and accepted response codes with the status the application returns.
+If it reports `Target.Timeout`, inspect reachability and application response
+time on the configured health-check port.[^alb-target-health]
+
+Use the target health status as one cutover criterion and run a representative
+request through the ECS listener before switching users. A request can reach
+an unhealthy target if every registered target in the group is unhealthy,
+because the load balancer can fail open.[^alb-target-health]
+
 ## Cutover checklist
 
 - [ ] ECS service passes health checks.
@@ -282,3 +306,6 @@ Stay on EKS when the platform relies on CRDs and operators as the main control p
 - [AWS compute](index.md)
 - [AWS index](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^ecs-alb]: [AWS guidance for Application Load Balancers on ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/alb.html)
+[^alb-target-health]: [AWS Application Load Balancer target health checks](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)

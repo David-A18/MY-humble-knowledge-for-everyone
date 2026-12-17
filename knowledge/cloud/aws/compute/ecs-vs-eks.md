@@ -6,6 +6,13 @@ tags: [cloud, aws, compute]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: ecs-iam-roles
+    title: AWS IAM roles for Amazon ECS
+    resource: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-ecs-iam-role-overview.html
+  - id: eks-pod-identity
+    title: AWS EKS Pod Identity
+    resource: https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html
 ---
 
 # ECS vs. EKS
@@ -68,6 +75,19 @@ EKS gives a richer platform surface but adds operational decisions. Even with a 
 
 ## Migration impact
 
+### Map application credentials
+
+For example, consider an EKS worker that uses a Kubernetes service account
+with an EKS Pod Identity association to read from S3. On ECS, give the
+equivalent application permissions to the ECS task role. Configure the
+task execution role separately for infrastructure operations such as
+private ECR image pulls on Fargate.[^eks-pod-identity][^ecs-iam-roles]
+
+Before switching traffic, verify that the application can read an expected
+object in a test environment and receives an access denial for an object
+outside its intended scope. Check task startup separately so a successful
+image pull cannot be mistaken for proof of application access.
+
 Moving from EKS to ECS is a platform migration, not a simple manifest conversion. The container image may stay mostly the same, but these surfaces change:
 
 | EKS source | ECS target |
@@ -121,3 +141,6 @@ Choose ECS when queue workers can run on Fargate Spot or EC2 Spot capacity and t
 - [AWS compute](index.md)
 - [AWS index](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^ecs-iam-roles]: [AWS IAM roles for Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/security-ecs-iam-role-overview.html)
+[^eks-pod-identity]: [AWS EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html)
