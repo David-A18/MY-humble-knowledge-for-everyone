@@ -153,7 +153,7 @@ Common terms used across the knowledge base.
 | Dev Container | Portable development-environment configuration using the Dev Container specification. |
 | Drift | Difference between actual state and the declared intended state. |
 | eBPF | Technology for executing verified programs at supported hook points, commonly in the Linux kernel. |
-| ESO | External Secrets Operator; reconciles external-store values into Kubernetes Secrets. |
+| ESO | External Secrets Operator; reconciles external-store values into Kubernetes Secrets. See [refresh and ownership](kubernetes/applications-and-tools/platform-tooling/external-secrets-operator.md) and the [synthetic delivery lab](kubernetes/applications-and-tools/platform-tooling/secret-delivery-lab.md). |
 | FTS5 | SQLite full-text-search extension supporting indexed lexical queries and BM25 ranking. |
 | Gitpod | Cloud development-environment product lineage that evolved into Ona; distinguish Gitpod Classic configuration from current Ona workflows. |
 | Istio | Service mesh providing workload identity, transport security, traffic policy, and telemetry. |

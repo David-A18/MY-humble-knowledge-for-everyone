@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added an EBS volume placement example to the stateful versus stateless guide.
 
+- Added a Kubernetes 1.38 news brief with client and API compatibility checks.
+
 - Corrected the stateless replica replacement commands and added a session continuity check.
 
 - Added a worked RPO and RTO restore-drill example to the AWS stateful design checklist.
@@ -127,6 +129,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Expanded CDK fundamentals, construct identity and deployment diagnostics; added a local identity demonstration and clarified AWS-backed diff/refactor and retention limits.
+
+- Expanded secret-delivery selection, ESO lifecycle and CSI guidance; added a checksum-pinned synthetic ESO cluster lab and Linux workflow with nineteen recorded runtime checks, distinct from rendering and real-provider authorization.
 
 - Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
 
