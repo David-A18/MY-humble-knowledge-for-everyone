@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 324,
+  "concept_count": 325,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -3729,19 +3729,22 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Synchronize an external secret into a Kubernetes Secret with explicit ownership and refresh behavior.",
+      "description": "Understand ESO refresh policies, source-read failures and the independent ownership/deletion controls.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/external-secrets-operator.md",
       "source_ids": [
-        "eso-overview",
         "externalsecret-api",
+        "lifecycle",
+        "secretstore",
+        "fake-provider",
         "aws-provider"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "secrets"
       ],
       "title": "External Secrets Operator",
       "type": "Explanation"
@@ -3808,37 +3811,68 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Separate secret storage, access control, delivery, rotation, and application reload.",
+      "description": "Exercise ESO refresh, application reload, source-read failure, controller recovery and target lifecycle in a private cluster.",
       "maintainer": "unassigned",
-      "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/secret-management.md",
+      "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/secret-delivery-lab.md",
       "source_ids": [
-        "secret-good-practices",
-        "secrets-and-mounted-volumes"
+        "fake-provider",
+        "lifecycle",
+        "secret-consumption",
+        "kind-release",
+        "helm-render"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "secrets",
+        "lab"
+      ],
+      "title": "Observe synthetic secret delivery and rotation",
+      "type": "Tutorial"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Choose a secret delivery pattern and define what successful rotation means for the application.",
+      "maintainer": "unassigned",
+      "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/secret-management.md",
+      "source_ids": [
+        "secret-good-practices",
+        "secrets-and-mounted-volumes",
+        "eso-lifecycle",
+        "csi-sync"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "kubernetes",
+        "platform-tooling",
+        "secrets"
       ],
       "title": "Kubernetes secret-management patterns",
       "type": "Explanation"
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Mount external-store values as files without embedding provider SDK calls in each application.",
+      "description": "Understand file delivery, optional Secret synchronization and application reload boundaries.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/secrets-store-csi-driver.md",
       "source_ids": [
-        "driver-introduction",
+        "driver-concepts",
         "rotation",
-        "providers"
+        "rotation-flags",
+        "sync",
+        "providers",
+        "best-practices"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "secrets",
+        "csi"
       ],
       "title": "Secrets Store CSI Driver",
       "type": "Explanation"

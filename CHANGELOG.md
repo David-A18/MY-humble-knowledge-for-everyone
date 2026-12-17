@@ -126,6 +126,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Expanded CDK fundamentals, construct identity and deployment diagnostics; added a local identity demonstration and clarified AWS-backed diff/refactor and retention limits.
 
+- Expanded secret-delivery selection, ESO lifecycle and CSI guidance; added a checksum-pinned synthetic ESO cluster lab and Linux workflow with nineteen recorded runtime checks, distinct from rendering and real-provider authorization.
+
 - Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
 
 - Made Collector outage tests wait for backend Pod deletion, reject a running backend, and verify replacements; increased the bounded retry window for restart recovery.

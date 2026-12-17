@@ -11,8 +11,9 @@ Read in order, or choose a task from the table.
 | [Choose Kubernetes platform tools](tool-selection.md) | Map operational needs to components and ownership. |
 | [Helm and Kustomize](helm-and-kustomize.md) | Package applications and render environment overlays. |
 | [Secret-management patterns](secret-management.md) | Choose a store, delivery mechanism, and rotation contract. |
-| [External Secrets Operator](external-secrets-operator.md) | Reconcile external values into Kubernetes Secrets. |
-| [Secrets Store CSI Driver](secrets-store-csi-driver.md) | Mount external secrets as files. |
+| [External Secrets Operator](external-secrets-operator.md) | Review refresh policies, source-read failures and target ownership. |
+| [Synthetic delivery lab](secret-delivery-lab.md) | Exercise ESO refresh, application reload, controller recovery and cleanup. |
+| [Secrets Store CSI Driver](secrets-store-csi-driver.md) | Separate CSI files, optional Secret synchronization and reload. |
 | [Vault on Kubernetes](vault.md) | Use authentication, policies, leases, and dynamic credentials. |
 | [SOPS and Sealed Secrets](gitops-secrets.md) | Keep encrypted configuration in Git. |
 | [cert-manager](cert-manager.md) | Issue, renew, inspect, and troubleshoot certificates. |

@@ -1,0 +1,11 @@
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: synthetic
+  namespace: secret-lab
+spec:
+  provider:
+    fake:
+      data:
+        - key: /lesson/password
+          value: lesson-v1

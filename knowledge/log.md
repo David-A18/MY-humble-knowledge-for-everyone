@@ -1,5 +1,9 @@
 # Knowledge bundle log
 
+## 2026-12-14
+
+- Expanded secret-delivery, ESO and CSI guidance and recorded nineteen synthetic ESO rotation/recovery/ownership and cleanup checks on a pinned private Linux cluster; real-provider and CSI evidence remain separate.
+
 ## 2026-12-13
 
 - Expanded the remaining CDK guides with source-reviewed deployment boundaries, identity/refactoring explanations and a local five-variant identity example.
