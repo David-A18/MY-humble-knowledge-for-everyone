@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a December news brief on beta Tasks support in the MCP Ruby SDK.
+
 - Added IAM consumer authorization checks to the EKS-to-MSK guide.
 
 - Added a read-only EKS managed add-on health check.
