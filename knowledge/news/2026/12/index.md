@@ -4,6 +4,8 @@
 
 - [Kubernetes 1.38 changes kubectl and API compatibility](kubernetes-138-upgrade-checks.md) - Review CI scripts and API consumers before upgrading.
 
+- [MCP Ruby SDK 1.14 adds beta Tasks support](mcp-ruby-sdk-tasks.md) - Check task-based tool calls and input handling before upgrading.
+
 - [Vercel Skills sync stops on invalid package manifests](vercel-skills-invalid-manifest.md) - Diagnose root manifest errors before retrying sync.
 
 ## Week of 7 December 2026

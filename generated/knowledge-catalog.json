@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 326,
+  "concept_count": 327,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5617,6 +5617,27 @@
         "developer-tools"
       ],
       "title": "Kubernetes 1.38 changes kubectl and API compatibility",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Ruby MCP clients and servers can opt into task-based tool calls and handle input during a task.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/mcp-ruby-sdk-tasks.md",
+      "published": "2026-12-15",
+      "source_ids": [
+        "ruby-sdk-114-release",
+        "ruby-sdk-114-tasks"
+      ],
+      "stale_after": "2027-03-15",
+      "status": "draft",
+      "tags": [
+        "news",
+        "mcp",
+        "ruby",
+        "ai-tools"
+      ],
+      "title": "MCP Ruby SDK 1.14 adds beta Tasks support",
       "type": "News Brief"
     },
     {
