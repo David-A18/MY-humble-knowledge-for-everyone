@@ -1615,7 +1615,9 @@
       "description": "Collect practical Amazon EKS operations that combine AWS CLI checks with kubectl workflows.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/eks-operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "eks-describe-addon"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
