@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Clarified Kafka partition selection and committed offsets with Apache Kafka references and a restart example.
+
+- Added Kafka topic-design checks for partition expansion and replay retention.
+
+- Added Kafka operations guidance for inspecting consumer positions and distinguishing replica health metrics.
+
+- Documented snapshot consistency and the MCP adapter in the knowledge-base reference architecture.
+
+- Added source-backed diagnostics for knowledge-base retrieval and reranking.
+
+- Clarified knowledge-base retrieval and answer evaluation with official sources and a worked ranking example.
+
 - Clarified the EU AI Act news brief using the enacted regulation.
 
 - Corrected the K9s guide's Kubernetes authorization check for Pod logs.
@@ -19,6 +31,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added Gateway API conformance checks to the Ingress migration guidance.
 
 - Added a December news brief on the Codex Cloud plugin picker.
+
+- Added a December news brief on Vercel Skills 1.11.0 sync behavior when the root package manifest is invalid.
 
 - Clarified Helm client and server previews and how to hide Secret manifests.
 
@@ -83,6 +97,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Expanded CDK fundamentals, construct identity and deployment diagnostics; added a local identity demonstration and clarified AWS-backed diff/refactor and retention limits.
+
+- Expanded secret-delivery selection, ESO lifecycle and CSI guidance; added a checksum-pinned synthetic ESO cluster lab and Linux workflow with nineteen recorded runtime checks, distinct from rendering and real-provider authorization.
 
 - Tightened paired CDK TLS-policy assertions and added template mutation controls, exact cross-language comparison and active CI; clarified encryption and retention evidence limits.
 

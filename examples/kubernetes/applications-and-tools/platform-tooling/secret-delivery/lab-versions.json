@@ -1,0 +1,37 @@
+{
+  "platform": "linux-amd64",
+  "tools": [
+    {
+      "name": "kind",
+      "version": "v0.33.0",
+      "url": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64",
+      "sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+      "archive": false
+    },
+    {
+      "name": "kubectl",
+      "version": "v1.37.0",
+      "url": "https://dl.k8s.io/release/v1.37.0/bin/linux/amd64/kubectl",
+      "sha256": "6129359f4e1f3848a5572ccb0b26cf28b8ca08cef38c95a765b2f64a2c961a2f",
+      "archive": false
+    },
+    {
+      "name": "helm",
+      "version": "v3.19.1",
+      "url": "https://get.helm.sh/helm-v3.19.1-linux-amd64.tar.gz",
+      "sha256": "966bed9b1e0dda11268f59bd7268c3cd3e308b37b070546e1d78a02526ff63f2",
+      "archive": true
+    }
+  ],
+  "kubernetes": "v1.37.0",
+  "node_image": "kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5",
+  "eso": "2.15.0",
+  "chart_version": "2.15.0",
+  "helm": "v3.19.1",
+  "chart": {
+    "url": "https://github.com/external-secrets/external-secrets/releases/download/helm-chart-2.15.0/external-secrets-2.15.0.tgz",
+    "sha256": "ed94d41cc67e392ea45e370345eb491b0fdc21387f1aaaefcf8e2e6c85089e1d"
+  },
+  "controller_image": "ghcr.io/external-secrets/external-secrets:v2.15.0@sha256:6888f243e5f8f7592c6d7fae2a5547c9e33531441b47b53807b9093b25a00e31",
+  "app_image": "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+}
