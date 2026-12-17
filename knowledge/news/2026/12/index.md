@@ -2,6 +2,8 @@
 
 ## Week of 14 December 2026
 
+- [Kubernetes 1.38 changes kubectl and API compatibility](kubernetes-138-upgrade-checks.md) - Review CI scripts and API consumers before upgrading.
+
 - [Vercel Skills sync stops on invalid package manifests](vercel-skills-invalid-manifest.md) - Diagnose root manifest errors before retrying sync.
 
 ## Week of 7 December 2026

@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a Kubernetes 1.38 news brief with client and API compatibility checks.
+
 - Corrected the stateless replica replacement commands and added a session continuity check.
 
 - Added a worked RPO and RTO restore-drill example to the AWS stateful design checklist.

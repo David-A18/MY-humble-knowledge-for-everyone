@@ -5593,6 +5593,26 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "Check client scripts and API discovery consumers before adopting Kubernetes 1.38.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/kubernetes-138-upgrade-checks.md",
+      "published": "2026-12-16",
+      "source_ids": [
+        "kubernetes-138-announcement",
+        "kubernetes-138-release"
+      ],
+      "stale_after": "2027-03-16",
+      "status": "draft",
+      "tags": [
+        "news",
+        "kubernetes",
+        "developer-tools"
+      ],
+      "title": "Kubernetes 1.38 changes kubectl and API compatibility",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Vercel Skills 1.10.0 promotes install and sync while keeping the experimental command names as aliases.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/vercel-skills-install-and-sync.md",
