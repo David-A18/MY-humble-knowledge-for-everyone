@@ -68,9 +68,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Added source-backed guidance on checking Argo CD and Flux resource ownership.
 
-- Expanded Argo CD sync policy and Flux revision troubleshooting guidance.
+- Added Flux checks for fetched and applied Git revisions.
 
-- Expanded Gateway API migration, route status, and TLS troubleshooting guidance.
+- Clarified GitOps drift, automated sync, self-healing, and pruning with upstream references.
+
+- Added Gateway API conformance checks to the Ingress migration guidance.
 
 - Added a December news brief on the Codex Cloud plugin picker.
 
@@ -78,7 +80,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Clarified Helm client and server previews and how to hide Secret manifests.
 
-- Added Kubernetes checks for StatefulSet storage retention and CRD version retirement.
+- Added Kubernetes CRD checks for served versions and stored versions before retirement.
+
+- Explained how Kubernetes StatefulSet claim retention and volume reclaim policies interact.
+
+- Allowed images from the website's contributor studio: still WebP files of at most 2048 px a side in an `images/` folder next to their page, each with a description, checked by the repository policy.
 
 - Added ripgrep and Git rerere guides and expanded the jq and Git patch checks.
 

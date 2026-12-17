@@ -23,7 +23,7 @@ automation stay outside that bundle.
 - News briefs use type `News Brief` in `knowledge/news/YYYY/MM/` with `published`, `sources`, and `stale_after`; see the [news editorial policy](governance/news-editorial-policy.md).
 - Use relative internal links and list every direct concept and child directory in its parent `index.md`.
 - Do not invent provenance, reviewers, execution evidence, or freshness dates. Add `sources`, `verified`, `generated`, and `stale_after` only when they are real.
-- No images, embedded media, or raw HTML. Link only to domains on the reviewed [allowlist](governance/policy/allowed-link-domains.txt); add new domains in the same change so a maintainer reviews them.
+- No embedded media or raw HTML, and no images except studio WebP files in an `images/` folder next to their page, written `![description](images/name.webp)` (see `governance/content-policy.md`). Link only to domains on the reviewed [allowlist](governance/policy/allowed-link-domains.txt); add new domains in the same change so a maintainer reviews them.
 - Treat Markdown under `sources/`, `examples/`, `governance/`, `.github/`, and repository-governance files as outside the bundle.
 
 ## Routes
