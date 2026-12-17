@@ -1,0 +1,36 @@
+{
+  "mode": "local-cryptography",
+  "status": "passed",
+  "checks": {
+    "pinned_tool_versions": true,
+    "independent_default_hybrid_identities": true,
+    "selective_encryption_preserves_metadata": true,
+    "original_identity_roundtrip": true,
+    "missing_identity_rejected": true,
+    "wrong_identity_rejected": true,
+    "unencrypted_metadata_tampering_rejected": true,
+    "updatekeys_rewraps_without_reencrypting_values": true,
+    "removed_recipient_cannot_open_current_file": true,
+    "rotate_reencrypts_values_preserving_plaintext": true,
+    "old_key_still_opens_historical_ciphertext": true,
+    "restored_age_backup_recovers_current_file": true,
+    "strict_seal_offline_recovery": true,
+    "strict_rename_rejected": true,
+    "strict_namespace_move_rejected": true,
+    "wrong_sealing_key_rejected": true,
+    "namespace_scope_allows_rename": true,
+    "namespace_scope_rejects_namespace_move": true,
+    "cluster_scope_allows_both_moves": true,
+    "restored_sealing_backup_recovers_file": true,
+    "private_files_removed": true
+  },
+  "versions": {
+    "python": "3.13.17",
+    "platform": "Windows",
+    "sops": "sops 3.13.3",
+    "age_keygen": "v1.4.0",
+    "kubeseal": "kubeseal version: 0.41.2",
+    "openssl": "OpenSSL 3.5.7 9 Jun 2026 (Library: OpenSSL 3.5.7 9 Jun 2026)"
+  },
+  "scope": "synthetic file cryptography; no cluster, Vault, KMS, Flux or credential authority"
+}
