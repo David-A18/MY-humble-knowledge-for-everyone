@@ -1632,7 +1632,10 @@
       "description": "Use this guide to connect Kubernetes applications on EKS to Amazon MSK.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/eks-to-msk-applications.md",
-      "source_ids": [],
+      "source_ids": [
+        "msk-iam-consumer-actions",
+        "msk-iam-role-policy"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
