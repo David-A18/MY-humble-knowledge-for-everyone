@@ -6,6 +6,10 @@ tags: [cloud, aws, architecture]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: aws-recovery-objectives
+    title: AWS Well-Architected availability and recovery objectives
+    resource: https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html
 ---
 
 # Stateful design decision checklist
@@ -116,6 +120,22 @@ What it does: permits both directions for a stateless Network ACL. A Security Gr
 - Security policy covers snapshots, backups, logs, and replicas.
 - RPO and RTO are written down and accepted by the service owner.
 
+### Score a restore against both recovery objectives
+
+Use the interruption time and the restored data's recovery point to
+measure the data-loss window. Use the interruption time and the point
+when the workload can serve its required operations to measure downtime.
+Compare those observations with the service's RPO and RTO,
+respectively.[^aws-recovery-objectives]
+
+For example, suppose a restore drill simulates an interruption at
+10:00 UTC. The recovered data is consistent through 09:48 UTC, and
+the application passes its read and write smoke tests at 10:34 UTC.
+The drill shows a 12-minute data-loss window and 34 minutes of
+downtime. With a 15-minute RPO and a 30-minute RTO, the data recovery
+meets its target and the service restoration misses its target.
+Record both results and the steps that consumed recovery time.[^aws-recovery-objectives]
+
 ## Related links
 
 - Official documentation: [Kubernetes StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/)
@@ -127,3 +147,5 @@ What it does: permits both directions for a stateless Network ACL. A Security Gr
 - [Back to AWS architecture](index.md)
 - [Back to AWS index](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^aws-recovery-objectives]: [AWS Well-Architected availability and recovery objectives](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html)

@@ -6,6 +6,16 @@ tags: [databases, mongodb]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: mongodb-documents
+    title: MongoDB document structure and identity
+    resource: https://www.mongodb.com/docs/manual/core/document/
+  - id: mongodb-extended-json
+    title: MongoDB Extended JSON v2
+    resource: https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/
+  - id: mongodb-atomicity
+    title: MongoDB atomicity and transactions
+    resource: https://www.mongodb.com/docs/manual/core/write-operations-atomicity/
 ---
 
 # MongoDB fundamentals
@@ -26,7 +36,7 @@ It is a good fit when application records are naturally read and written togethe
 | --- | --- | --- |
 | Document | BSON object containing fields and nested structures. | It is the main unit MongoDB stores and returns. |
 | Collection | Group of documents. | It is roughly analogous to a table, but schema can vary. |
-| `_id` | Unique primary key for each document. | Every document needs a stable identity. |
+| `_id` | Document identifier and primary key in a standard collection. | Supply a suitable application identifier or let MongoDB generate an ObjectId on insert.[^mongodb-documents] |
 | Aggregation pipeline | Ordered stages that transform and summarize data. | It supports analytics and complex query workflows. |
 | Replica set | Group of MongoDB nodes with one primary and secondaries. | It provides high availability and failover. |
 | Sharding | Horizontal partitioning across shards. | It supports growth beyond one replica set. |
@@ -51,7 +61,7 @@ MongoDB works well when application data naturally forms aggregates, such as ord
 > [!IMPORTANT]
 > Flexible schema does not mean no schema. It means the application and database can evolve schema with less coupling than a rigid table design.
 
-## Document example
+## Document example in Extended JSON
 
 ```json
 {
@@ -59,13 +69,23 @@ MongoDB works well when application data naturally forms aggregates, such as ord
   "customerId": "CUST-52",
   "status": "paid",
   "items": [
-    { "sku": "BOOK-1", "quantity": 1, "price": 29.99 }
+    { "sku": "BOOK-1", "quantity": 1, "price": { "$numberDecimal": "29.99" } }
   ],
-  "createdAt": "2026-07-18T09:30:00Z"
+  "createdAt": { "$date": "2026-07-18T09:30:00Z" }
 }
 ```
 
-What it does: stores an order and its line items together when the application usually reads them together.
+This represents an order with embedded line items. With an Extended JSON v2
+parser, the wrappers decode as a BSON Decimal128 and Date. If an application
+parses the same text as ordinary JSON, the wrappers are ordinary nested
+objects. Check the stored types when validating a data import or testing a
+driver serialization path.[^mongodb-documents][^mongodb-extended-json]
+
+One update to the order document can change its status and line items
+atomically. If a business operation also changes a separate inventory
+document, that second write sits outside the single-document atomicity
+boundary. Consider a transaction when both changes must succeed or fail
+together.[^mongodb-atomicity]
 
 ## Related links
 
@@ -78,3 +98,7 @@ What it does: stores an order and its line items together when the application u
 - [Back to MongoDB index](index.md)
 - [Back to databases index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^mongodb-documents]: [MongoDB document structure and identity](https://www.mongodb.com/docs/manual/core/document/)
+[^mongodb-extended-json]: [MongoDB Extended JSON v2](https://www.mongodb.com/docs/manual/reference/mongodb-extended-json/)
+[^mongodb-atomicity]: [MongoDB atomicity and transactions](https://www.mongodb.com/docs/manual/core/write-operations-atomicity/)

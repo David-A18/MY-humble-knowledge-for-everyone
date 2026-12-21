@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 325,
+  "concept_count": 327,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -199,7 +199,9 @@
       "description": "Use this checklist before running stateful workloads, network appliances, databases, brokers, or workflow systems on AWS.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/architecture/stateful-design-decision-checklist.md",
-      "source_ids": [],
+      "source_ids": [
+        "aws-recovery-objectives"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -215,7 +217,10 @@
       "description": "Use this page to classify AWS application components by where state lives and how that affects scaling, recovery, and operations.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/architecture/stateful-vs-stateless.md",
-      "source_ids": [],
+      "source_ids": [
+        "ebs-attachment-zone",
+        "kubernetes-storage-binding"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -231,7 +236,11 @@
       "description": "Use this guide to move application compute toward replaceable, horizontally scalable replicas while keeping required state in services designed to persist, replicate, secure, and recover it.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/architecture/stateless-application-patterns.md",
-      "source_ids": [],
+      "source_ids": [
+        "aws-stateless",
+        "aws-terminate-instance",
+        "kubectl-delete"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -365,10 +374,13 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Use this page to understand Amazon Elastic Container Registry (ECR), secure",
+      "description": "Manage private Amazon ECR repositories, publish images and Helm charts, and diagnose EKS image pulls.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/compute/amazon-ecr.md",
-      "source_ids": [],
+      "source_ids": [
+        "ecr-eks-image-pulls",
+        "eks-fargate-execution"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -384,7 +396,9 @@
       "description": "Use this guide to understand Amazon Elastic Container Service (Amazon ECS), what runs there, how its main components fit together, and which operational patterns are practical in real AWS environments.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/compute/amazon-ecs.md",
-      "source_ids": [],
+      "source_ids": [
+        "ecs-circuit-breaker"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -400,7 +414,10 @@
       "description": "Use this guide to choose between Amazon ECS and Amazon EKS for container workloads on AWS.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/compute/ecs-vs-eks.md",
-      "source_ids": [],
+      "source_ids": [
+        "ecs-iam-roles",
+        "eks-pod-identity"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -416,7 +433,10 @@
       "description": "Use this guide to plan a full-platform migration from Amazon EKS to Amazon ECS.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/compute/eks-to-ecs-migration.md",
-      "source_ids": [],
+      "source_ids": [
+        "ecs-alb",
+        "alb-target-health"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -432,7 +452,11 @@
       "description": "Use this page to understand when Amazon Managed Streaming for Apache Kafka is the right AWS home for Kafka workloads.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/databases/amazon-msk.md",
-      "source_ids": [],
+      "source_ids": [
+        "msk-bootstrap-cli",
+        "msk-connectivity",
+        "msk-iam-client"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -448,7 +472,10 @@
       "description": "Use this page to compare Amazon DocumentDB and MongoDB Atlas for MongoDB-oriented workloads on AWS.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/aws/databases/documentdb-vs-mongodb-atlas.md",
-      "source_ids": [],
+      "source_ids": [
+        "documentdb-retryable-writes",
+        "mongodb-retryable-writes"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1415,7 +1442,10 @@
       "description": "Use this page to choose between Akamai, Amazon CloudFront, or a multi-CDN approach.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/edge/akamai-vs-cloudfront.md",
-      "source_ids": [],
+      "source_ids": [
+        "akamai-purge-methods",
+        "cloudfront-invalidation-paths"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1431,7 +1461,9 @@
       "description": "Use this page to understand the basic CDN and edge-computing vocabulary used by CloudFront, Akamai, and multi-CDN designs.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/edge/cdn-and-edge-fundamentals.md",
-      "source_ids": [],
+      "source_ids": [
+        "cloudfront-cache-policy-ttl"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1464,7 +1496,10 @@
       "description": "Use this guide to operate more than one CDN provider without creating inconsistent cache, security, DNS, logging, or rollback behavior.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/edge/multi-cdn-operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "route53-weighted-records",
+        "route53-health-routing"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1480,7 +1515,9 @@
       "description": "Use this page to understand where Google Cloud Apigee fits, how its main objects work together, and what to check before using it as an API management platform.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/gcloud/apigee.md",
-      "source_ids": [],
+      "source_ids": [
+        "apigee-key-policy"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1496,7 +1533,10 @@
       "description": "Use this page to understand what blue-green deployment means, what kind of cloud solution it is, how to recognize it in real environments, and which services usually participate.",
       "maintainer": "unassigned",
       "path": "knowledge/cloud/solutions/blue-green-deployment.md",
-      "source_ids": [],
+      "source_ids": [
+        "ecs-blue-green",
+        "ecs-blue-green-alb"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1575,7 +1615,9 @@
       "description": "Collect practical Amazon EKS operations that combine AWS CLI checks with kubectl workflows.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/eks-operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "eks-describe-addon"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1590,7 +1632,10 @@
       "description": "Use this guide to connect Kubernetes applications on EKS to Amazon MSK.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/eks-to-msk-applications.md",
-      "source_ids": [],
+      "source_ids": [
+        "msk-iam-consumer-actions",
+        "msk-iam-role-policy"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1963,7 +2008,11 @@
       "description": "Use this page to choose MongoDB document shapes that match application access patterns.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/data-modeling.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-embedding",
+        "mongodb-referencing",
+        "mongodb-schema-validation"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1979,7 +2028,11 @@
       "description": "Use this page to understand MongoDB's core data model and when document databases are useful.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/fundamentals.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-documents",
+        "mongodb-extended-json",
+        "mongodb-atomicity"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1994,7 +2047,11 @@
       "description": "Use this page to operate MongoDB with attention to query performance, replication, sharding, backup, and recovery.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-mongodump",
+        "mongodb-restore-examples",
+        "mongodb-sharded-dump"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -2010,7 +2067,12 @@
       "description": "Use this guide to decide when MongoDB needs replica sets, sharding, read preferences, write concern, and restore testing.",
       "maintainer": "unassigned",
       "path": "knowledge/databases/mongodb/replication-sharding-and-consistency.md",
-      "source_ids": [],
+      "source_ids": [
+        "mongodb-replication",
+        "mongodb-query-routing",
+        "mongodb-read-preference",
+        "mongodb-causal-consistency"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -3073,7 +3135,11 @@
       "description": "Common terms used across the knowledge base.",
       "maintainer": "unassigned",
       "path": "knowledge/glossary.md",
-      "source_ids": [],
+      "source_ids": [
+        "sops-key-management",
+        "sealed-scope",
+        "vault-leases"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -3697,11 +3763,41 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Keep encrypted values in Git while retaining a recoverable decryption boundary.",
+      "description": "Run real SOPS and kubeseal file operations with synthetic values, negative scope tests and disposable private keys.",
+      "maintainer": "unassigned",
+      "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/gitops-encryption-lab.md",
+      "source_ids": [
+        "sops-keys",
+        "sops-integrity",
+        "age-release",
+        "sealed-secrets",
+        "sops-release",
+        "sealed-release"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "kubernetes",
+        "platform-tooling",
+        "gitops",
+        "secrets",
+        "lab"
+      ],
+      "title": "Test GitOps encryption and key recovery locally",
+      "type": "Tutorial"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Choose a Git encryption boundary and distinguish recipient changes, data-key rotation, sealing scope and credential recovery.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/gitops-secrets.md",
       "source_ids": [
-        "sops",
+        "sops-age",
+        "sops-config",
+        "sops-keys",
+        "sops-operations",
+        "sops-age-source",
+        "age-release",
         "sealed-secrets",
         "flux-sops"
       ],
@@ -3709,7 +3805,9 @@
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "gitops",
+        "secrets"
       ],
       "title": "SOPS and Sealed Secrets",
       "type": "Explanation"
@@ -3862,19 +3960,28 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Understand authentication, policies, leases, and the responsibility of operating a secrets platform.",
+      "description": "Choose a Vault delivery integration and trace workload authentication, policies, renewal and recovery responsibilities.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/vault.md",
       "source_ids": [
         "kubernetes-auth",
-        "kubernetes-integrations",
-        "vault-policies"
+        "kubernetes-api",
+        "kubernetes-jwt",
+        "integrations",
+        "vault-policies",
+        "kv-v2",
+        "kv-api",
+        "leases",
+        "hardening",
+        "dev-server"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "secrets",
+        "vault"
       ],
       "title": "Vault on Kubernetes",
       "type": "Explanation"
@@ -5535,6 +5642,26 @@
         "plugins"
       ],
       "title": "Codex Cloud adds a searchable picker for installed ChatGPT plugins",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Check client scripts and API discovery consumers before adopting Kubernetes 1.38.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/kubernetes-138-upgrade-checks.md",
+      "published": "2026-12-16",
+      "source_ids": [
+        "kubernetes-138-announcement",
+        "kubernetes-138-release"
+      ],
+      "stale_after": "2027-03-16",
+      "status": "draft",
+      "tags": [
+        "news",
+        "kubernetes",
+        "developer-tools"
+      ],
+      "title": "Kubernetes 1.38 changes kubectl and API compatibility",
       "type": "News Brief"
     },
     {

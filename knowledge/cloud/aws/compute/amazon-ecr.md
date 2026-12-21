@@ -1,11 +1,18 @@
 ---
 type: "Explanation"
 title: "Amazon ECR"
-description: "Use this page to understand Amazon Elastic Container Registry (ECR), secure"
+description: "Manage private Amazon ECR repositories, publish images and Helm charts, and diagnose EKS image pulls."
 tags: [cloud, aws, compute]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: ecr-eks-image-pulls
+    title: AWS guidance for using Amazon ECR images with Amazon EKS
+    resource: https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_on_EKS.html
+  - id: eks-fargate-execution
+    title: Amazon EKS Fargate Pod execution role
+    resource: https://docs.aws.amazon.com/eks/latest/userguide/pod-execution-role.html
 ---
 
 # Amazon ECR
@@ -215,10 +222,23 @@ managed-resource field from an example without this check.
 | Symptom | Likely cause | First check |
 | --- | --- | --- |
 | Login succeeds but push is denied | Missing repository action or repository policy restriction. | IAM permissions, repository policy, and ECR events. |
-| EKS Pod cannot pull an image | Wrong image URI, image does not exist, or node/workload identity cannot pull. | Pod events, image digest/tag, and ECR pull permissions. |
+| EKS Pod cannot pull an image | Wrong image URI, missing artifact, or insufficient pull permissions. | Check Pod events, the image tag or digest, and the execution role for the Pod's compute type.[^ecr-eks-image-pulls] |
 | Helm push fails | Chart name and ECR repository differ, login expired, or OCI reference is wrong. | `Chart.yaml`, repository name, and registry login. |
 | Rollback image disappeared | Lifecycle policy expired a required artifact. | Lifecycle preview, image detail, and release retention policy. |
 | Crossplane repository is not ready | Provider package, identity, IAM, or ECR resource schema problem. | MR conditions, events, and provider controller logs. |
+
+### Find the EKS image-pull identity
+
+For managed or self-managed EC2 nodes, check the worker node IAM role.
+For Fargate, check the Pod execution role configured on the Fargate
+profile. The Fargate infrastructure uses that role to pull the image.
+Containers receive their application AWS permissions separately.[^ecr-eks-image-pulls][^eks-fargate-execution]
+
+For example, if the same image starts on an EC2-backed Pod and fails on
+Fargate, confirm that both Pods reference the same registry, repository,
+and tag or digest. Then inspect the Fargate profile's execution role and
+its ECR permissions. For a cross-account repository, also review the
+repository policy for that principal.[^ecr-eks-image-pulls][^eks-fargate-execution]
 
 ## Related links
 
@@ -233,3 +253,6 @@ managed-resource field from an example without this check.
 - [Back to AWS compute](index.md)
 - [Back to AWS index](../index.md)
 - [Back to root index](../../../../README.md)
+
+[^ecr-eks-image-pulls]: [AWS guidance for using Amazon ECR images with Amazon EKS](https://docs.aws.amazon.com/AmazonECR/latest/userguide/ECR_on_EKS.html)
+[^eks-fargate-execution]: [Amazon EKS Fargate Pod execution role](https://docs.aws.amazon.com/eks/latest/userguide/pod-execution-role.html)

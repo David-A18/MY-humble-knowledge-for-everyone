@@ -6,6 +6,50 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Expanded Vault authentication/delivery/lease guidance and SOPS/Sealed Secrets recovery boundaries; added a local 21-check encryption lab with Windows evidence and Linux/Windows CI jobs.
+
+- Added IAM consumer authorization checks to the EKS-to-MSK guide.
+
+- Added a read-only EKS managed add-on health check.
+
+- Added an EBS volume placement example to the stateful versus stateless guide.
+
+- Added a Kubernetes 1.38 news brief with client and API compatibility checks.
+
+- Corrected the stateless replica replacement commands and added a session continuity check.
+
+- Added a worked RPO and RTO restore-drill example to the AWS stateful design checklist.
+
+- Added Google Cloud Apigee API key fault diagnostics.
+
+- Added guidance for verifying Akamai and CloudFront cache purges across query variants.
+
+- Added a CloudFront minimum TTL example to the CDN and edge fundamentals guide.
+
+- Added a shared-origin failure scenario and Route 53 DNS verification to the multi-CDN guide.
+
+- Added pre-cutover and bake-period verification for ECS-managed blue-green deployments.
+
+- Added retryable-write compatibility checks to the DocumentDB and MongoDB Atlas comparison.
+
+- Added Amazon MSK bootstrap endpoint selection and connection troubleshooting.
+
+- Added ECS target group health checks to the EKS-to-ECS migration guide.
+
+- Added an application IAM migration example to the ECS and EKS comparison.
+
+- Added Amazon ECS rolling deployment diagnostics and clarified rollback eligibility.
+
+- Clarified which IAM role to inspect for ECR image pulls on EKS EC2 nodes and Fargate.
+
+- Expanded MongoDB data-modeling guidance with an order example and official references.
+
+- Clarified MongoDB shard targeting and how to read your own write from a secondary.
+
+- Added source-backed MongoDB logical backup and restore verification guidance.
+
+- Clarified MongoDB document identity, Extended JSON types, and single-document atomicity.
+
 - Clarified Kafka partition selection and committed offsets with Apache Kafka references and a restart example.
 
 - Added Kafka topic-design checks for partition expansion and replay retention.

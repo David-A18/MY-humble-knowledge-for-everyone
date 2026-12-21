@@ -6,6 +6,16 @@ tags: [glossary]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+- id: sops-key-management
+  resource: https://getsops.io/docs/usage/key-management/
+  title: SOPS key management
+- id: sealed-scope
+  resource: https://github.com/bitnami/sealed-secrets/blob/v0.41.2/README.md
+  title: Sealed Secrets 0.41.2 scopes and recovery
+- id: vault-leases
+  resource: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Vault leases
 ---
 
 # Glossary
@@ -167,7 +177,9 @@ Common terms used across the knowledge base.
 | Reranking | Reordering a retrieved candidate set using an additional relevance model or scoring step. |
 | ResourceGraphDefinition | kro definition containing a generated API schema and resource graph. |
 | readyWhen | kro expressions that decide when a graph resource is ready for dependent processing. The [composition lab](kubernetes/applications-and-tools/kro/application-lab.md) checks the current Deployment generation and replica health. |
-| SOPS | Tool for encrypting selected values in supported configuration/document formats. |
+| SOPS | Tool for encrypting selected configuration values; [recipient updates and data-key rotation](kubernetes/applications-and-tools/platform-tooling/gitops-secrets.md) are separate operations.[^sops-key-management] |
+| Sealed Secrets | Encrypts Secret payloads for a controller's key and scope; try the [local scope/recovery exercise](kubernetes/applications-and-tools/platform-tooling/gitops-encryption-lab.md).[^sealed-scope] |
+| Vault lease | Lifetime and renewal metadata for a generated credential; see [Vault lifecycle boundaries](kubernetes/applications-and-tools/platform-tooling/vault.md).[^vault-leases] |
 | Watermark | Stream-processing estimate of event-time progress used to decide when a window is complete. |
 | Waypoint | Istio ambient proxy providing supported L7 processing for enrolled traffic. |
 | Explicit deny | An applicable policy denial that overrides permission grants for the request. |
@@ -197,3 +209,7 @@ Common terms used across the knowledge base.
 | Configuration drift | Divergence between identified intended state and live state; see [live comparison](kubernetes/applications-and-tools/manifest-validation/live-drift.md). |
 | Behavioral regression | Previously working behavior broken by a change; the [routing lab](kubernetes/applications-and-tools/manifest-validation/regression-lab-and-ci.md) tests actual Service traffic. |
 | Schema coverage | Which rendered objects have matching versioned schemas and were actually validated; missing or skipped objects need explicit handling. |
+
+[^sops-key-management]: [SOPS key management](https://getsops.io/docs/usage/key-management/).
+[^sealed-scope]: [Sealed Secrets 0.41.2](https://github.com/bitnami/sealed-secrets/blob/v0.41.2/README.md).
+[^vault-leases]: [Vault leases](https://developer.hashicorp.com/vault/docs/concepts/lease).
