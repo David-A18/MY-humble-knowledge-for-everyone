@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 327,
+  "concept_count": 328,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -3138,7 +3138,11 @@
       "description": "Common terms used across the knowledge base.",
       "maintainer": "unassigned",
       "path": "knowledge/glossary.md",
-      "source_ids": [],
+      "source_ids": [
+        "sops-key-management",
+        "sealed-scope",
+        "vault-leases"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -3762,11 +3766,41 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Keep encrypted values in Git while retaining a recoverable decryption boundary.",
+      "description": "Run real SOPS and kubeseal file operations with synthetic values, negative scope tests and disposable private keys.",
+      "maintainer": "unassigned",
+      "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/gitops-encryption-lab.md",
+      "source_ids": [
+        "sops-keys",
+        "sops-integrity",
+        "age-release",
+        "sealed-secrets",
+        "sops-release",
+        "sealed-release"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "kubernetes",
+        "platform-tooling",
+        "gitops",
+        "secrets",
+        "lab"
+      ],
+      "title": "Test GitOps encryption and key recovery locally",
+      "type": "Tutorial"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Choose a Git encryption boundary and distinguish recipient changes, data-key rotation, sealing scope and credential recovery.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/gitops-secrets.md",
       "source_ids": [
-        "sops",
+        "sops-age",
+        "sops-config",
+        "sops-keys",
+        "sops-operations",
+        "sops-age-source",
+        "age-release",
         "sealed-secrets",
         "flux-sops"
       ],
@@ -3774,7 +3808,9 @@
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "gitops",
+        "secrets"
       ],
       "title": "SOPS and Sealed Secrets",
       "type": "Explanation"
@@ -3927,19 +3963,28 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Understand authentication, policies, leases, and the responsibility of operating a secrets platform.",
+      "description": "Choose a Vault delivery integration and trace workload authentication, policies, renewal and recovery responsibilities.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/vault.md",
       "source_ids": [
         "kubernetes-auth",
-        "kubernetes-integrations",
-        "vault-policies"
+        "kubernetes-api",
+        "kubernetes-jwt",
+        "integrations",
+        "vault-policies",
+        "kv-v2",
+        "kv-api",
+        "leases",
+        "hardening",
+        "dev-server"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "secrets",
+        "vault"
       ],
       "title": "Vault on Kubernetes",
       "type": "Explanation"
