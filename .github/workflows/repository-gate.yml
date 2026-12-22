@@ -86,6 +86,7 @@ jobs:
 
       - name: Validate the OKF bundle
         run: |
+          python scripts/test-draft-tech-news.py
           python scripts/test-okf-validator.py
           python scripts/validate-okf.py knowledge
 
