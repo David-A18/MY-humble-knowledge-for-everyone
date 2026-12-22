@@ -1,5 +1,9 @@
 # December 2026
 
+## Week of 21 December 2026
+
+- [Vercel Skills adds copy mode for lockfile restores](vercel-skills-copy-lockfile-restores.md) - Restore skills as copies for one install.
+
 ## Week of 14 December 2026
 
 - [Kubernetes 1.38 changes kubectl and API compatibility](kubernetes-138-upgrade-checks.md) - Review CI scripts and API consumers before upgrading.
