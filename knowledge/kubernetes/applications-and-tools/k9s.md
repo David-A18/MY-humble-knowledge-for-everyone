@@ -6,6 +6,22 @@ tags: [kubernetes, applications-and-tools, k9s]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: k9s-cli
+    title: K9s usage
+    resource: https://github.com/derailed/k9s#usage
+  - id: k9s-commands
+    title: K9s commands
+    resource: https://k9scli.io/topics/commands/
+  - id: k9s-install
+    title: K9s installation
+    resource: https://k9scli.io/topics/install/
+  - id: k9s-rbac
+    title: K9s RBAC
+    resource: https://k9scli.io/topics/rbac/
+  - id: auth-can-i
+    title: kubectl auth can-i
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/
 ---
 
 # K9s
@@ -27,6 +43,8 @@ kubeconfig context
   -> interactive views, logs, describes, edits, shells, and dashboards
 ```
 
+Source references: [^k9s-cli][^k9s-commands]
+
 ## When to use it
 
 - You want a fast view of Pods, Deployments, Services, Nodes, and Events.
@@ -34,6 +52,8 @@ kubeconfig context
 - You want to follow logs or describe resources without copying long names.
 - You are learning how Kubernetes resources relate to each other.
 - You need a read-only operational view for production inspection.
+
+Source references: [^k9s-cli][^k9s-commands]
 
 ## Prerequisites
 
@@ -44,6 +64,8 @@ kubeconfig context
 
 > [!IMPORTANT]
 > K9s can only show and modify what your Kubernetes identity is allowed to access. If a view is empty or an action fails, check your active context, namespace, and RBAC permissions before assuming the cluster is broken.
+
+Source references: [^k9s-install][^k9s-rbac]
 
 ## Contents
 
@@ -81,6 +103,25 @@ k9s --context prod --readonly
 
 What it does: opens K9s against the `prod` kubeconfig context and disables modification commands such as edit, delete, and kill.
 
+Source references: [^k9s-cli]
+
+### Verify Kubernetes permissions separately
+
+Use an inspection context with scoped Kubernetes RBAC alongside K9s read-only
+mode. Substitute your actual context and namespace, then check the permissions
+of the identity that K9s will use.[^k9s-cli][^k9s-rbac][^auth-can-i]
+
+```bash
+kubectl --context prod -n payments auth can-i list pods
+kubectl --context prod -n payments auth can-i get pods --subresource=log
+kubectl --context prod -n payments auth can-i patch pods
+```
+
+For an inspection role with pod logs, expect `yes`, `yes`, then `no`. A `yes`
+for patching means the API permits that operation even when you start K9s with
+`--readonly`. These checks cover three permissions in one namespace. Check the
+other verbs, resources, and namespaces required by your role separately.[^auth-can-i]
+
 ## Screen model
 
 | Area | What it means | How to use it |
@@ -93,6 +134,8 @@ What it does: opens K9s against the `prod` kubeconfig context and disables modif
 
 > [!TIP]
 > Press `?` inside K9s whenever you are unsure. K9s actions can be view-specific, so the help screen is the safest way to confirm available keys in the current version and resource view.
+
+Source references: [^k9s-cli][^k9s-commands]
 
 ## Move around
 
@@ -122,6 +165,8 @@ Esc
 ```
 
 What it does: exits the current command or filter mode, or returns to the previous view when K9s has navigation history.
+
+Source references: [^k9s-commands]
 
 ## Simple resource commands
 
@@ -175,6 +220,8 @@ What it does: opens Pods in the `staging` context and switches the active K9s co
 > [!IMPORTANT]
 > Context switching inside K9s changes the target cluster for later actions. Confirm the header before deleting, editing, scaling, restarting, or opening a shell.
 
+Source references: [^k9s-commands]
+
 ## Inspect and see things
 
 | Task | Shortcut or command | Use it when |
@@ -216,6 +263,8 @@ What it does: opens logs for the selected Pod or supported workload. If the Pod 
 > [!TIP]
 > For crash loops, inspect both `d` for events and `l` for logs. Events often explain scheduling, image, probe, or volume failures that application logs cannot show.
 
+Source references: [^k9s-commands]
+
 ## Filtering and searching
 
 | Need | Command | Example |
@@ -242,6 +291,8 @@ What it does: narrows the current resource table to rows matching `api`.
 ```
 
 What it does: narrows the current resource view to resources matching the `app=web` label selector.
+
+Source references: [^k9s-commands]
 
 ## Common workflows
 
@@ -300,6 +351,8 @@ Ctrl-W
 
 What it does: checks Nodes, all Pods with wider columns, and all namespace events for pressure, scheduling, or eviction signals.
 
+Source references: [^k9s-commands]
+
 ## Special views
 
 | View | Command | What it helps with |
@@ -316,6 +369,8 @@ What it does: checks Nodes, all Pods with wider columns, and all namespace event
 
 What it does: opens an XRay view for Deployments in the `app` namespace so you can inspect related resources from one screen.
 
+Source references: [^k9s-commands]
+
 ## Risky actions
 
 | Action | Shortcut | Risk |
@@ -327,6 +382,8 @@ What it does: opens an XRay view for Deployments in the `app` namespace so you c
 
 > [!WARNING]
 > Prefer `k9s --readonly` for production inspection when you do not intend to change anything. Do not use `Ctrl-K` unless you understand that it is equivalent to an immediate delete path.
+
+Source references: [^k9s-cli][^k9s-commands]
 
 ## Related pages
 
@@ -353,3 +410,9 @@ Configuration and troubleshooting have their own page:
 - [Back to Kubernetes applications and tools](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^k9s-cli]: [K9s usage](https://github.com/derailed/k9s#usage).
+[^k9s-commands]: [K9s commands](https://k9scli.io/topics/commands/).
+[^k9s-install]: [K9s installation](https://k9scli.io/topics/install/).
+[^k9s-rbac]: [K9s RBAC](https://k9scli.io/topics/rbac/).
+[^auth-can-i]: [kubectl auth can-i](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/).

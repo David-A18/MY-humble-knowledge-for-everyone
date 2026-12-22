@@ -3473,7 +3473,13 @@
       "description": "Use this page to understand what K9s is, how to move around in it, and how to inspect common Kubernetes resources without typing every kubectl command manually.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/k9s.md",
-      "source_ids": [],
+      "source_ids": [
+        "k9s-cli",
+        "k9s-commands",
+        "k9s-install",
+        "k9s-rbac",
+        "auth-can-i"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
