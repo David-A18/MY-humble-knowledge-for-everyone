@@ -6,6 +6,13 @@ tags: [cross-topic-guides, observability-stack]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: otel-collector-config
+    title: OpenTelemetry Collector configuration
+    resource: https://opentelemetry.io/docs/collector/configuration/
+  - id: otel-collector-debug
+    title: OpenTelemetry Collector troubleshooting
+    resource: https://opentelemetry.io/docs/collector/troubleshooting/
 ---
 
 # Cross-topic observability architecture
@@ -54,6 +61,21 @@ Generate a synthetic user request, locate its supported metrics/logs/traces, che
 
 Choose Pixie/eBPF when supported low-level visibility answers a specific debugging question. Keep application propagation and business instrumentation for context those tools cannot infer. Establish a redacted support bundle and an alert-to-runbook path before onboarding production services.
 
+### Follow a synthetic trace through the Collector
+
+In a disposable Collector that receives only synthetic telemetry, add a
+`debug` exporter to the same traces pipeline as the backend exporter.
+Check the exporter list under `service.pipelines.traces`. Defining an
+exporter under `exporters` alone leaves it inactive.[^otel-collector-config]
+
+Send a synthetic request with a known trace ID and look for the matching
+trace in the debug output. If it is absent, check the receiver endpoint and
+protocol, then inspect the processors for filtering or sampling. If it
+appears in debug output but the backend query has no result, check the
+backend exporter's logs and destination settings, then check the backend
+query's time window and scope. The debug output verifies the trace reached
+that exporter in the Collector.[^otel-collector-debug]
+
 ## Related links
 
 - [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)
@@ -66,3 +88,6 @@ Choose Pixie/eBPF when supported low-level visibility answers a specific debuggi
 - [Pixie](../kubernetes/observability/pixie-architecture-and-queries.md)
 - [Back to parent index](index.md)
 - [Back to root index](../../README.md)
+
+[^otel-collector-config]: [OpenTelemetry Collector configuration](https://opentelemetry.io/docs/collector/configuration/)
+[^otel-collector-debug]: [OpenTelemetry Collector troubleshooting](https://opentelemetry.io/docs/collector/troubleshooting/)
