@@ -126,7 +126,8 @@
       "source_ids": [
         "sentence-transformers-retrieve-rerank",
         "elastic-synonym-graph",
-        "elastic-analyze"
+        "elastic-analyze",
+        "elastic-match-query"
       ],
       "stale_after": null,
       "status": "draft",

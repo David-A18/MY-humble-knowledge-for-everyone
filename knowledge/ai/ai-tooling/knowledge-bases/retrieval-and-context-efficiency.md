@@ -16,6 +16,9 @@ sources:
   - id: elastic-analyze
     title: Elasticsearch Analyze API
     resource: https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-analyze
+  - id: elastic-match-query
+    title: Elasticsearch match query
+    resource: https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query
 ---
 
 # Retrieval and context efficiency
@@ -109,6 +112,69 @@ equivalent inputs returned `rbac`, `role`, `based`, `access`, and `control`.
 The control input returned `attribute`, `based`, `access`, and `control`.
 The run checked token output only.
 
+### Compare document matches
+
+On a disposable Elasticsearch instance, create an index with one field
+that uses standard analysis. Define a second analyzer for query time so
+both searches use the same indexed documents.[^elastic-match-query][^elastic-synonym-graph]
+
+```http
+PUT /kb-synonym-demo
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "kb_synonyms": {
+          "type": "synonym_graph",
+          "expand": true,
+          "synonyms": ["rbac, role based access control"]
+        }
+      },
+      "analyzer": {
+        "kb_query": {
+          "tokenizer": "standard",
+          "filter": ["lowercase", "kb_synonyms"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "title": {"type": "text", "analyzer": "standard"}
+    }
+  }
+}
+
+PUT /kb-synonym-demo/_doc/rbac?refresh=true
+{"title": "Role based access control"}
+
+PUT /kb-synonym-demo/_doc/abac?refresh=true
+{"title": "Attribute based access control"}
+
+POST /kb-synonym-demo/_search
+{
+  "query": {
+    "match": {
+      "title": {"query": "RBAC", "analyzer": "kb_query", "operator": "and"}
+    }
+  }
+}
+```
+
+Repeat the search with the analyzer and query values below. Check the
+document IDs in `hits.hits`.[^elastic-match-query]
+
+| Analyzer | Query | Expected document IDs |
+| --- | --- | --- |
+| `standard` | `RBAC` | None |
+| `kb_query` | `RBAC` | `rbac` |
+| `kb_query` | `role based access control` | `rbac` |
+| `kb_query` | `attribute based access control` | `abac` |
+
+All four searches returned the listed document IDs on Elasticsearch 9.6.0.
+Use the two-document fixture to check match behavior before evaluating
+ranking on a representative corpus.
+
 Compare retrieval with and without the rule. Include a query for each
 spelling and a control query such as “attribute based access control.”
 Check whether both equivalent queries surface the expected page and the
@@ -200,3 +266,4 @@ A useful target for this repository's example architecture is that the expected 
 
 [^elastic-synonym-graph]: [Elasticsearch synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter).
 [^elastic-analyze]: [Elasticsearch Analyze API](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-analyze).
+[^elastic-match-query]: [Elasticsearch match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query).
