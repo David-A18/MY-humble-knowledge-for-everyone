@@ -14,7 +14,7 @@ sources:
   resource: https://www.sqlite.org/fts5.html
   title: FTS5
 - id: owasp-llm-prompt-injection
-  resource: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+  resource: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM01_PromptInjection.md
   title: OWASP LLM prompt injection
 ---
 
@@ -51,7 +51,7 @@ A changed retriever should preserve expected evidence on the golden set within a
 ## Related links
 
 - [FTS5](https://www.sqlite.org/fts5.html)
-- [OWASP LLM prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)
+- [OWASP LLM prompt injection](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM01_PromptInjection.md)
 - [Evaluation and quality](../../ai/ai-tooling/knowledge-bases/evaluation-and-quality.md)
 - [Security and governance](../../ai/ai-tooling/knowledge-bases/security-and-governance.md)
 - [Freshness](../../ai/ai-tooling/knowledge-bases/provenance-trust-and-freshness.md)
@@ -60,4 +60,4 @@ A changed retriever should preserve expected evidence on the golden set within a
 - [Back to root index](../../../README.md)
 
 [^fts5]: [FTS5](https://www.sqlite.org/fts5.html).
-[^owasp-llm-prompt-injection]: [OWASP LLM prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+[^owasp-llm-prompt-injection]: [OWASP LLM prompt injection](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM01_PromptInjection.md).
