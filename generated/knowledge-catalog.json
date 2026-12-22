@@ -1805,7 +1805,9 @@
       "description": "Collect guidance for running Kubernetes workloads on AWS infrastructure.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/kubernetes-on-aws.md",
-      "source_ids": [],
+      "source_ids": [
+        "kubernetes-debug-service"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

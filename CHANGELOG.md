@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Updated the EKS Service troubleshooting example to inspect Service-specific EndpointSlices.
+
 - Added Flux 2.10 object identity upgrade checks to the GitOps on EKS guide.
 
 - Added CloudFront origin TLS troubleshooting to the CDN and EKS guide.
