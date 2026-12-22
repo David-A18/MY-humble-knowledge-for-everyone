@@ -100,6 +100,7 @@ www.akamai.com
 www.asyncapi.com
 www.conftest.dev
 www.crossplane.io
+www.elastic.co
 www.finops.org
 www.mongodb.com
 www.nist.gov

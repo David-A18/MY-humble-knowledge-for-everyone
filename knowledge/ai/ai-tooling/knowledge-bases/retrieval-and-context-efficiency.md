@@ -10,6 +10,9 @@ sources:
   - id: sentence-transformers-retrieve-rerank
     title: Sentence Transformers retrieve and rerank guide
     resource: https://github.com/huggingface/sentence-transformers/blob/main/examples/sentence_transformer/applications/retrieve_rerank/README.md
+  - id: elastic-synonym-graph
+    title: Elasticsearch synonym graph token filter
+    resource: https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter
 ---
 
 # Retrieval and context efficiency
@@ -64,6 +67,19 @@ page already appears at rank 8 and the model receives only the top 3 results,
 test whether reranking moves it into the supplied context. Compare candidate
 recall, final evidence recall, and retrieval latency on the same reference
 questions.[^sentence-transformers-retrieve-rerank]
+
+### Test a search-time synonym
+
+For an Elasticsearch lexical baseline, use `synonym_graph` in a search
+analyzer when readers use a well-defined abbreviation or a multi-word
+equivalent. For example, test a rule for `rbac, role based access control`
+with the same tokenizer and filters you use for queries.[^elastic-synonym-graph]
+
+Compare retrieval with and without the rule. Include a query for each
+spelling and a control query such as “attribute based access control.”
+Check whether both equivalent queries surface the expected page and the
+control query still surfaces its own relevant evidence. Keep the judged
+questions and retrieval cutoff fixed across both runs.
 
 ## Result shape
 
@@ -147,3 +163,5 @@ A useful target for this repository's example architecture is that the expected 
 - [Back to root index](../../../../README.md)
 
 [^sentence-transformers-retrieve-rerank]: [Sentence Transformers retrieve and rerank guide](https://github.com/huggingface/sentence-transformers/blob/main/examples/sentence_transformer/applications/retrieve_rerank/README.md)
+
+[^elastic-synonym-graph]: [Elasticsearch synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter).
