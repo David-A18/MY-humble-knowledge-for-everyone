@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 328,
+  "concept_count": 329,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -3074,6 +3074,24 @@
         "recovery"
       ],
       "title": "Recover commits from a detached HEAD",
+      "type": "Troubleshooting Guide"
+    },
+    {
+      "audience": "Developers troubleshooting Git submodules",
+      "description": "Diagnose a missing or mismatched submodule checkout and restore the commit recorded in the parent index.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/troubleshooting/recover-pinned-submodule.md",
+      "source_ids": [
+        "git-submodule"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "troubleshooting",
+        "submodules"
+      ],
+      "title": "Restore the commit pinned by a Git submodule",
       "type": "Troubleshooting Guide"
     },
     {
