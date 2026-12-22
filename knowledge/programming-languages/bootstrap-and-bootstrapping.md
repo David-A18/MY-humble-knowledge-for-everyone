@@ -1,11 +1,33 @@
 ---
 type: "Explanation"
 title: "Bootstrap and bootstrapping"
-description: "This article explains the two meanings developers usually intend when they say"
+description: "Distinguish the Bootstrap frontend toolkit from project and infrastructure initialization."
 tags: [programming-languages, bootstrap-and-bootstrapping]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: boot-intro
+    title: Bootstrap 5.3 intro
+    resource: https://getbootstrap.com/docs/5.3/getting-started/introduction/
+  - id: boot-grid
+    title: Bootstrap 5.3 grid
+    resource: https://getbootstrap.com/docs/5.3/layout/grid/
+  - id: boot-buttons
+    title: Bootstrap 5.3 buttons
+    resource: https://getbootstrap.com/docs/5.3/components/buttons/
+  - id: boot-utilities
+    title: Bootstrap 5.3 utilities
+    resource: https://getbootstrap.com/docs/5.3/utilities/api/
+  - id: boot-modal
+    title: Bootstrap 5.3 modal
+    resource: https://getbootstrap.com/docs/5.3/components/modal/
+  - id: boot-download
+    title: Bootstrap 5.3 download
+    resource: https://getbootstrap.com/docs/5.3/getting-started/download/
+  - id: boot-terraform-s3
+    title: Terraform terraform-s3
+    resource: https://developer.hashicorp.com/terraform/language/backend/s3
 ---
 
 # Bootstrap and bootstrapping
@@ -35,7 +57,7 @@ This article explains the two meanings developers usually intend when they say
 | `bootstrap` as a verb | Initialize enough state, files, services, or configuration for something to work. | `npm install` before running a Node app. |
 | Bootstrap CSS class | A predefined class that maps to existing Bootstrap styling. | `.container`, `.row`, `.col-md-6` |
 | Bootstrap JavaScript plugin | Optional browser behavior for interactive components. | Modal, dropdown, tooltip, collapse, carousel. |
-| Bootstrap infrastructure | Foundational resources needed before other automation can manage the system. | Remote Terraform state bucket, lock table, base IAM role. |
+| Bootstrap infrastructure | Foundational resources needed before other automation can manage the system. | An S3 bucket for Terraform state.[^boot-terraform-s3] |
 
 ## Bootstrap as a frontend toolkit
 
@@ -57,6 +79,8 @@ Bootstrap commonly provides:
 Bootstrap does not replace HTML, CSS, or JavaScript. It sits on top of them. You
 still write HTML structure, choose meaningful content, wire application state,
 and decide how the page should behave.
+
+Source references: [^boot-intro][^boot-utilities]
 
 ## What Bootstrap classes mean
 
@@ -85,6 +109,8 @@ Bootstrap classes are usually small declarations of intent:
 | `text-center` | Center inline text. |
 | `visually-hidden` | Keep content available to assistive technology while hiding it visually. |
 
+Source references: [^boot-buttons][^boot-grid][^boot-utilities]
+
 ## Layout example
 
 ```html
@@ -107,6 +133,8 @@ What it does: `container` centers the content, `row` creates the grid row,
 `g-3` adds gutter spacing, `col-12` makes each section full width by default,
 and `col-md-6` changes each section to half width at the medium breakpoint and
 larger.
+
+Source references: [^boot-grid]
 
 ## JavaScript component example
 
@@ -146,6 +174,8 @@ What it does: Bootstrap's JavaScript listens for the `data-bs-toggle` and
 `data-bs-target` attributes, finds the modal with `id="confirmModal"`, and
 opens it when the button is clicked.
 
+Source references: [^boot-modal]
+
 ## How Bootstrap is loaded
 
 There are two common ways to use Bootstrap.
@@ -181,6 +211,8 @@ build tool can import Bootstrap CSS, Sass, and JavaScript from dependencies.
 Use this path when the application already has a bundler such as Vite, Webpack,
 Parcel, or another frontend build pipeline.
 
+Source references: [^boot-intro][^boot-download]
+
 ## Bootstrapping as a startup process
 
 `Bootstrapping` means preparing the minimum useful foundation so the next layer
@@ -207,7 +239,10 @@ In project setup, bootstrapping often includes:
 
 In infrastructure, bootstrapping often includes:
 
-- creating the remote state backend for an IaC tool;
+- creating the remote state backend for an IaC tool. For example, create the
+  S3 bucket before configuring Terraform to store state there. For new S3
+  backend setups, use the opt-in S3 lockfile with `use_lockfile = true`.
+  HashiCorp has deprecated DynamoDB-based locking.[^boot-terraform-s3]
 - creating the first deployment identity or access role;
 - creating base networking or DNS zones;
 - installing a platform controller before it can manage other resources;
@@ -257,6 +292,8 @@ itself continue. In software, that same idea appears at many layers:
 | Custom CSS seems ignored | Bootstrap CSS is loaded after custom CSS or selectors are weaker. | Load custom CSS after Bootstrap and use focused selectors. |
 | App fails during startup | Bootstrapping code cannot load config or connect to a required dependency. | Check environment variables, startup logs, and dependency health first. |
 
+Source references: [^boot-intro][^boot-grid][^boot-modal]
+
 ## Related links
 
 - Official documentation: [Bootstrap getting started](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
@@ -264,3 +301,11 @@ itself continue. In software, that same idea appears at many layers:
 - Official documentation: [Bootstrap download and package managers](https://getbootstrap.com/docs/5.3/getting-started/download/)
 - Back to programming languages index: [README.md](index.md)
 - Back to root index: [../README.md](../../README.md)
+
+[^boot-intro]: [Official intro documentation](https://getbootstrap.com/docs/5.3/getting-started/introduction/).
+[^boot-grid]: [Official grid documentation](https://getbootstrap.com/docs/5.3/layout/grid/).
+[^boot-buttons]: [Official buttons documentation](https://getbootstrap.com/docs/5.3/components/buttons/).
+[^boot-utilities]: [Official utilities documentation](https://getbootstrap.com/docs/5.3/utilities/api/).
+[^boot-modal]: [Official modal documentation](https://getbootstrap.com/docs/5.3/components/modal/).
+[^boot-download]: [Official download documentation](https://getbootstrap.com/docs/5.3/getting-started/download/).
+[^boot-terraform-s3]: [Official terraform-s3 documentation](https://developer.hashicorp.com/terraform/language/backend/s3).
