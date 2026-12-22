@@ -15,4 +15,7 @@ Programming language notes, idioms, tooling, runtime behavior, and practical exa
   Bootstrap as a frontend toolkit and bootstrapping as a general setup or
   startup process.
 
+- [Install locked npm dependencies in CI](npm-ci.md) for clean installs and
+  lockfile troubleshooting.
+
 [Back to root index](../../README.md)
