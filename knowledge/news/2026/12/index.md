@@ -1,5 +1,9 @@
 # December 2026
 
+## Week of 21 December 2026
+
+- [Claude Code adds Opus and Sonnet 5.6](claude-code-opus-sonnet-56.md) - Check model defaults and saved settings.
+
 ## Week of 14 December 2026
 
 - [Kubernetes 1.38 changes kubectl and API compatibility](kubernetes-138-upgrade-checks.md) - Review CI scripts and API consumers before upgrading.
