@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 328,
+  "concept_count": 329,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -3074,6 +3074,25 @@
         "recovery"
       ],
       "title": "Recover commits from a detached HEAD",
+      "type": "Troubleshooting Guide"
+    },
+    {
+      "audience": "Developers troubleshooting sparse Git working trees",
+      "description": "Check whether committed files are outside the sparse working tree and restore access by expanding the selected directories.",
+      "maintainer": "unassigned",
+      "path": "knowledge/git/troubleshooting/recover-missing-sparse-checkout-files.md",
+      "source_ids": [
+        "sparse-checkout",
+        "ls-tree"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "git",
+        "troubleshooting",
+        "sparse-checkout"
+      ],
+      "title": "Recover missing files in a Git sparse checkout",
       "type": "Troubleshooting Guide"
     },
     {

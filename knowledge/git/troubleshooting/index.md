@@ -15,10 +15,11 @@ section currently prioritizes safe undo and recovery.
 | [Diagnose a rejected Git push](diagnose-rejected-push.md) | Compare branch histories and interpret push rejections. |
 | [Resolve a Git merge conflict](resolve-merge-conflict.md) | Inspect conflict versions, stage a resolution, or abort the merge. |
 | [Reuse a Git conflict resolution with rerere](reuse-git-conflict-resolutions.md) | Record and review a resolution for recurring conflicts. |
+| [Recover missing files in a Git sparse checkout](recover-missing-sparse-checkout-files.md) | Check whether sparse rules exclude a committed path. |
 
 ## Expected future content
 
-- Add sparse-checkout and submodule recovery guidance when there is enough
+- Add submodule recovery guidance when there is enough
   evidence for a focused guide.
 
 [Back to Git index](../index.md) | [Back to root index](../../../README.md)
