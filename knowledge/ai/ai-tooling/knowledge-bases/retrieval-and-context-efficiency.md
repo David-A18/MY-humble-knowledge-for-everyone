@@ -10,6 +10,15 @@ sources:
   - id: sentence-transformers-retrieve-rerank
     title: Sentence Transformers retrieve and rerank guide
     resource: https://github.com/huggingface/sentence-transformers/blob/main/examples/sentence_transformer/applications/retrieve_rerank/README.md
+  - id: elastic-synonym-graph
+    title: Elasticsearch synonym graph token filter
+    resource: https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter
+  - id: elastic-analyze
+    title: Elasticsearch Analyze API
+    resource: https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-analyze
+  - id: elastic-match-query
+    title: Elasticsearch match query
+    resource: https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query
 ---
 
 # Retrieval and context efficiency
@@ -64,6 +73,113 @@ page already appears at rank 8 and the model receives only the top 3 results,
 test whether reranking moves it into the supplied context. Compare candidate
 recall, final evidence recall, and retrieval latency on the same reference
 questions.[^sentence-transformers-retrieve-rerank]
+
+### Test a search-time synonym
+
+For an Elasticsearch lexical baseline, use `synonym_graph` in a search
+analyzer when readers use a well-defined abbreviation or a multi-word
+equivalent. For example, test a rule for `rbac, role based access control`
+with the same tokenizer and filters you use for queries.[^elastic-synonym-graph]
+
+First, check how the analyzer expands the abbreviation. Send this request
+to a test Elasticsearch instance. It uses an inline analyzer and leaves
+index settings untouched.[^elastic-analyze][^elastic-synonym-graph]
+
+```http
+POST /_analyze
+{
+  "tokenizer": "standard",
+  "filter": [
+    "lowercase",
+    {
+      "type": "synonym_graph",
+      "expand": true,
+      "synonyms": ["rbac, role based access control"]
+    }
+  ],
+  "text": "RBAC"
+}
+```
+
+Expect the result to contain `rbac` and the terms `role`, `based`, `access`,
+and `control`. Repeat with `role based access control` and look for the
+`rbac` token to verify expansion in the other direction. Then repeat with
+`attribute based access control` and check that no `rbac` token appears. This checks analysis. Document relevance
+still needs the retrieval comparison below.[^elastic-analyze][^elastic-synonym-graph]
+
+I ran the request against an isolated Elasticsearch 9.6.0 instance. Both
+equivalent inputs returned `rbac`, `role`, `based`, `access`, and `control`.
+The control input returned `attribute`, `based`, `access`, and `control`.
+The run checked token output only.
+
+### Compare document matches
+
+On a disposable Elasticsearch instance, create an index with one field
+that uses standard analysis. Define a second analyzer for query time so
+both searches use the same indexed documents.[^elastic-match-query][^elastic-synonym-graph]
+
+```http
+PUT /kb-synonym-demo
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "kb_synonyms": {
+          "type": "synonym_graph",
+          "expand": true,
+          "synonyms": ["rbac, role based access control"]
+        }
+      },
+      "analyzer": {
+        "kb_query": {
+          "tokenizer": "standard",
+          "filter": ["lowercase", "kb_synonyms"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "title": {"type": "text", "analyzer": "standard"}
+    }
+  }
+}
+
+PUT /kb-synonym-demo/_doc/rbac?refresh=true
+{"title": "Role based access control"}
+
+PUT /kb-synonym-demo/_doc/abac?refresh=true
+{"title": "Attribute based access control"}
+
+POST /kb-synonym-demo/_search
+{
+  "query": {
+    "match": {
+      "title": {"query": "RBAC", "analyzer": "kb_query", "operator": "and"}
+    }
+  }
+}
+```
+
+Repeat the search with the analyzer and query values below. Check the
+document IDs in `hits.hits`.[^elastic-match-query]
+
+| Analyzer | Query | Expected document IDs |
+| --- | --- | --- |
+| `standard` | `RBAC` | None |
+| `kb_query` | `RBAC` | `rbac` |
+| `kb_query` | `role based access control` | `rbac` |
+| `kb_query` | `attribute based access control` | `abac` |
+
+All four searches returned the listed document IDs on Elasticsearch 9.6.0.
+Use the two-document fixture to check match behavior before evaluating
+ranking on a representative corpus.
+
+Compare retrieval with and without the rule. Include a query for each
+spelling and a control query such as “attribute based access control.”
+Check whether both equivalent queries surface the expected page and the
+control query still surfaces its own relevant evidence. Keep the judged
+questions and retrieval cutoff fixed across both runs.
 
 ## Result shape
 
@@ -147,3 +263,7 @@ A useful target for this repository's example architecture is that the expected 
 - [Back to root index](../../../../README.md)
 
 [^sentence-transformers-retrieve-rerank]: [Sentence Transformers retrieve and rerank guide](https://github.com/huggingface/sentence-transformers/blob/main/examples/sentence_transformer/applications/retrieve_rerank/README.md)
+
+[^elastic-synonym-graph]: [Elasticsearch synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter).
+[^elastic-analyze]: [Elasticsearch Analyze API](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-analyze).
+[^elastic-match-query]: [Elasticsearch match query](https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query).

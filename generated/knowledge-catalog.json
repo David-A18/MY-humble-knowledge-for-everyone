@@ -124,7 +124,10 @@
       "maintainer": "unassigned",
       "path": "knowledge/ai/ai-tooling/knowledge-bases/retrieval-and-context-efficiency.md",
       "source_ids": [
-        "sentence-transformers-retrieve-rerank"
+        "sentence-transformers-retrieve-rerank",
+        "elastic-synonym-graph",
+        "elastic-analyze",
+        "elastic-match-query"
       ],
       "stale_after": null,
       "status": "draft",

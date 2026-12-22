@@ -8,7 +8,7 @@ audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
 sources:
   - id: owasp-genai
-    resource: https://genai.owasp.org/llm-top-10/
+    resource: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10
     title: OWASP Top 10 for LLM and GenAI Apps
   - id: nist-profile
     resource: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
@@ -127,8 +127,7 @@ Knowledge-base architecture supports governance through:
 
 - [RAG implementation series and executable baseline](../../../llm/rag/index.md)
 
-- Official guidance: [OWASP GenAI Security Project](https://genai.owasp.org/)
-- Official guidance: [OWASP Top 10 for LLM and GenAI Apps 2025](https://genai.owasp.org/llm-top-10/)
+- Official guidance: [OWASP GenAI LLM Top 10](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10)
 - Official guidance: [NIST AI RMF 1.0](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10)
 - Official guidance: [NIST Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
 - [Reference architecture](reference-architecture.md)
@@ -137,5 +136,5 @@ Knowledge-base architecture supports governance through:
 - [Back to AI tooling](../index.md)
 - [Back to root index](../../../../README.md)
 
-[^owasp-genai]: [OWASP Top 10 for LLM and GenAI Apps](https://genai.owasp.org/llm-top-10/)
+[^owasp-genai]: [OWASP Top 10 for LLM and GenAI Apps](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10)
 [^nist-profile]: [NIST Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
