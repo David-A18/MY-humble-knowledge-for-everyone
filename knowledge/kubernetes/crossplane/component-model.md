@@ -6,6 +6,40 @@ tags: [kubernetes, crossplane, component-model]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: cp-provider
+    title: Crossplane 2.5 providers
+    resource: https://docs.crossplane.io/v2.5/packages/providers/
+  - id: cp-configuration
+    title: Crossplane 2.5 configurations
+    resource: https://docs.crossplane.io/v2.5/packages/configurations/
+  - id: cp-function
+    title: Crossplane 2.5 functions
+    resource: https://docs.crossplane.io/v2.5/packages/functions/
+  - id: cp-mrd
+    title: Crossplane 2.5 managed resource definitions
+    resource: https://docs.crossplane.io/v2.5/managed-resources/managed-resource-definitions/
+  - id: cp-activation
+    title: Crossplane 2.5 managed resource activation policies
+    resource: https://docs.crossplane.io/v2.5/managed-resources/managed-resource-activation-policies/
+  - id: cp-managed
+    title: Crossplane 2.5 managed resources
+    resource: https://docs.crossplane.io/v2.5/managed-resources/managed-resources/
+  - id: cp-xrd
+    title: Crossplane 2.5 composite resource definitions
+    resource: https://docs.crossplane.io/v2.5/composition/composite-resource-definitions/
+  - id: cp-xr
+    title: Crossplane 2.5 composite resources
+    resource: https://docs.crossplane.io/v2.5/composition/composite-resources/
+  - id: cp-composition
+    title: Crossplane 2.5 compositions
+    resource: https://docs.crossplane.io/v2.5/composition/compositions/
+  - id: cp-environment
+    title: Crossplane 2.5 environment configs
+    resource: https://docs.crossplane.io/v2.5/composition/environment-configs/
+  - id: cp-operation
+    title: Crossplane 2.5 operation
+    resource: https://docs.crossplane.io/v2.5/operations/operation/
 ---
 
 # Crossplane component model
@@ -51,6 +85,8 @@ Kubernetes API server
 AWS, Azure, Google Cloud, GitHub, Kubernetes, or another external API
 ```
 
+Source references: [^cp-provider][^cp-managed][^cp-xrd][^cp-composition]
+
 ## Component map
 
 | Component | Kubernetes object | Main job |
@@ -78,6 +114,8 @@ AWS, Azure, Google Cloud, GitHub, Kubernetes, or another external API
 | Cron operation | `CronOperation` | Creates Operations on a schedule. |
 | Watch operation | `WatchOperation` | Creates Operations when selected Kubernetes resources change. |
 
+Source references: [^cp-provider][^cp-configuration][^cp-function][^cp-mrd][^cp-activation][^cp-managed][^cp-xrd][^cp-xr][^cp-composition][^cp-environment][^cp-operation]
+
 ## Crossplane core
 
 Crossplane core is installed into Kubernetes, usually with Helm. It does not directly know how to create every AWS, Azure, or Google Cloud resource. Instead, it manages packages, watches composite resources, runs composition pipelines, and coordinates Crossplane-specific APIs.
@@ -88,6 +126,8 @@ Professional teams treat Crossplane core like a privileged platform service:
 - Back up the management cluster.
 - Monitor core controller logs, package health, function health, and reconciliation metrics.
 - Upgrade in lower environments before production.
+
+Source references: [^cp-provider][^cp-configuration][^cp-function][^cp-composition]
 
 ## Managed-resource layer
 
@@ -172,6 +212,8 @@ spec:
 ```
 
 What it does: records that an EC2 instance uses a subnet, which helps protect the subnet while the instance exists.
+
+Source references: [^cp-provider][^cp-mrd][^cp-activation][^cp-managed]
 
 ## Platform API layer
 
@@ -290,6 +332,8 @@ Crossplane creates CompositionRevisions when a Composition changes. XRs can foll
 
 Use manual revision policies for production APIs where a Composition change may resize, replace, or delete infrastructure.
 
+Source references: [^cp-xrd][^cp-xr][^cp-composition]
+
 ## Functions and environments
 
 ### Composition Functions
@@ -315,6 +359,8 @@ data:
 ```
 
 What it does: defines reusable composition environment data. Each XR gets its own merged in-memory environment; it cannot read another XR's environment.
+
+Source references: [^cp-function][^cp-composition][^cp-environment]
 
 ## Operations
 
@@ -344,6 +390,8 @@ What it does: runs one function pipeline for an operational validation task.
 > [!NOTE]
 > Operations, CronOperations, and WatchOperations are Crossplane v2 alpha features. Use them deliberately and verify the current feature status before production adoption.
 
+Source references: [^cp-operation]
+
 ## How the pieces interact
 
 1. A platform team installs Crossplane core.
@@ -360,6 +408,8 @@ What it does: runs one function pipeline for an operational validation task.
 12. Managed-resource status, connection details, conditions, and events flow back into Kubernetes.
 13. Composition patches or functions can expose selected provider outputs on XR status.
 14. GitOps, policy, monitoring, and operators observe the whole system through Kubernetes APIs.
+
+Source references: [^cp-provider][^cp-managed][^cp-xrd][^cp-xr][^cp-composition][^cp-function]
 
 ## Inspection commands
 
@@ -385,6 +435,26 @@ kubectl get watchoperations.ops.crossplane.io -A
 ```
 
 What it does: lists the installed packages, package revisions, platform API definitions, composition runtime objects, managed-resource APIs, managed resources, dependency guards, and operation resources.
+
+Source references: [^cp-provider][^cp-mrd][^cp-activation][^cp-managed][^cp-xr][^cp-composition][^cp-operation]
+
+### Separate provider health from resource reconciliation
+
+Start with the Provider and its active revision. If the Provider reports
+`HEALTHY=False`, describe the active revision and check its conditions and
+events for package or dependency errors.[^cp-provider]
+
+```bash
+kubectl get providers
+kubectl get providerrevisions
+```
+
+Even when the Provider is healthy, inspect the affected managed resource
+with `kubectl describe` in the resource's namespace. Read its `Ready` and
+`Synced` conditions, their reasons, and the events. For example,
+`Synced=False` with `ReconcileError` means the provider encountered an error
+while reconciling that resource. Use the condition message to narrow down
+what failed.[^cp-managed]
 
 ## Related pages
 
@@ -412,3 +482,15 @@ Packages and provider runtime details have their own page:
 - [Crossplane Operations](https://docs.crossplane.io/latest/operations/operation/)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^cp-provider]: [Crossplane 2.5 providers](https://docs.crossplane.io/v2.5/packages/providers/).
+[^cp-configuration]: [Crossplane 2.5 configurations](https://docs.crossplane.io/v2.5/packages/configurations/).
+[^cp-function]: [Crossplane 2.5 functions](https://docs.crossplane.io/v2.5/packages/functions/).
+[^cp-mrd]: [Crossplane 2.5 managed resource definitions](https://docs.crossplane.io/v2.5/managed-resources/managed-resource-definitions/).
+[^cp-activation]: [Crossplane 2.5 managed resource activation policies](https://docs.crossplane.io/v2.5/managed-resources/managed-resource-activation-policies/).
+[^cp-managed]: [Crossplane 2.5 managed resources](https://docs.crossplane.io/v2.5/managed-resources/managed-resources/).
+[^cp-xrd]: [Crossplane 2.5 composite resource definitions](https://docs.crossplane.io/v2.5/composition/composite-resource-definitions/).
+[^cp-xr]: [Crossplane 2.5 composite resources](https://docs.crossplane.io/v2.5/composition/composite-resources/).
+[^cp-composition]: [Crossplane 2.5 compositions](https://docs.crossplane.io/v2.5/composition/compositions/).
+[^cp-environment]: [Crossplane 2.5 environment configs](https://docs.crossplane.io/v2.5/composition/environment-configs/).
+[^cp-operation]: [Crossplane 2.5 operation](https://docs.crossplane.io/v2.5/operations/operation/).

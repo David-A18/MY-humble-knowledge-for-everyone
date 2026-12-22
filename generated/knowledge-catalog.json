@@ -4318,7 +4318,19 @@
       "description": "Use this page to understand every Crossplane-specific component that appears in a professional control plane: XRDs, XRs, Compositions, Functions, Configuration packages, providers, managed resources, activation policies, operations, environment data, usages, and package runtime controls.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/crossplane/component-model.md",
-      "source_ids": [],
+      "source_ids": [
+        "cp-provider",
+        "cp-configuration",
+        "cp-function",
+        "cp-mrd",
+        "cp-activation",
+        "cp-managed",
+        "cp-xrd",
+        "cp-xr",
+        "cp-composition",
+        "cp-environment",
+        "cp-operation"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
