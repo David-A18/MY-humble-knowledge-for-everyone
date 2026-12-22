@@ -5291,7 +5291,17 @@
       "description": "Use this page to choose how Velero should store backup artifacts and protect Kubernetes persistent volume data.",
       "maintainer": "unassigned",
       "path": "knowledge/migrations/velero/storage-and-volume-backups.md",
-      "source_ids": [],
+      "source_ids": [
+        "velero-locations",
+        "velero-bsl",
+        "velero-vsl",
+        "velero-csi",
+        "velero-mover",
+        "velero-fsb",
+        "velero-filtering",
+        "velero-snapshots",
+        "velero-aws"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
