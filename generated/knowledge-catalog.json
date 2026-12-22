@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 328,
+  "concept_count": 329,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5693,6 +5693,27 @@
         "ai-tools"
       ],
       "title": "MCP Ruby SDK 1.14 adds beta Tasks support",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Skills 1.12.2 lets projects restore locked skills as copies for an individual install.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/vercel-skills-copy-lockfile-restores.md",
+      "published": "2026-12-22",
+      "source_ids": [
+        "skills-copy-release",
+        "skills-copy-docs",
+        "skills-copy-change"
+      ],
+      "stale_after": "2027-03-22",
+      "status": "draft",
+      "tags": [
+        "news",
+        "agent-skills",
+        "ai-tools"
+      ],
+      "title": "Vercel Skills adds copy mode for lockfile restores",
       "type": "News Brief"
     },
     {
