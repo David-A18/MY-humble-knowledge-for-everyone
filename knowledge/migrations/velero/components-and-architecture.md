@@ -6,6 +6,34 @@ tags: [migrations, velero, components-and-architecture]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: velero-flow
+    title: How Velero works
+    resource: https://velero.io/docs/v1.18/how-velero-works/
+  - id: velero-api
+    title: Velero API types
+    resource: https://velero.io/docs/v1.18/api-types/
+  - id: velero-backup
+    title: Velero backup reference
+    resource: https://velero.io/docs/v1.18/backup-reference/
+  - id: velero-restore
+    title: Velero restore reference
+    resource: https://velero.io/docs/v1.18/restore-reference/
+  - id: velero-fsb
+    title: Velero File System Backup
+    resource: https://velero.io/docs/v1.18/file-system-backup/
+  - id: velero-mover
+    title: Velero CSI snapshot data movement
+    resource: https://velero.io/docs/v1.18/csi-snapshot-data-movement/
+  - id: velero-bsl
+    title: Velero BackupStorageLocation API
+    resource: https://velero.io/docs/v1.18/api-types/backupstoragelocation/
+  - id: velero-migration
+    title: Velero cluster migration
+    resource: https://velero.io/docs/v1.18/migration-case/
+  - id: velero-csi
+    title: Velero CSI support
+    resource: https://velero.io/docs/v1.18/csi/
 ---
 
 # Velero components and architecture
@@ -37,14 +65,18 @@ flowchart LR
   api --> crds["Velero custom resources"]
   crds --> server["Velero server controllers"]
   server --> k8s["Kubernetes resources"]
-  server --> plugins["Provider and CSI plugins"]
+  server --> plugins["Provider plugins"]
+  server --> csi["Built-in CSI integration"]
+  csi --> csisnapshots["CSI snapshots"]
   server --> objectstore["Object storage"]
-  plugins --> snapshots["Provider or CSI snapshots"]
+  plugins --> snapshots["Provider snapshots"]
   server --> nodeagent["node-agent"]
   nodeagent --> repo["BackupRepository in object storage"]
 ```
 
 What it shows: operators express intent through Velero CRDs, and controllers turn that intent into backup archives, restore operations, snapshots, or file/data movement.
+
+Source references: [^velero-flow][^velero-api][^velero-csi]
 
 ## Component map
 
@@ -59,6 +91,8 @@ What it shows: operators express intent through Velero CRDs, and controllers tur
 | Node-agent | Kubernetes DaemonSet | Hosts file-system backup and data movement controllers on cluster nodes. |
 | Data mover pods | Kubernetes workload pods | Move volume data between snapshots, PVCs, and backup repositories. |
 
+Source references: [^velero-flow][^velero-api][^velero-fsb][^velero-mover]
+
 ## Controller responsibilities
 
 | Controller path | Watches | Does |
@@ -70,6 +104,8 @@ What it shows: operators express intent through Velero CRDs, and controllers tur
 | Backup storage sync | `BackupStorageLocation` and object storage | Recreates missing completed `Backup` CRs from backup files in object storage and removes stale completed CRs whose archive is gone. |
 | Backup repository | `BackupRepository` | Manages Kopia repositories used by File System Backup and data movement. |
 | Node-agent volume work | `PodVolumeBackup`, `PodVolumeRestore`, `DataUpload`, `DataDownload` | Performs file-system backup, restore, and built-in data movement on nodes. |
+
+Source references: [^velero-flow][^velero-api][^velero-fsb][^velero-mover]
 
 ## Important custom resources
 
@@ -106,6 +142,8 @@ What it does: reads the Kubernetes objects Velero controllers reconcile and show
 | `velero.io/restore-name` | Restored resources and volume-operation objects | Connects a resource or helper object back to the restore that created it. |
 | `velero.io/gc-failure` | `Backup` | Indicates backup garbage collection could not delete one or more artifacts. |
 
+Source references: [^velero-api][^velero-restore][^velero-fsb][^velero-mover]
+
 ## Backup workflow
 
 When you create a backup, the CLI creates a `Backup` object. The Velero server validates it, queries the Kubernetes API for selected resources, writes a backup archive to the configured `BackupStorageLocation`, and optionally triggers persistent volume protection.
@@ -139,6 +177,8 @@ velero backup logs <backup-name>
 
 What it does: shows included resources, skipped resources, warnings, errors, hook output, and volume backup activity.
 
+Source references: [^velero-flow][^velero-backup][^velero-fsb][^velero-mover]
+
 ## Restore workflow
 
 When you create a restore, the CLI creates a `Restore` object. The restore controller verifies the source backup, downloads backup content from object storage, filters and sorts resources, recreates Kubernetes objects, and restores persistent volume data according to the backup method used.
@@ -165,6 +205,8 @@ What it does: shows the resources restored, warnings, errors, and log output nee
 > [!WARNING]
 > A restore can recreate or modify objects in live namespaces. Restore into a temporary namespace first when you are validating behavior or recovering a subset of data.
 
+Source references: [^velero-restore][^velero-fsb][^velero-mover]
+
 ## Scheduled backup workflow
 
 A `Schedule` is a reusable backup template plus a cron expression. Velero creates timestamped backups from the schedule. Scheduled backups follow the same controller path as manual backups after the `Backup` object exists.
@@ -177,6 +219,8 @@ velero schedule create app-prod-daily \
 ```
 
 What it does: creates a daily backup template for `app-prod`; each created backup expires after seven days unless retention tooling removes it sooner.
+
+Source references: [^velero-flow][^velero-api]
 
 ## Storage location architecture
 
@@ -200,6 +244,25 @@ When a destination cluster starts with access to an existing `BackupStorageLocat
 
 If a completed backup custom resource exists in Kubernetes but the object storage archive is missing, Velero may remove the stale completed backup object during sync. Failed and partially failed backup objects require operator review instead of being treated as trusted restore points.
 
+Source references: [^velero-flow][^velero-bsl][^velero-fsb][^velero-mover]
+
+### Verify a shared location on the restore cluster
+
+On the destination cluster, configure the shared bucket and prefix as a
+`ReadOnly` backup storage location to protect the source backups from
+accidental deletion by the destination Velero instance.[^velero-bsl][^velero-migration]
+
+```bash
+velero backup-location get
+velero backup describe app-prod-20261222 --details
+```
+
+Check that the intended location reports `Available`, its access mode is
+`ReadOnly`, and the backup you intend to use has synced. If the backup is absent,
+compare the configured bucket and prefix with the source and check the location's
+validation and sync status. For a volume restore, also establish access to the
+source snapshots or repository data used by the backup.[^velero-bsl][^velero-migration]
+
 ## Backup expiration and retention
 
 Each backup can have a TTL. When the TTL expires, Velero garbage collection attempts to remove the backup custom resource, backup files from object storage, related restores, and provider snapshots it owns.
@@ -216,6 +279,8 @@ What it does: creates a backup that Velero should garbage-collect after 24 hours
 > [!IMPORTANT]
 > Align Velero TTL with object storage lifecycle rules, snapshot retention, legal hold, and recovery objectives. If object storage lifecycle deletes data before Velero TTL, the Kubernetes backup object may exist but the restore data may be gone.
 
+Source references: [^velero-flow][^velero-backup]
+
 ## Related links
 
 - [How Velero works](https://velero.io/docs/v1.18/how-velero-works/)
@@ -226,3 +291,13 @@ What it does: creates a backup that Velero should garbage-collect after 24 hours
 - [Back to Velero index](index.md)
 - [Back to migrations index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^velero-flow]: [How Velero works](https://velero.io/docs/v1.18/how-velero-works/).
+[^velero-api]: [Velero API types](https://velero.io/docs/v1.18/api-types/).
+[^velero-backup]: [Velero backup reference](https://velero.io/docs/v1.18/backup-reference/).
+[^velero-restore]: [Velero restore reference](https://velero.io/docs/v1.18/restore-reference/).
+[^velero-fsb]: [Velero File System Backup](https://velero.io/docs/v1.18/file-system-backup/).
+[^velero-mover]: [Velero CSI snapshot data movement](https://velero.io/docs/v1.18/csi-snapshot-data-movement/).
+[^velero-bsl]: [Velero BackupStorageLocation API](https://velero.io/docs/v1.18/api-types/backupstoragelocation/).
+[^velero-migration]: [Velero cluster migration](https://velero.io/docs/v1.18/migration-case/).
+[^velero-csi]: [Velero CSI support](https://velero.io/docs/v1.18/csi/).

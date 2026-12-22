@@ -5211,7 +5211,17 @@
       "description": "Use this page to understand Velero's server, CLI, custom resources, controllers, plugins, and data movement components.",
       "maintainer": "unassigned",
       "path": "knowledge/migrations/velero/components-and-architecture.md",
-      "source_ids": [],
+      "source_ids": [
+        "velero-flow",
+        "velero-api",
+        "velero-backup",
+        "velero-restore",
+        "velero-fsb",
+        "velero-mover",
+        "velero-bsl",
+        "velero-migration",
+        "velero-csi"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
