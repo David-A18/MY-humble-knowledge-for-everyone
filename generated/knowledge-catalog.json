@@ -1867,7 +1867,10 @@
       "description": "Describe the monitoring, logging, tracing, and alerting capabilities needed for cloud and Kubernetes operations.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/observability-stack.md",
-      "source_ids": [],
+      "source_ids": [
+        "otel-collector-config",
+        "otel-collector-debug"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
