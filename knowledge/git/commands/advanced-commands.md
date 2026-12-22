@@ -170,6 +170,11 @@ can update your local tracking ref, but the explicit lease still uses the
 commit you recorded. If the lease fails, inspect the new remote commits
 before deciding whether to retry.[^git-push]
 
+In a disposable test with Git 2.55.0 on Windows, the push succeeded when
+the remote matched the recorded commit. After a second clone pushed a
+different commit and the first clone fetched it, the old lease was
+rejected and the second clone's commit remained on the remote.
+
 ## Debug and search history
 
 | Task | Command | When to use it |
