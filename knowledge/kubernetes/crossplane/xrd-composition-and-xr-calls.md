@@ -6,6 +6,28 @@ tags: [kubernetes, crossplane, xrd-composition-and-xr-calls]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: xrd
+    title: Crossplane 2.5 XRDs
+    resource: https://docs.crossplane.io/v2.5/composition/composite-resource-definitions/
+  - id: xr
+    title: Crossplane 2.5 composite resources
+    resource: https://docs.crossplane.io/v2.5/composition/composite-resources/
+  - id: composition
+    title: Crossplane 2.5 Compositions
+    resource: https://docs.crossplane.io/v2.5/composition/compositions/
+  - id: patch
+    title: Crossplane 2.5 function patch and transform
+    resource: https://docs.crossplane.io/v2.5/guides/function-patch-and-transform/
+  - id: cli
+    title: Crossplane CLI 2.5 command reference
+    resource: https://docs.crossplane.io/cli/v2.5/command-reference/
+  - id: terraform-modules
+    title: Terraform modules
+    resource: https://developer.hashicorp.com/terraform/language/modules
+  - id: terraform-state
+    title: Terraform state
+    resource: https://developer.hashicorp.com/terraform/language/state
 ---
 
 # Crossplane XRDs, Compositions, and XR calls
@@ -22,6 +44,8 @@ The short answer is:
 - The XR is the closest Crossplane equivalent to a Terraform module call.
 - The XRD defines the user-facing API contract.
 - The Composition implements that API by producing composed resources.
+
+Source references: [^xrd][^xr][^composition][^terraform-modules]
 
 ## Terraform module mental model
 
@@ -53,6 +77,8 @@ Crossplane splits that idea into Kubernetes API pieces:
 
 The important shift is that Terraform runs a command. Crossplane runs controllers.
 
+Source references: [^terraform-modules][^terraform-state][^xrd][^xr][^composition]
+
 ## Core terms
 
 | Term | What it is | Who creates it | Terraform analogy |
@@ -63,6 +89,8 @@ The important shift is that Terraform runs a command. Crossplane runs controller
 | Composition Function | Reusable logic called by a Composition pipeline. | Platform team or package author. | Template, loop, transform, validation, or generation logic. |
 | Composed resource | Resource created for one XR by the Composition. | Crossplane composition engine. | Resource blocks produced by the module. |
 | Managed resource | Provider-specific Kubernetes object representing one external resource. | User directly or Composition indirectly. | A Terraform resource such as `aws_vpc`, but reconciled by a provider controller. |
+
+Source references: [^xrd][^xr][^composition]
 
 ## What "call" means in Crossplane
 
@@ -91,6 +119,8 @@ If someone says "call the Composition," they usually mean one of these:
 - Create an XR that selects the Composition through `compositionSelector`.
 
 The user-facing object is still the XR.
+
+Source references: [^xrd][^xr][^composition]
 
 ## End-to-end flow
 
@@ -123,7 +153,9 @@ The lifecycle is:
 7. The pipeline returns desired composed resources.
 8. Crossplane creates or updates those composed resources in Kubernetes.
 9. Provider controllers reconcile managed resources against external APIs.
-10. Status, conditions, resource references, and connection details flow back to the XR.
+10. Check the XR status and conditions, then inspect referenced resources for provider-specific details.
+
+Source references: [^xrd][^xr][^composition]
 
 ## XRD in detail
 
@@ -213,6 +245,8 @@ What it does: lists XR instances of this API and shows the schema Kubernetes kno
 > [!IMPORTANT]
 > Treat the XRD like a product API contract. Renaming `group`, `kind`, `plural`, or removing fields is a breaking change for every XR and Composition that depends on that API.
 
+Source references: [^xrd]
+
 ## Composition in detail
 
 A Composition is the implementation. It answers:
@@ -284,6 +318,8 @@ What it does: says this Composition can implement XRs whose `apiVersion` is `pla
 
 The Composition does not define the API. It only says, "I know how to implement this API."
 
+Source references: [^composition][^patch]
+
 ## XR in detail
 
 An XR is the actual request. It answers:
@@ -312,6 +348,8 @@ spec:
 What it does: creates one `PlatformNetwork` XR. Crossplane sees the XR, selects a Composition, and reconciles the composed resources for the `payments-network` instance.
 
 This is the Crossplane equivalent of a Terraform module call.
+
+Source references: [^xr]
 
 ## Selecting a Composition
 
@@ -374,6 +412,27 @@ What it does: selects a compatible Composition with matching labels. This is use
 > [!IMPORTANT]
 > `compositionRef` and `compositionSelector` do not make an incompatible Composition valid. The selected Composition must still match the XR through `spec.compositeTypeRef.apiVersion` and `spec.compositeTypeRef.kind`.
 
+Source references: [^xrd][^xr][^composition]
+
+### Check which revision an XR uses
+
+A Composition name identifies the implementation. Its revision identifies a
+specific version of that implementation. The example XRD sets
+`defaultCompositionUpdatePolicy: Manual`, so check the live XR policy and
+revision before assuming an existing instance has adopted a Composition
+change.[^xrd][^xr]
+
+```bash
+kubectl get platformnetwork payments-network -n payments -o yaml
+kubectl get compositionrevision
+```
+
+Compare `spec.crossplane.compositionRef.name` and
+`spec.crossplane.compositionRevisionRef.name` on the XR with the available
+revisions. To adopt a specific revision under the manual policy, review its
+changes and update the XR's `compositionRevisionRef` in the source that manages
+the XR.[^xr]
+
 ## XRD versus Composition
 
 | Question | XRD | Composition |
@@ -388,6 +447,8 @@ What it does: selects a compatible Composition with matching labels. This is use
 | Is it like a Terraform module? | Only the interface part. | Only the implementation part. |
 
 The pair `XRD + Composition` is closer to a reusable Terraform module than either object alone.
+
+Source references: [^xrd][^composition]
 
 ## Naming example from definition to call
 
@@ -424,10 +485,12 @@ And these inspection commands:
 kubectl get platformnetworks -n payments
 kubectl describe platformnetwork payments-network -n payments
 kubectl get composite -n payments
-crossplane beta trace platformnetwork.platform.example.org/payments-network -n payments
+crossplane resource trace platformnetwork.platform.example.org/payments-network -n payments
 ```
 
 What it does: shows the custom resource type, one concrete XR instance, the generic composite view, and the full Crossplane resource tree.
+
+Source references: [^xrd][^xr][^cli]
 
 ## Practical memory hook
 
@@ -463,3 +526,11 @@ Design advice and troubleshooting have their own page:
 - [Terraform modules](https://developer.hashicorp.com/terraform/language/modules)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^xrd]: [Crossplane 2.5 XRDs](https://docs.crossplane.io/v2.5/composition/composite-resource-definitions/).
+[^xr]: [Crossplane 2.5 composite resources](https://docs.crossplane.io/v2.5/composition/composite-resources/).
+[^composition]: [Crossplane 2.5 Compositions](https://docs.crossplane.io/v2.5/composition/compositions/).
+[^patch]: [Crossplane 2.5 function patch and transform](https://docs.crossplane.io/v2.5/guides/function-patch-and-transform/).
+[^cli]: [Crossplane CLI 2.5 command reference](https://docs.crossplane.io/cli/v2.5/command-reference/).
+[^terraform-modules]: [Terraform modules](https://developer.hashicorp.com/terraform/language/modules).
+[^terraform-state]: [Terraform state](https://developer.hashicorp.com/terraform/language/state).

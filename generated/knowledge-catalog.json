@@ -4547,7 +4547,15 @@
       "description": "Use this page to understand the Crossplane platform API model from first principles: what an XRD is, what a Composition is, what an XR is, and what the Crossplane equivalent of a Terraform module call is.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/crossplane/xrd-composition-and-xr-calls.md",
-      "source_ids": [],
+      "source_ids": [
+        "xrd",
+        "xr",
+        "composition",
+        "patch",
+        "cli",
+        "terraform-modules",
+        "terraform-state"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
