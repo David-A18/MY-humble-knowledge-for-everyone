@@ -6,6 +6,25 @@ tags: [kubernetes, eksctl-commands]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: eksctl-overview
+    title: What is eksctl?
+    resource: https://docs.aws.amazon.com/eks/latest/eksctl/what-is-eksctl.html
+  - id: eksctl-clusters
+    title: Creating and managing clusters
+    resource: https://docs.aws.amazon.com/eks/latest/eksctl/creating-and-managing-clusters.html
+  - id: eksctl-nodes
+    title: Work with node groups
+    resource: https://docs.aws.amazon.com/eks/latest/eksctl/general-nodegroups.html
+  - id: eksctl-addons
+    title: EKS add-ons
+    resource: https://docs.aws.amazon.com/eks/latest/eksctl/addons.html
+  - id: eksctl-upgrade
+    title: eksctl cluster upgrades
+    resource: https://docs.aws.amazon.com/eks/latest/eksctl/cluster-upgrade.html
+  - id: eksctl-describe
+    title: AWS CLI describe-cluster
+    resource: https://docs.aws.amazon.com/cli/latest/reference/eks/describe-cluster.html
 ---
 
 # eksctl commands for Amazon EKS
@@ -30,6 +49,8 @@ Collect `eksctl` commands that are specific to Amazon EKS operations and differe
 
 > [!IMPORTANT]
 > `eksctl` can create, update, and delete AWS infrastructure. Always confirm AWS account, Region, cluster name, and config file before running mutating commands.
+
+Source references: [^eksctl-overview]
 
 ## Daily discovery
 
@@ -63,6 +84,8 @@ What it does: writes kubeconfig for the EKS cluster, then checks the active Kube
 
 > [!TIP]
 > `aws eks update-kubeconfig` and `eksctl utils write-kubeconfig` both prepare kubeconfig. Use whichever is standard in your team, then verify the active context before running `kubectl`.
+
+Source references: [^eksctl-clusters][^eksctl-overview]
 
 ## Cluster lifecycle
 
@@ -106,6 +129,8 @@ What it does: deletes the cluster and waits for the CloudFormation-backed teardo
 
 > [!WARNING]
 > Cluster deletion removes infrastructure and can interrupt every workload on the cluster. Use `--wait` so deletion failures are surfaced, and check external dependencies such as load balancers, PVCs, and PodDisruptionBudgets.
+
+Source references: [^eksctl-clusters][^eksctl-upgrade]
 
 ## Node groups
 
@@ -157,6 +182,8 @@ What it does: drains eligible pods and removes the selected node group.
 > [!WARNING]
 > Node group deletion removes compute capacity. Confirm replacement capacity exists before deleting production node groups.
 
+Source references: [^eksctl-nodes]
+
 ## EKS add-ons
 
 | Task | Command | When to use it |
@@ -201,23 +228,44 @@ What it does: removes the selected EKS add-on and IAM roles associated with it w
 > [!WARNING]
 > Deleting storage, networking, or DNS add-ons can break workloads. Confirm impact before removing add-ons.
 
+Source references: [^eksctl-addons]
+
 ## Upgrade workflow
 
-Use `eksctl` for the AWS/EKS side of the upgrade and `kubectl` for workload validation.
+Before previewing a control-plane upgrade, check the exact cluster and
+Kubernetes version. The AWS CLI query below returns the ARN, version, and
+status without changing the cluster.[^eksctl-describe]
 
 ```bash
-eksctl upgrade cluster --name production-platform --region eu-west-1
-eksctl upgrade cluster --name production-platform --region eu-west-1 --approve
-eksctl get nodegroup --cluster production-platform --region eu-west-1
-eksctl update addon --cluster production-platform --name vpc-cni --version latest
-kubectl get nodes
-kubectl get pods -A --field-selector=status.phase!=Running
+aws eks describe-cluster --name production-platform --region eu-west-1 \
+  --query 'cluster.{ARN:arn,Version:version,Status:status}' --output table
 ```
 
-What it does: previews and applies the control plane upgrade, reviews node groups, updates an add-on, and validates cluster health with `kubectl`.
+Check that the ARN identifies the intended account and Region and that the
+cluster is `ACTIVE`. For a change that has a specific approved target, set
+`--version` to that same target on both the preview and the approved command.
+This keeps a retry aimed at the same target. EKS control-plane upgrades can
+advance only one Kubernetes minor version at a time.[^eksctl-describe][^eksctl-upgrade]
+
+Replace `<target-minor>` with the reviewed Kubernetes version before
+previewing the upgrade.[^eksctl-upgrade]
+
+```bash
+eksctl upgrade cluster --name production-platform --region eu-west-1 --version '<target-minor>'
+```
 
 > [!IMPORTANT]
-> EKS control plane upgrades are one minor version at a time. Review AWS upgrade guidance and test add-on, node group, and workload compatibility before production upgrades.
+> Review the preview and test add-on, node group, and workload compatibility
+> before applying the production upgrade.[^eksctl-upgrade][^eksctl-nodes][^eksctl-addons]
+
+When the change is approved, run the same command with `--approve` and
+the same version. After the control plane upgrade, verify the reported
+cluster version with the preflight query. Review node groups and add-on
+versions against the target version before scheduling their updates.
+Confirm the Kubernetes context before checking workloads with
+`kubectl`.[^eksctl-upgrade][^eksctl-describe][^eksctl-nodes][^eksctl-addons]
+
+Source references: [^eksctl-upgrade][^eksctl-nodes][^eksctl-addons]
 
 ## Related pages
 
@@ -250,3 +298,10 @@ Access, workload permissions, and compute and network options have their own pag
 - [Back to Kubernetes commands](index.md)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^eksctl-overview]: [What is eksctl?](https://docs.aws.amazon.com/eks/latest/eksctl/what-is-eksctl.html).
+[^eksctl-clusters]: [Creating and managing clusters](https://docs.aws.amazon.com/eks/latest/eksctl/creating-and-managing-clusters.html).
+[^eksctl-nodes]: [Work with node groups](https://docs.aws.amazon.com/eks/latest/eksctl/general-nodegroups.html).
+[^eksctl-addons]: [EKS add-ons](https://docs.aws.amazon.com/eks/latest/eksctl/addons.html).
+[^eksctl-upgrade]: [eksctl cluster upgrades](https://docs.aws.amazon.com/eks/latest/eksctl/cluster-upgrade.html).
+[^eksctl-describe]: [AWS CLI describe-cluster](https://docs.aws.amazon.com/cli/latest/reference/eks/describe-cluster.html).
