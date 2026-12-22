@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added per-query retrieval regression diagnostics to the AI knowledge-base evaluation guide.
+
 - Added a synthetic trace troubleshooting check to the observability stack guide.
 
 - Updated the EKS Service troubleshooting example to inspect Service-specific EndpointSlices.
