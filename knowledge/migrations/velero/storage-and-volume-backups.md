@@ -6,6 +6,34 @@ tags: [migrations, velero, storage-and-volume-backups]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: velero-locations
+    title: Velero storage locations
+    resource: https://velero.io/docs/v1.18/locations/
+  - id: velero-bsl
+    title: Velero BackupStorageLocation API
+    resource: https://velero.io/docs/v1.18/api-types/backupstoragelocation/
+  - id: velero-vsl
+    title: Velero VolumeSnapshotLocation API
+    resource: https://velero.io/docs/v1.18/api-types/volumesnapshotlocation/
+  - id: velero-csi
+    title: Velero CSI support
+    resource: https://velero.io/docs/v1.18/csi/
+  - id: velero-mover
+    title: Velero CSI snapshot data movement
+    resource: https://velero.io/docs/v1.18/csi-snapshot-data-movement/
+  - id: velero-fsb
+    title: Velero File System Backup
+    resource: https://velero.io/docs/v1.18/file-system-backup/
+  - id: velero-filtering
+    title: Velero resource filtering
+    resource: https://velero.io/docs/v1.18/resource-filtering/
+  - id: velero-snapshots
+    title: Kubernetes volume snapshots
+    resource: https://kubernetes.io/docs/concepts/storage/volume-snapshots/
+  - id: velero-aws
+    title: Velero AWS plugin
+    resource: https://github.com/vmware-tanzu/velero-plugin-for-aws
 ---
 
 # Velero storage and volume backups
@@ -40,6 +68,8 @@ Velero requires object storage for backup metadata, Kubernetes resource archives
 > [!IMPORTANT]
 > S3-compatible does not mean fully AWS S3 compatible. Validate upload, download, restore, lifecycle, encryption, retention, and repository maintenance before using a provider for production backups.
 
+Source references: [^velero-locations][^velero-bsl]
+
 ## BackupStorageLocation example
 
 ```yaml
@@ -63,6 +93,8 @@ What it does: tells Velero where to write backup metadata, Kubernetes resource a
 > [!WARNING]
 > Do not reuse one writable bucket prefix across unrelated clusters unless the ownership and retention model is intentional. Shared prefixes can make backup discovery, deletion, and disaster recovery confusing.
 
+Source references: [^velero-bsl][^velero-aws]
+
 ## Volume backup methods
 
 | Method | How it works | Best fit | Trade-off |
@@ -71,6 +103,8 @@ What it does: tells Velero where to write backup metadata, Kubernetes resource a
 | CSI snapshots | Velero creates Kubernetes `VolumeSnapshot` resources through CSI snapshot APIs. | CSI-backed PVCs with a supported snapshot controller and driver. | Requires compatible CSI driver names and snapshot classes. |
 | CSI snapshot data movement | Velero snapshots a CSI volume, then moves snapshot data into object storage. | More portable volume backups where snapshot data should leave the storage backend. | Requires node-agent and extra PVC/pod resources. |
 | File System Backup | Node-agent reads mounted pod volumes and stores file data using Kopia. | Volumes without snapshot support, EFS/NFS-style storage, or cross-provider moves. | More portable but may be less point-in-time consistent and more resource intensive. |
+
+Source references: [^velero-locations][^velero-csi][^velero-mover][^velero-fsb]
 
 ## Decision flow
 
@@ -86,6 +120,8 @@ What it does: tells Velero where to write backup metadata, Kubernetes resource a
 > [!IMPORTANT]
 > Choose a volume backup method per workload, not per cluster. A cluster may safely use snapshots for one application, File System Backup for another, and database-native replication for a third.
 
+Source references: [^velero-csi][^velero-mover][^velero-fsb]
+
 ## AWS S3 and EBS behavior
 
 The Velero AWS plugin provides two important integrations:
@@ -98,6 +134,8 @@ For modern EKS clusters, CSI snapshot workflows also require:
 - An EBS CSI driver with snapshot support.
 - The CSI snapshot controller and snapshot CRDs.
 - A `VolumeSnapshotClass` that matches the EBS CSI driver.
+
+Source references: [^velero-locations][^velero-aws]
 
 ## VolumeSnapshotLocation example
 
@@ -114,6 +152,8 @@ spec:
 ```
 
 What it does: tells Velero where provider-native snapshots should be created for providers that use `VolumeSnapshotLocation`.
+
+Source references: [^velero-vsl][^velero-aws]
 
 ## CSI snapshot requirements
 
@@ -150,6 +190,8 @@ deletionPolicy: Delete
 
 What it does: creates a Kubernetes snapshot class Velero can select for EBS CSI-backed PVCs. The driver must match the source PVC's CSI driver.
 
+Source references: [^velero-csi][^velero-snapshots]
+
 ## CSI snapshot data movement
 
 CSI snapshot data movement is useful when the CSI snapshot API can create a point-in-time source, but the data must be copied into Velero backup storage instead of staying only in the storage backend.
@@ -157,23 +199,34 @@ CSI snapshot data movement is useful when the CSI snapshot API can create a poin
 The object flow is:
 
 1. Velero starts a backup for PVCs that use a compatible CSI driver.
-2. The CSI plugin creates snapshot objects.
+2. Velero’s built-in CSI integration creates snapshot objects.[^velero-csi]
 3. Velero creates `DataUpload` objects for volume data that should move to backup storage.
 4. Node-agent and data mover pods copy data into a backup repository.
 5. During restore, Velero creates `DataDownload` objects and data mover pods copy data back into restored volumes.
 
-### Inspect data movement
+### Verify a specific backup or restore
+
+Replace the example names with the Velero backup and restore names. Use the
+backup label for uploads and the restore label for downloads so objects
+from other runs cannot be mistaken for evidence of the current run.[^velero-mover]
 
 ```bash
-kubectl get datauploads,datadownloads -n velero
-kubectl describe dataupload <name> -n velero
-kubectl describe datadownload <name> -n velero
+velero backup describe app-prod-backup --details
+kubectl -n velero get datauploads -l velero.io/backup-name=app-prod-backup -o yaml
+kubectl -n velero get datadownloads -l velero.io/restore-name=app-prod-restore -o yaml
 ```
 
-What it does: shows upload and download lifecycle, node placement, data mover progress, and failure details.
+For each volume expected to use the data mover, check for a corresponding
+operation and confirm its phase is `Completed`. Review failures and
+cancellations before proceeding. An empty list can also indicate another
+backup method. For File System Backup, check `PodVolumeBackup` objects
+with the same backup label. Verify the recovered files in a test restore
+before treating the backup as usable.[^velero-mover][^velero-fsb]
 
 > [!NOTE]
 > Data movement improves portability but consumes extra object storage, node CPU, network bandwidth, temporary pods, and PVC staging resources. Test throughput before relying on it for large cutover windows.
+
+Source references: [^velero-mover]
 
 ## File System Backup with Kopia
 
@@ -229,6 +282,8 @@ kubectl describe backuprepository <repository-name> -n velero
 
 What it does: shows Kopia repository readiness for namespaces that use File System Backup or data movement.
 
+Source references: [^velero-fsb]
+
 ## Resource policies for volume decisions
 
 Resource policies let one backup choose different volume actions by condition. Use them when a namespace mixes snapshot-friendly CSI volumes, NFS volumes, and volumes that should be skipped.
@@ -269,6 +324,8 @@ velero backup create app-prod-policy-backup \
 
 What it does: stores the policy in the Velero namespace and references it from a backup.
 
+Source references: [^velero-filtering]
+
 ## Decision guide
 
 | Situation | Prefer |
@@ -278,6 +335,8 @@ What it does: stores the policy in the Velero namespace and references it from a
 | Cross-provider or cross-region volume migration | File System Backup or CSI snapshot data movement. |
 | Stateless workloads only | Kubernetes object backup may be enough. |
 | Database with strict recovery needs | Database-native backup plus Velero for manifests and surrounding resources. |
+
+Source references: [^velero-locations][^velero-csi][^velero-mover][^velero-fsb]
 
 ## Related links
 
@@ -290,3 +349,13 @@ What it does: stores the policy in the Velero namespace and references it from a
 - [Back to Velero index](index.md)
 - [Back to migrations index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^velero-locations]: [Velero storage locations](https://velero.io/docs/v1.18/locations/).
+[^velero-bsl]: [Velero BackupStorageLocation API](https://velero.io/docs/v1.18/api-types/backupstoragelocation/).
+[^velero-vsl]: [Velero VolumeSnapshotLocation API](https://velero.io/docs/v1.18/api-types/volumesnapshotlocation/).
+[^velero-csi]: [Velero CSI support](https://velero.io/docs/v1.18/csi/).
+[^velero-mover]: [Velero CSI snapshot data movement](https://velero.io/docs/v1.18/csi-snapshot-data-movement/).
+[^velero-fsb]: [Velero File System Backup](https://velero.io/docs/v1.18/file-system-backup/).
+[^velero-filtering]: [Velero resource filtering](https://velero.io/docs/v1.18/resource-filtering/).
+[^velero-snapshots]: [Kubernetes volume snapshots](https://kubernetes.io/docs/concepts/storage/volume-snapshots/).
+[^velero-aws]: [Velero AWS plugin](https://github.com/vmware-tanzu/velero-plugin-for-aws).
