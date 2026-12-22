@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 328,
+  "concept_count": 329,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5752,6 +5752,24 @@
       ],
       "title": "Bootstrap and bootstrapping",
       "type": "Explanation"
+    },
+    {
+      "audience": "Developers maintaining Node.js build pipelines",
+      "description": "Use npm ci and diagnose lockfile or configuration mismatches.",
+      "maintainer": "unassigned",
+      "path": "knowledge/programming-languages/npm-ci.md",
+      "source_ids": [
+        "npm-ci"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "npm",
+        "javascript",
+        "ci"
+      ],
+      "title": "Install locked npm dependencies in CI",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",

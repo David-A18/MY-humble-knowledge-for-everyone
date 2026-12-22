@@ -33,6 +33,7 @@ docs.crossplane.io
 docs.fluentbit.io
 docs.github.com
 docs.kernel.org
+docs.npmjs.com
 docs.ollama.com
 docs.px.dev
 docs.python.org
