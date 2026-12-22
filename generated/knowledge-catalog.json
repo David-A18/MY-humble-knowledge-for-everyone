@@ -5307,7 +5307,15 @@
       "description": "Use this page to diagnose Velero backup, restore, storage, snapshot, node-agent, and data movement issues.",
       "maintainer": "unassigned",
       "path": "knowledge/migrations/velero/troubleshooting-and-operations.md",
-      "source_ids": [],
+      "source_ids": [
+        "velero-troubleshooting",
+        "velero-locations",
+        "velero-csi",
+        "velero-mover",
+        "velero-fsb",
+        "velero-restore",
+        "kubectl-get"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
