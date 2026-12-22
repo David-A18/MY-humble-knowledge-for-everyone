@@ -4970,6 +4970,7 @@
         "deployments",
         "deployment-api",
         "rollout-status",
+        "kubectl-jsonpath",
         "pod-lifecycle",
         "probes"
       ],

@@ -21,6 +21,9 @@ sources:
 - id: rollout-status
   title: kubectl rollout status reference
   resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
+- id: kubectl-jsonpath
+  title: kubectl JSONPath support
+  resource: https://kubernetes.io/docs/reference/kubectl/jsonpath/
 - id: pod-lifecycle
   title: Pod lifecycle and readiness gates
   resource: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
@@ -56,6 +59,24 @@ What it does: checks observed rollout progress, controller conditions, retained 
 | Ready but not yet available | `minReadySeconds`, readiness stability, and desired replica counts. |
 
 Read the Deployment's actual strategy. `maxSurge` can require temporary extra capacity; `maxUnavailable` constrains availability during an update. Quota can reject the extra Pod before scheduling begins. A paused Deployment requires a deliberate resume decision. Do not simply increase the progress deadline to hide persistent failures.
+
+### Check whether the controller has observed the current generation
+
+Read the desired generation and the controller's observed generation from
+the same API response. Substitute your Deployment and namespace names.
+This Bash example prints the two values on a single line.[^deployment-api][^kubectl-jsonpath]
+
+```bash
+kubectl get deployment api -n app \
+  -o jsonpath='{.metadata.generation}{" "}{.status.observedGeneration}{"\n"}'
+```
+
+If the observed value is blank or lower than the desired generation,
+the status has yet to reflect that generation. Recheck the Deployment
+before attributing any existing conditions to the new spec. Equal
+values mean the controller has observed the generation. Continue
+checking updated and available replicas and rollout status to verify
+that the update completed.[^deployment-api][^rollout-status]
 
 ## Diagnose a running Pod that stays unready
 
@@ -135,3 +156,5 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 [^rollout-status]: [kubectl rollout status reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/)
 [^pod-lifecycle]: [Pod lifecycle and readiness gates](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
 [^probes]: [Liveness, readiness, and startup probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
+
+[^kubectl-jsonpath]: [kubectl JSONPath support](https://kubernetes.io/docs/reference/kubectl/jsonpath/).
