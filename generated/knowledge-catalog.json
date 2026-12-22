@@ -1687,7 +1687,9 @@
       "description": "Follow one change from a pull request to running infrastructure and a verified application, and know how to roll back at each layer.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/end-to-end-deployment.md",
-      "source_ids": [],
+      "source_ids": [
+        "kubectl-rollout-status"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
