@@ -104,6 +104,11 @@ and `control`. Repeat with `role based access control` and look for the
 `attribute based access control` and check that no `rbac` token appears. This checks analysis. Document relevance
 still needs the retrieval comparison below.[^elastic-analyze][^elastic-synonym-graph]
 
+I ran the request against an isolated Elasticsearch 9.6.0 instance. Both
+equivalent inputs returned `rbac`, `role`, `based`, `access`, and `control`.
+The control input returned `attribute`, `based`, `access`, and `control`.
+The run checked token output only.
+
 Compare retrieval with and without the rule. Include a query for each
 spelling and a control query such as “attribute based access control.”
 Check whether both equivalent queries surface the expected page and the
