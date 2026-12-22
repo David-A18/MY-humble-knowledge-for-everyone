@@ -4140,7 +4140,14 @@
       "description": "Collect eksctl commands that are specific to Amazon EKS operations and different from normal kubectl work.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/commands/eksctl-commands.md",
-      "source_ids": [],
+      "source_ids": [
+        "eksctl-overview",
+        "eksctl-clusters",
+        "eksctl-nodes",
+        "eksctl-addons",
+        "eksctl-upgrade",
+        "eksctl-describe"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
