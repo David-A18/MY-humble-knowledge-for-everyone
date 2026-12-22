@@ -28,6 +28,9 @@ sources:
   - id: git-history
     title: git-history reference
     resource: https://git-scm.com/docs/git-history
+  - id: git-bundle
+    title: Git bundle reference
+    resource: https://git-scm.com/docs/git-bundle
   - id: git-range-diff
     title: Git range-diff reference
     resource: https://git-scm.com/docs/git-range-diff
@@ -158,6 +161,28 @@ In a disposable repository, the topic commit received a new ID after a
 rebase. The example matched the old and new patches with `=` and omitted
 the unrelated upstream commit.
 
+### Rehearse restoring a branch from a bundle
+
+Create a self-contained bundle of `main`, then clone it into a new
+directory. Compare the two printed commit IDs.[^git-bundle]
+
+```bash
+git bundle create main.bundle main
+git clone --branch main main.bundle ../bundle-restore
+git rev-parse main
+git -C ../bundle-restore rev-parse HEAD
+```
+
+A bundle created from a range such as `backup-base..main` requires the
+receiver to already have the prerequisite history. Run
+`git bundle verify /path/to/incremental.bundle` from the receiver's
+repository. A bundle preserves committed history for its included refs.
+Plan separately for working-tree edits, local settings, and hooks.[^git-bundle]
+
+In a disposable rehearsal, the clone restored the expected branch tip.
+Verification rejected the incremental bundle in an empty repository and
+accepted it in the restored clone.
+
 ## Ancillary commands
 
 Source references: [^git]
@@ -272,3 +297,4 @@ Plumbing and internal commands that most people never type have their own page:
 [^git-history]: [git-history reference](https://git-scm.com/docs/git-history).
 [^git-survey]: [git-survey reference](https://git-scm.com/docs/git-survey).
 [^git-range-diff]: [Git range-diff reference](https://git-scm.com/docs/git-range-diff).
+[^git-bundle]: [Git bundle reference](https://git-scm.com/docs/git-bundle).

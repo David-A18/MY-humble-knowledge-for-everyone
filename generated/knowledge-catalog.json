@@ -2721,6 +2721,7 @@
         "scalar",
         "git-backfill",
         "git-history",
+        "git-bundle",
         "git-range-diff",
         "git-survey"
       ],
