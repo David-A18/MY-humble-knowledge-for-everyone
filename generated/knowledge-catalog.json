@@ -5313,7 +5313,8 @@
         "velero-csi",
         "velero-mover",
         "velero-fsb",
-        "velero-restore"
+        "velero-restore",
+        "kubectl-get"
       ],
       "stale_after": null,
       "status": "draft",

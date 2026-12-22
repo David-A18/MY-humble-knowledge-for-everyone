@@ -25,6 +25,9 @@ sources:
   - id: velero-restore
     title: Velero 1.18 restore reference
     resource: https://velero.io/docs/v1.18/restore-reference/
+  - id: kubectl-get
+    title: Kubernetes kubectl get reference
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/
 ---
 
 # Velero troubleshooting and operations
@@ -281,6 +284,24 @@ kubectl exec -n <namespace> <pod-name> -- ls -la /data
 
 What it does: checks restored resources, PVC binding, and whether expected files exist inside a restored workload.
 
+### Check restore labels on expected objects
+
+On the destination cluster, inspect named resources expected from the
+restore. Substitute your namespace, Deployment, and PVC names. Compare
+the `velero.io/backup-name` and `velero.io/restore-name` labels with the
+backup and restore you intended to use.[^velero-restore][^kubectl-get]
+
+```bash
+kubectl -n app-restore get deployment/api pvc/api-data --show-labels
+```
+
+If an expected object lacks the labels or shows a different restore,
+check the specific object's entry in the restore details and logs.
+An existing resource may have been skipped under the default policy.
+With the update policy, Velero can also label a resource that already
+matches the backup. Verify file contents or application behavior
+separately before accepting the restore.[^velero-restore]
+
 ## Operational habits
 
 - Run scheduled restore tests into isolated namespaces.
@@ -308,3 +329,4 @@ What it does: checks restored resources, PVC binding, and whether expected files
 [^velero-mover]: [Velero 1.18 csi snapshot data movement](https://velero.io/docs/v1.18/csi-snapshot-data-movement/).
 [^velero-fsb]: [Velero 1.18 file system backup](https://velero.io/docs/v1.18/file-system-backup/).
 [^velero-restore]: [Velero 1.18 restore reference](https://velero.io/docs/v1.18/restore-reference/).
+[^kubectl-get]: [Kubernetes kubectl get reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_get/).
