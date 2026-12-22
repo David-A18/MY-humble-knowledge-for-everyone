@@ -1749,7 +1749,9 @@
       "description": "Use this guide to operate EKS workloads with GitOps controllers such as Argo CD or Flux.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/gitops-on-eks.md",
-      "source_ids": [],
+      "source_ids": [
+        "flux-210-object-identity"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

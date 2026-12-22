@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added Flux 2.10 object identity upgrade checks to the GitOps on EKS guide.
+
 - Added CloudFront origin TLS troubleshooting to the CDN and EKS guide.
 
 - Expanded Vault authentication/delivery/lease guidance and SOPS/Sealed Secrets recovery boundaries; added a local 21-check encryption lab with Windows evidence and Linux/Windows CI jobs.
