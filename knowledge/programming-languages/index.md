@@ -15,4 +15,6 @@ Programming language notes, idioms, tooling, runtime behavior, and practical exa
   Bootstrap as a frontend toolkit and bootstrapping as a general setup or
   startup process.
 
+- [Verify which Python environment a project uses](python-virtual-environments.md).
+
 [Back to root index](../../README.md)

@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 328,
+  "concept_count": 329,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5752,6 +5752,25 @@
       ],
       "title": "Bootstrap and bootstrapping",
       "type": "Explanation"
+    },
+    {
+      "audience": "Developers setting up Python projects",
+      "description": "Create a virtual environment and use its interpreter for package management and diagnostics.",
+      "maintainer": "unassigned",
+      "path": "knowledge/programming-languages/python-virtual-environments.md",
+      "source_ids": [
+        "python-venv",
+        "ubuntu-venv"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "python",
+        "virtual-environments",
+        "troubleshooting"
+      ],
+      "title": "Verify which Python environment a project uses",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
