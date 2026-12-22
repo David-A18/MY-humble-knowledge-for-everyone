@@ -28,6 +28,9 @@ sources:
   - id: git-history
     title: git-history reference
     resource: https://git-scm.com/docs/git-history
+  - id: git-range-diff
+    title: Git range-diff reference
+    resource: https://git-scm.com/docs/git-range-diff
   - id: git-survey
     title: git-survey reference
     resource: https://git-scm.com/docs/git-survey
@@ -137,11 +140,23 @@ What it does: these are the normal day-to-day commands for checking state, stagi
 
 ```bash
 git rebase origin/main
-git range-diff origin/main..v1 origin/main..v2
+git range-diff before-base..before-topic after-base..after-topic
 git revert abc1234
 ```
 
 What it does: these commands reshape or compare history. Prefer `git revert` for shared mistakes, and only rebase commits that are safe to rewrite.
+
+### Compare a rebased series against its original base
+
+In the range-diff example, substitute the old base and old topic tip on
+the left, and the new base and new topic tip on the right. Using each
+series' own base keeps unrelated upstream commits out of the comparison.
+Review matched patches for changes and inspect any unmatched commits.
+The output is intended for human review.[^git-range-diff]
+
+In a disposable repository, the topic commit received a new ID after a
+rebase. The example matched the old and new patches with `=` and omitted
+the unrelated upstream commit.
 
 ## Ancillary commands
 
@@ -256,3 +271,4 @@ Plumbing and internal commands that most people never type have their own page:
 [^git-backfill]: [git-backfill reference](https://git-scm.com/docs/git-backfill).
 [^git-history]: [git-history reference](https://git-scm.com/docs/git-history).
 [^git-survey]: [git-survey reference](https://git-scm.com/docs/git-survey).
+[^git-range-diff]: [Git range-diff reference](https://git-scm.com/docs/git-range-diff).

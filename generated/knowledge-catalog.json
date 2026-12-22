@@ -2721,6 +2721,7 @@
         "scalar",
         "git-backfill",
         "git-history",
+        "git-range-diff",
         "git-survey"
       ],
       "stale_after": null,
