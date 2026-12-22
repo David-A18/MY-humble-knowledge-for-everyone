@@ -42,6 +42,15 @@ with an error.[^npm-ci]
 | Installation works locally with special flags | Match tree-shaping options such as `legacy-peer-deps` or `install-links` in CI. npm recommends keeping required project settings in the committed project `.npmrc`. [^npm-ci] |
 | Build tools are missing after a successful install | Check whether `NODE_ENV=production` or `omit=dev` omitted development dependencies. A build job that needs them can use `npm ci --include=dev`. [^npm-ci] |
 
+## Verification
+
+With Node.js 24.24.0 and npm 11.6.2 on Windows, a disposable fixture used
+local packages with lifecycle scripts disabled. The clean install replaced
+a stale file in `node_modules`, installed the development dependency, and
+preserved the manifest and lockfile byte for byte. Adding a second local
+dependency to the manifest without updating the lockfile caused npm to
+reject the install. The fixture covered local dependency resolution.
+
 ## Related links
 
 - [Bootstrap and bootstrapping](bootstrap-and-bootstrapping.md)
