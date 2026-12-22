@@ -1,5 +1,6 @@
 """Exercise discovery-only summaries and draft navigation with synthetic releases."""
 
+import json
 import os
 from pathlib import Path
 import runpy
@@ -12,7 +13,9 @@ import yaml
 
 
 def main():
-    collector = runpy.run_path(str(Path(__file__).with_name("draft-tech-news.py")))["main"]
+    scripts = Path(__file__).resolve().parent
+    collector = runpy.run_path(str(scripts / "draft-tech-news.py"))["main"]
+    catalog = runpy.run_path(str(scripts / "build-knowledge-catalog.py"))
     candidate = {
         "repo": "vercel-labs/skills",
         "tag": "v0.0.0-fixture",
@@ -67,6 +70,25 @@ def main():
             assert f"{brief.parent.name}/index.md" in year_index.read_text(encoding="utf-8")
             assert "#upstream-release-briefs" in index.read_text(encoding="utf-8")
             assert summary.read_text(encoding="utf-8").count("Corroborated candidates: 1") == 2
+
+            catalog_path = Path("generated/knowledge-catalog.json")
+            generated = catalog["build_catalog"](Path("knowledge"))
+            [entry] = generated["concepts"]
+            assert entry["path"] == brief.as_posix()
+            assert entry["type"] == "News Brief" and entry["status"] == "draft"
+            assert entry["source_ids"] == ["release", "tagged-commit"]
+            catalog_path.write_text(json.dumps(generated), encoding="utf-8")
+
+            def check_deduplication(_now, _token, known):
+                assert candidate["url"] in known
+                assert candidate["commit"] in known
+                return []
+
+            replacements["collect"] = check_deduplication
+            with patch.dict(os.environ, environment), patch.dict(collector.__globals__, replacements):
+                with patch.object(sys, "argv", ["draft-tech-news.py"]):
+                    collector()
+            assert list(root.glob("*/*/vercel-labs-skills-*.md")) == [brief]
         finally:
             os.chdir(original)
 
