@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 328,
+  "concept_count": 329,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5589,6 +5589,26 @@
         "open-source"
       ],
       "title": "Vercel Skills fixes frozen sync to use locked commits",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Check the active model after upgrading Claude Code or enabling Opus and Sonnet 5.6 for an organization.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/claude-code-opus-sonnet-56.md",
+      "published": "2026-12-21",
+      "source_ids": [
+        "claude-code-release",
+        "claude-code-models"
+      ],
+      "stale_after": "2027-03-21",
+      "status": "draft",
+      "tags": [
+        "news",
+        "claude-code",
+        "ai-tools"
+      ],
+      "title": "Claude Code adds Opus and Sonnet 5.6",
       "type": "News Brief"
     },
     {
