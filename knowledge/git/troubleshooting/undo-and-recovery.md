@@ -268,7 +268,7 @@ Expected result: `git status --short` no longer lists the removed untracked path
 
 - Uncommitted changes discarded by `git restore`, `git reset --hard`, or `git clean` are often unrecoverable from Git. Pro Git explicitly warns that some undo operations can lose work when used incorrectly.[^pro-git-undoing-things]
 - Reflog is local repository history, not a shared remote record. Clone-specific reflogs can differ.
-- Sparse checkout and submodules change restore and reset behavior. The Git restore and reset references include options for sparse checkout and submodule recursion; use a focused guide before applying broad recovery commands in those repositories.[^git-restore][^git-reset]
+- Sparse checkout and submodules change restore and reset behavior. The Git restore and reset references include options for sparse checkout and submodule recursion; use the [sparse checkout guide](recover-missing-sparse-checkout-files.md) when a committed path is missing from the working tree.[^git-restore][^git-reset]
 - During merge, rebase, cherry-pick, or revert conflicts, prefer the operation-specific `--abort`, `--continue`, and conflict-resolution workflow instead of mixing unrelated reset commands.
 
 ## Related links
