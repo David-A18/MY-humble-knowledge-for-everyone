@@ -38,6 +38,7 @@ docs.px.dev
 docs.python.org
 docs.sonarsource.com
 docs.upbound.io
+documentation.ubuntu.com
 ebpf.io
 eur-lex.europa.eu
 external-secrets.io

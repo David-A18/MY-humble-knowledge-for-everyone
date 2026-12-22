@@ -10,6 +10,9 @@ sources:
   - id: python-venv
     title: Python 3.13 venv reference
     resource: https://docs.python.org/3.13/library/venv.html
+  - id: ubuntu-venv
+    title: Ubuntu Python virtual environment prerequisites
+    resource: https://documentation.ubuntu.com/sphinx-stack/latest/how-to/build-and-preview/
 ---
 
 # Verify which Python environment a project uses
@@ -53,11 +56,24 @@ environment and reinstall dependencies from the project's dependency
 files. Installed scripts can contain absolute paths to the original
 environment.[^python-venv]
 
+## Recover from a missing ensurepip module on Ubuntu
+
+If Ubuntu's system Python reports that `ensurepip` is unavailable during
+creation, install `python3-venv` through APT for the distribution's default
+interpreter. For a separately installed Python version, check which
+version-specific package provides venv support. Create a fresh environment
+after installing the prerequisite.[^ubuntu-venv][^python-venv]
+
 ## Verification
 
 A disposable environment created with Python 3.13.17 on Windows printed
 `True` for the prefix comparison. Its explicit interpreter reported pip
 under `.venv\Lib\site-packages`.
+
+On Ubuntu under WSL with Python 3.14.4, the initial creation reported
+missing `ensurepip`. A separate run with `--without-pip` verified the
+executable path and prefix comparison. The APT recovery procedure was
+reviewed against Ubuntu's documentation.
 
 ## Related links
 
@@ -66,3 +82,4 @@ under `.venv\Lib\site-packages`.
 - [Repository home](../../README.md)
 
 [^python-venv]: [Python 3.13 venv reference](https://docs.python.org/3.13/library/venv.html).
+[^ubuntu-venv]: [Ubuntu Python virtual environment prerequisites](https://documentation.ubuntu.com/sphinx-stack/latest/how-to/build-and-preview/).

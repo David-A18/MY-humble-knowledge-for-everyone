@@ -5759,7 +5759,8 @@
       "maintainer": "unassigned",
       "path": "knowledge/programming-languages/python-virtual-environments.md",
       "source_ids": [
-        "python-venv"
+        "python-venv",
+        "ubuntu-venv"
       ],
       "stale_after": null,
       "status": "draft",
