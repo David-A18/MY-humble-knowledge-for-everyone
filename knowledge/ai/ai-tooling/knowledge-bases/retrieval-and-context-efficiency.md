@@ -13,6 +13,9 @@ sources:
   - id: elastic-synonym-graph
     title: Elasticsearch synonym graph token filter
     resource: https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter
+  - id: elastic-analyze
+    title: Elasticsearch Analyze API
+    resource: https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-analyze
 ---
 
 # Retrieval and context efficiency
@@ -74,6 +77,30 @@ For an Elasticsearch lexical baseline, use `synonym_graph` in a search
 analyzer when readers use a well-defined abbreviation or a multi-word
 equivalent. For example, test a rule for `rbac, role based access control`
 with the same tokenizer and filters you use for queries.[^elastic-synonym-graph]
+
+First, check how the analyzer expands the abbreviation. Send this request
+to a test Elasticsearch instance. It uses an inline analyzer and leaves
+index settings untouched.[^elastic-analyze][^elastic-synonym-graph]
+
+```http
+POST /_analyze
+{
+  "tokenizer": "standard",
+  "filter": [
+    "lowercase",
+    {
+      "type": "synonym_graph",
+      "synonyms": ["rbac, role based access control"]
+    }
+  ],
+  "text": "RBAC"
+}
+```
+
+Expect the result to contain `rbac` and the terms `role`, `based`, `access`,
+and `control`. Repeat with `attribute based access control` and check that
+the result contains no `rbac` token. This checks analysis. Document relevance
+still needs the retrieval comparison below.[^elastic-analyze][^elastic-synonym-graph]
 
 Compare retrieval with and without the rule. Include a query for each
 spelling and a control query such as “attribute based access control.”
@@ -165,3 +192,4 @@ A useful target for this repository's example architecture is that the expected 
 [^sentence-transformers-retrieve-rerank]: [Sentence Transformers retrieve and rerank guide](https://github.com/huggingface/sentence-transformers/blob/main/examples/sentence_transformer/applications/retrieve_rerank/README.md)
 
 [^elastic-synonym-graph]: [Elasticsearch synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter).
+[^elastic-analyze]: [Elasticsearch Analyze API](https://www.elastic.co/docs/api/elasticsearch/operation/operation-indices-analyze).

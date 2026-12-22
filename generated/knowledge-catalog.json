@@ -125,7 +125,8 @@
       "path": "knowledge/ai/ai-tooling/knowledge-bases/retrieval-and-context-efficiency.md",
       "source_ids": [
         "sentence-transformers-retrieve-rerank",
-        "elastic-synonym-graph"
+        "elastic-synonym-graph",
+        "elastic-analyze"
       ],
       "stale_after": null,
       "status": "draft",
