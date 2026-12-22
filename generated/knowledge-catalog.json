@@ -2713,7 +2713,16 @@
       "description": "Use this catalog to recognize the Git command surface. Daily users should start with [Daily Git commands](daily-commands.md), [Common Git use cases](common-use-cases.md), and [Solve Git issues](solve-issues.md). This page keeps the complete inventory skimmable by separating command tables from examples.",
       "maintainer": "unassigned",
       "path": "knowledge/git/commands/complete-command-catalog.md",
-      "source_ids": [],
+      "source_ids": [
+        "git",
+        "git-help",
+        "everyday-git",
+        "gitk",
+        "scalar",
+        "git-backfill",
+        "git-history",
+        "git-survey"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

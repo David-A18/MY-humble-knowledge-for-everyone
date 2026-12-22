@@ -6,6 +6,31 @@ tags: [git, complete-command-catalog]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: git
+    title: git reference
+    resource: https://git-scm.com/docs/git
+  - id: git-help
+    title: git-help reference
+    resource: https://git-scm.com/docs/git-help
+  - id: everyday-git
+    title: everyday-git reference
+    resource: https://git-scm.com/docs/giteveryday
+  - id: gitk
+    title: gitk reference
+    resource: https://git-scm.com/docs/gitk
+  - id: scalar
+    title: scalar reference
+    resource: https://git-scm.com/docs/scalar
+  - id: git-backfill
+    title: git-backfill reference
+    resource: https://git-scm.com/docs/git-backfill
+  - id: git-history
+    title: git-history reference
+    resource: https://git-scm.com/docs/git-history
+  - id: git-survey
+    title: git-survey reference
+    resource: https://git-scm.com/docs/git-survey
 ---
 
 # Complete Git command catalog
@@ -15,7 +40,7 @@ maintainer: "unassigned"
 Use this catalog to recognize the Git command surface. Daily users should start with [Daily Git commands](daily-commands.md), [Common Git use cases](common-use-cases.md), and [Solve Git issues](solve-issues.md). This page keeps the complete inventory skimmable by separating command tables from examples.
 
 > [!IMPORTANT]
-> The official Git reference is the source of truth for command behavior. Some commands listed by `git help -a` depend on platform, installed extras, or Git version.
+> The official Git reference is the source of truth for command behavior. Some commands listed by `git help -a` depend on platform, installed extras, or Git version.[^git-help]
 
 ## Contents
 
@@ -30,14 +55,29 @@ Use this catalog to recognize the Git command surface. Daily users should start 
 - [Local external helpers shown by this workstation](plumbing-and-internal-commands.md#local-external-helpers-shown-by-this-workstation)
 - [Related links](#related-links)
 
+## Check command availability
+
+Before using a command from this catalog in automation, check the installed
+version and list the commands it exposes.[^git-help]
+
+```bash
+git --version
+git help -a
+```
+
+Open the matching manual with `git help <command>`. For example, look for
+`backfill` before using it to fetch blobs in a partial clone.[^git-help][^git-backfill]
+
 ## Main porcelain commands
+
+Source references: [^git][^everyday-git]
 
 | Command | Use | Notes |
 | --- | --- | --- |
 | `git add` | Stage file content. | Run again after later edits. |
 | `git am` | Apply mailbox patches as commits. | Common in email patch workflows. |
 | `git archive` | Export files from a commit or tree. | Does not include `.git` metadata. |
-| `git backfill` | Download missing objects in a partial clone. | Newer command; check local Git support. |
+| `git backfill` | Download missing objects in a partial clone. | Check local Git support. [^git-backfill] |
 | `git bisect` | Find the commit that introduced a bug. | Requires reliable good/bad tests. |
 | `git branch` | List, create, rename, or delete branches. | Deleting branches can hide work until reflog recovery. |
 | `git bundle` | Package refs and objects into one file. | Useful for offline transfer or backup. |
@@ -52,10 +92,10 @@ Use this catalog to recognize the Git command surface. Daily users should start 
 | `git fetch` | Download remote refs and objects. | Does not update the current branch. |
 | `git format-patch` | Create patch files from commits. | Review patches before sharing. |
 | `git gc` | Clean and pack repository data. | Avoid aggressive pruning unless you understand reachability. |
-| `git gitk` | Browse history graphically. | GUI availability depends on installation. |
+| `gitk` | Browse history graphically. | GUI availability depends on installation. [^gitk] |
 | `git grep` | Search tracked content. | Safe read-only command. |
 | `git gui` | Portable graphical Git interface. | Availability depends on installation. |
-| `git history` | Experimental history rewrite command. | Experimental; avoid in shared repositories. |
+| `git history` | Experimental history rewrite command. | Check the versioned manual before rewriting shared history. [^git-history] |
 | `git init` | Create or reinitialize a repository. | Does not commit files automatically. |
 | `git log` | Show commit history. | Safe read-only command. |
 | `git maintenance` | Run repository maintenance tasks. | Prefer defaults unless tuning is needed. |
@@ -70,14 +110,14 @@ Use this catalog to recognize the Git command surface. Daily users should start 
 | `git restore` | Restore files or index entries. | Destructive when discarding unstaged edits. |
 | `git revert` | Create a commit that reverses another commit. | Preferred for public history. |
 | `git rm` | Remove paths from index and possibly working tree. | `--cached` keeps the local file. |
-| `git scalar` | Manage large Git repositories. | Check platform and team guidance. |
+| `scalar` | Manage large Git repositories. | Check platform and team guidance. [^scalar] |
 | `git shortlog` | Summarize commit log by author. | Good for release notes. |
 | `git show` | Show commits, tags, trees, or blobs. | Safe read-only command. |
 | `git sparse-checkout` | Limit working tree paths. | Tooling may expect full checkouts. |
 | `git stash` | Save temporary dirty working tree state. | Use messages so stashes are recognizable. |
 | `git status` | Show working tree state. | Make this a first habit. |
 | `git submodule` | Manage nested repositories. | Adds workflow complexity. |
-| `git survey` | Measure repository dimensions of scale. | Experimental; output may change. |
+| `git survey` | Measure repository dimensions of scale. | Experimental output. [^git-survey] |
 | `git switch` | Switch branches. | Clearer than checkout for branch movement. |
 | `git tag` | Create, list, delete, or verify tags. | Push tags intentionally. |
 | `git worktree` | Manage multiple working trees. | Keep each worktree on a different branch. |
@@ -104,6 +144,8 @@ git revert abc1234
 What it does: these commands reshape or compare history. Prefer `git revert` for shared mistakes, and only rebase commits that are safe to rewrite.
 
 ## Ancillary commands
+
+Source references: [^git]
 
 | Command | Use | Notes |
 | --- | --- | --- |
@@ -159,6 +201,8 @@ What it does: helps with conflict resolution, repeated conflicts, repository siz
 
 ## Interacting with other systems
 
+Source references: [^git]
+
 | Command | Use | Notes |
 | --- | --- | --- |
 | `git archimport` | Import GNU Arch history. | Niche migration command. |
@@ -203,3 +247,12 @@ Plumbing and internal commands that most people never type have their own page:
 - [Back to Git commands](index.md)
 - [Back to Git index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^git]: [git reference](https://git-scm.com/docs/git).
+[^git-help]: [git-help reference](https://git-scm.com/docs/git-help).
+[^everyday-git]: [everyday-git reference](https://git-scm.com/docs/giteveryday).
+[^gitk]: [gitk reference](https://git-scm.com/docs/gitk).
+[^scalar]: [scalar reference](https://git-scm.com/docs/scalar).
+[^git-backfill]: [git-backfill reference](https://git-scm.com/docs/git-backfill).
+[^git-history]: [git-history reference](https://git-scm.com/docs/git-history).
+[^git-survey]: [git-survey reference](https://git-scm.com/docs/git-survey).
