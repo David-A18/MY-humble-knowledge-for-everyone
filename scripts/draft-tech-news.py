@@ -207,7 +207,11 @@ def main():
             body = Path(record["path"]).read_text(encoding="utf-8")
             known.update(re.findall(r"https://github\.com/[^\s)]+", body))
     candidates = collect(now, os.environ["GH_TOKEN"], known)
-    print(f"Corroborated candidates: {len(candidates)}")
+    candidate_count = f"Corroborated candidates: {len(candidates)}"
+    print(candidate_count)
+    if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(summary_path).open("a", encoding="utf-8") as summary:
+            summary.write(f"\n{candidate_count}\n")
     if args.discover_only or not candidates:
         for item in candidates:
             print(item["url"], item["commit"])
