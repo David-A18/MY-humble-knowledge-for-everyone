@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added CI exit-status handling to the Terraform refresh-only guidance.
+
 - Added a synthetic trace troubleshooting check to the observability stack guide.
 
 - Updated the EKS Service troubleshooting example to inspect Service-specific EndpointSlices.

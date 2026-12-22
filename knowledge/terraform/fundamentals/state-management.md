@@ -230,8 +230,36 @@ What it does: creates a plan whose goal is to update state and root outputs to
 match remote objects, without proposing normal infrastructure changes.[^terraform-plan]
 
 Expected result: the plan explains the record changes Terraform would make.
-Review it with the same care as a normal plan, because it still changes what
-Terraform records as true.
+Review it with the same care as a normal plan. Applying a refresh-only
+plan changes what Terraform records as true.[^terraform-plan]
+
+### Check for refresh-only changes in CI
+
+Use the initialized workspace and capture the plan's exit status. This
+example works when the CI shell uses Bash with exit-on-error enabled,
+because the plan runs in the condition of an `if` statement.[^terraform-plan]
+
+```bash
+if terraform plan -refresh-only -detailed-exitcode -input=false; then
+  echo "No refresh-only changes."
+else
+  plan_status=$?
+  case "$plan_status" in
+    2) echo "Refresh-only changes found. Review the plan before updating state." ;;
+    *) exit "$plan_status" ;;
+  esac
+fi
+```
+
+Exit status `2` means the plan succeeded and found changes. Terraform uses
+`1` for an error. This example reports detected changes and leaves the
+decision to update state to the reviewer.[^terraform-plan]
+
+In a disposable Terraform 1.17.1 workspace on Windows, the CLI returned
+`0` for an unchanged plan, `2` after a root output changed, and `1`
+for invalid configuration. The state file remained byte-for-byte unchanged
+across the plan runs. This fixture used local state and a built-in
+`terraform_data` resource.
 
 ## Recovery Decision Points
 
