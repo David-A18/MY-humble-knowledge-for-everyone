@@ -50,6 +50,21 @@ the evidence required for a complete answer.[^elastic-ranking-evaluation]
 For the example architecture, track top-3 hits alongside recall@3. Use recall for
 questions that need evidence from multiple sources.
 
+### Diagnose a retrieval score change
+
+Compare baseline and candidate results by question at the same cutoff.
+For each drop, check whether a relevant result disappeared, moved down,
+or was displaced by an unrated result. Elasticsearch's ranking evaluation
+response exposes the returned hits and `unrated_docs` per query. Check
+query failures separately before interpreting an aggregate score.[^elastic-ranking-evaluation]
+
+Suppose the baseline retrieves two rated relevant pages in the top three
+and the candidate retrieves one rated relevant page plus two newly indexed,
+unrated pages. Have a reviewer judge those pages against the question,
+then rerun both configurations with the updated judgments. Record the
+judgment version and how the evaluation handles unrated hits so future
+comparisons use the same rules.[^elastic-ranking-evaluation]
+
 ## Answer evaluation
 
 Evaluate answer generation separately from retrieval. For groundedness, break the answer
