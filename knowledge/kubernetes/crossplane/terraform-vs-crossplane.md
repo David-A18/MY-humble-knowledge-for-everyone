@@ -6,6 +6,31 @@ tags: [kubernetes, crossplane, terraform-vs-crossplane]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: cp-managed
+    title: Crossplane 2.5 managed resources
+    resource: https://docs.crossplane.io/v2.5/managed-resources/managed-resources/
+  - id: cp-xrd
+    title: Crossplane 2.5 composite resource definitions
+    resource: https://docs.crossplane.io/v2.5/composition/composite-resource-definitions/
+  - id: cp-composition
+    title: Crossplane 2.5 compositions
+    resource: https://docs.crossplane.io/v2.5/composition/compositions/
+  - id: cp-cli
+    title: Crossplane CLI 2.5 command reference
+    resource: https://docs.crossplane.io/cli/v2.5/command-reference/
+  - id: tf-plan
+    title: Terraform plan
+    resource: https://developer.hashicorp.com/terraform/cli/commands/plan
+  - id: tf-state
+    title: Terraform state
+    resource: https://developer.hashicorp.com/terraform/language/state
+  - id: tf-modules
+    title: Terraform modules
+    resource: https://developer.hashicorp.com/terraform/language/modules
+  - id: k8s-rbac
+    title: Kubernetes RBAC
+    resource: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
 ---
 
 # Terraform vs Crossplane
@@ -29,6 +54,8 @@ If the main confusion is "what is the Crossplane equivalent of a Terraform modul
 | Do you need broad provider coverage beyond Kubernetes-centered platforms? | Terraform is usually stronger. | Crossplane depends on available provider packages and provider maturity. |
 | Do you need one-off bootstrap or occasional infrastructure changes? | Terraform is usually simpler. | Crossplane adds a management cluster and controller operations. |
 
+Source references: [^tf-plan][^cp-composition]
+
 ## Different jobs
 
 Terraform answers this question:
@@ -40,6 +67,8 @@ Crossplane answers this question:
 > Given these Kubernetes resources, what should controllers continuously do until external systems match the declared state?
 
 That difference matters more than syntax. Terraform configuration is evaluated during an execution. Crossplane resources are stored in the Kubernetes API and watched by controllers.
+
+Source references: [^tf-plan][^tf-state][^cp-xrd][^cp-managed]
 
 ## Workflow comparison
 
@@ -65,6 +94,8 @@ flowchart LR
 ```
 
 Terraform is run-based. Crossplane is controller-based. Terraform stops after the apply. Crossplane keeps reconciling while the objects exist.
+
+Source references: [^tf-plan][^tf-state][^cp-xrd][^cp-composition]
 
 ## What Crossplane brings that Terraform does not solve naturally
 
@@ -112,6 +143,8 @@ What it does: gives a developer a small network API. The developer does not need
 This solves a platform problem Terraform modules do not solve by themselves: the user-facing interface becomes a live API in the cluster, not only a reusable HCL package consumed by a Terraform runner.
 
 ### Self-service with Kubernetes RBAC and namespaces
+
+Use namespace-scoped RoleBindings to grant access to namespaced platform API objects.[^k8s-rbac][^cp-xrd]
 
 Terraform access is usually controlled through repository permissions, CI permissions, HCP Terraform workspaces, state backend permissions, cloud IAM, or wrapper portals.
 
@@ -163,24 +196,36 @@ Crossplane exposes controller-style operational signals:
 ```bash
 kubectl get platformnetworks -n payments
 kubectl describe platformnetwork payments-network -n payments
-crossplane beta trace platformnetwork.platform.example.org/payments-network -n payments
+crossplane resource trace platformnetwork.platform.example.org/payments-network --namespace=payments
 kubectl get events -n payments
 ```
 
 What it does: shows the request, composed resources, readiness, sync state, events, and failure points from the same API surface used for Kubernetes workloads.
 
+The trace example uses Crossplane CLI 2.5.[^cp-cli]
+
 This is valuable for platform operations because the resource tree is live, queryable, and can be integrated with Kubernetes-native monitoring and GitOps tooling.
 
 ### Drift correction as a normal behavior
 
-Terraform can detect drift when a plan refreshes state. That makes drift visible before an approved apply, which is a good governance model.
+Terraform's default plan reads remote objects and proposes changes without
+applying them. Use `terraform plan -refresh-only` to review changes Terraform
+would make to state and outputs to reflect updates outside Terraform.[^tf-plan]
 
 Crossplane can treat drift correction as part of normal reconciliation. For managed resource fields under `spec.forProvider`, Crossplane's model is that declared state should win. For fields that should not be continuously enforced, Crossplane has options such as `initProvider` and `managementPolicies`, depending on provider support.
+
+Before promising automatic correction, check the installed provider's policy
+support and the managed resource's `managementPolicies`. For example, an
+observe-only resource can report external state without updating it. Use
+`initProvider` for supported settings that a service or autoscaler should be
+free to change after creation.[^cp-managed]
 
 This solves a different problem:
 
 - Terraform is good when drift should be reviewed before correction.
 - Crossplane is good when drift should usually be corrected automatically.
+
+Source references: [^cp-managed][^cp-xrd][^cp-composition][^tf-plan]
 
 ## What Terraform still does better
 
@@ -197,6 +242,8 @@ Crossplane does not replace Terraform everywhere.
 | Adoption path | Teams can start with Terraform without making Kubernetes the platform control plane. |
 
 Use Terraform when you want controlled execution. Use Crossplane when you want a platform API that keeps operating.
+
+Source references: [^tf-plan][^tf-modules][^tf-state]
 
 ## XRDs vs Terraform modules
 
@@ -216,6 +263,8 @@ The closest Crossplane equivalent to a Terraform module is not only an XRD. It i
 - Composition defines the implementation.
 - XR is the user call.
 - Managed resources are the concrete AWS resources created by providers.
+
+Source references: [^tf-modules][^tf-state][^cp-xrd][^cp-composition]
 
 ## AWS example: VPC module vs Crossplane API
 
@@ -260,6 +309,8 @@ What it does: creates a live Kubernetes object. Crossplane chooses the Compositi
 
 For the full Crossplane version of this example, read [AWS VPC platform API](aws-vpc-platform-api.md).
 
+Source references: [^tf-modules][^cp-xrd][^cp-composition]
+
 ## Decision guide
 
 Choose Terraform when:
@@ -285,6 +336,8 @@ Use both when:
 - Crossplane runs inside the management cluster and handles standardized developer-facing infrastructure.
 - Ownership boundaries are explicit so both tools never manage the same field of the same external resource.
 
+Source references: [^tf-plan][^cp-managed][^cp-xrd]
+
 ## Common failure mode
 
 Do not put Terraform and Crossplane in charge of the same live AWS resource fields.
@@ -298,11 +351,15 @@ Crossplane manages VPC payments-vpc spec.forProvider.cidrBlock
 
 That creates a control conflict. Terraform may plan one change while Crossplane reconciles another. Pick one owner per resource or per field. During migration, use import and observe-only patterns carefully, then move ownership deliberately.
 
+Source references: [^tf-state][^cp-managed]
+
 ## Practical rule
 
 If the main problem is "how do we provision this infrastructure safely with review," start with Terraform.
 
 If the main problem is "how do we give many teams a stable API that keeps infrastructure healthy after creation," Crossplane brings something Terraform does not provide by itself.
+
+Source references: [^tf-plan][^cp-composition]
 
 ## Related links
 
@@ -320,3 +377,12 @@ If the main problem is "how do we give many teams a stable API that keeps infras
 - [Terraform state](https://developer.hashicorp.com/terraform/language/state)
 - [Back to Kubernetes index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^cp-managed]: [Crossplane 2.5 managed resources](https://docs.crossplane.io/v2.5/managed-resources/managed-resources/).
+[^cp-xrd]: [Crossplane 2.5 composite resource definitions](https://docs.crossplane.io/v2.5/composition/composite-resource-definitions/).
+[^cp-composition]: [Crossplane 2.5 compositions](https://docs.crossplane.io/v2.5/composition/compositions/).
+[^cp-cli]: [Crossplane CLI 2.5 command reference](https://docs.crossplane.io/cli/v2.5/command-reference/).
+[^tf-plan]: [Terraform plan](https://developer.hashicorp.com/terraform/cli/commands/plan).
+[^tf-state]: [Terraform state](https://developer.hashicorp.com/terraform/language/state).
+[^tf-modules]: [Terraform modules](https://developer.hashicorp.com/terraform/language/modules).
+[^k8s-rbac]: [Kubernetes RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/).

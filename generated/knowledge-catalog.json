@@ -4515,7 +4515,16 @@
       "description": "Use this page to decide when Terraform is enough, when Crossplane adds a better operating model, and which problems Crossplane solves that Terraform does not solve naturally.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/crossplane/terraform-vs-crossplane.md",
-      "source_ids": [],
+      "source_ids": [
+        "cp-managed",
+        "cp-xrd",
+        "cp-composition",
+        "cp-cli",
+        "tf-plan",
+        "tf-state",
+        "tf-modules",
+        "k8s-rbac"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
