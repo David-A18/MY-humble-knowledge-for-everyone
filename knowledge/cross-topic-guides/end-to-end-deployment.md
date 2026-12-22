@@ -6,6 +6,10 @@ tags: [cross-topic-guides, end-to-end-deployment, ci-cd]
 status: draft
 audience: Engineering learners and practitioners
 maintainer: unassigned
+sources:
+  - id: kubectl-rollout-status
+    title: Kubernetes kubectl rollout status reference
+    resource: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
 ---
 
 # End-to-end deployment
@@ -45,6 +49,24 @@ parallel after merge, but the application is deployed only after both are ready.
 | Deploy | Kubernetes rolls out the new image. | The rollout completes and new Pods are ready. | [Deploying to EKS](deploying-to-eks.md) |
 | Verify | Health checks, logs, metrics, and a real user flow are checked. | Error rate and latency stay normal. | [Observability stack](observability-stack.md) |
 
+### Verify the intended rollout
+
+The default `kubectl rollout status` follows the latest revision, even
+if another rollout starts while the command is waiting. For a release
+gate, confirm which Deployment revision corresponds to the intended
+image and set `DEPLOYMENT_REVISION` to that revision number. Use a
+bounded wait for that specific revision.[^kubectl-rollout-status]
+
+```bash
+kubectl rollout status deployment/web -n app \
+  --revision="${DEPLOYMENT_REVISION:?set the intended revision}" --timeout=5m
+```
+
+If another revision supersedes the intended one, the pinned status
+check aborts. Check which revision took over before continuing the
+release. After the rollout passes, run the application smoke test as
+the next gate.[^kubectl-rollout-status]
+
 ## Roll back the right layer
 
 Each layer keeps its own record, so "undo" means something different in each:
@@ -72,3 +94,5 @@ and rollback, and the Terraform lifecycle on your own machine.
 - [EKS operations](eks-operations.md)
 - [Velero backup and restore](../migrations/velero/index.md)
 - [Back to cross-topic guides](index.md)
+
+[^kubectl-rollout-status]: [Kubernetes kubectl rollout status reference](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/)
