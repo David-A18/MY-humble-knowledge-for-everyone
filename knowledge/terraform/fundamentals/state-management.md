@@ -255,6 +255,12 @@ Exit status `2` means the plan succeeded and found changes. Terraform uses
 `1` for an error. This example reports detected changes and leaves the
 decision to update state to the reviewer.[^terraform-plan]
 
+In a disposable Terraform 1.17.1 workspace on Windows, the CLI returned
+`0` for an unchanged plan, `2` after a root output changed, and `1`
+for invalid configuration. The state file remained byte-for-byte unchanged
+across the plan runs. This fixture used local state and a built-in
+`terraform_data` resource.
+
 ## Recovery Decision Points
 
 | Situation | First check | Safer next step |
