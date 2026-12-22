@@ -6,6 +6,25 @@ tags: [migrations, velero, troubleshooting-and-operations]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: velero-troubleshooting
+    title: Velero 1.18 troubleshooting
+    resource: https://velero.io/docs/v1.18/troubleshooting/
+  - id: velero-locations
+    title: Velero 1.18 backupstoragelocation
+    resource: https://velero.io/docs/v1.18/api-types/backupstoragelocation/
+  - id: velero-csi
+    title: Velero 1.18 csi
+    resource: https://velero.io/docs/v1.18/csi/
+  - id: velero-mover
+    title: Velero 1.18 csi snapshot data movement
+    resource: https://velero.io/docs/v1.18/csi-snapshot-data-movement/
+  - id: velero-fsb
+    title: Velero 1.18 file system backup
+    resource: https://velero.io/docs/v1.18/file-system-backup/
+  - id: velero-restore
+    title: Velero 1.18 restore reference
+    resource: https://velero.io/docs/v1.18/restore-reference/
 ---
 
 # Velero troubleshooting and operations
@@ -29,6 +48,8 @@ Use this page to diagnose Velero backup, restore, storage, snapshot, node-agent,
 
 ## First checks
 
+Source references: [^velero-troubleshooting]
+
 ```bash
 kubectl get pods -n velero
 velero version
@@ -41,6 +62,8 @@ velero restore get
 What it does: checks component health, version visibility, storage location status, and recent backup or restore outcomes.
 
 ## Decision flow
+
+Source references: [^velero-troubleshooting][^velero-restore]
 
 Use this order so you do not chase volume errors when the real problem is storage access or a failed backup.
 
@@ -55,6 +78,8 @@ Use this order so you do not chase volume errors when the real problem is storag
 
 ## Symptom guide
 
+Source references: [^velero-troubleshooting][^velero-locations][^velero-csi][^velero-fsb][^velero-restore]
+
 | Symptom | Check | Likely cause |
 | --- | --- | --- |
 | Backup location unavailable | `velero backup-location get` | S3 endpoint, region, credentials, bucket policy, or network issue. |
@@ -67,6 +92,8 @@ Use this order so you do not chase volume errors when the real problem is storag
 
 ## Inspect Velero server logs
 
+Source references: [^velero-troubleshooting]
+
 ```bash
 kubectl logs -n velero deploy/velero
 kubectl logs -n velero deploy/velero --previous
@@ -76,6 +103,8 @@ kubectl describe deployment velero -n velero
 What it does: shows current and previous Velero server logs and deployment configuration, including plugin init containers and server arguments.
 
 ## Inspect Velero resources
+
+Source references: [^velero-troubleshooting]
 
 ```bash
 kubectl get backups,restores,schedules,backupstoragelocations,volumesnapshotlocations -n velero
@@ -88,6 +117,8 @@ What it does: inspects Velero custom resources directly through Kubernetes.
 
 ## Inspect node-agent and data movement
 
+Source references: [^velero-mover][^velero-fsb]
+
 ```bash
 kubectl get daemonset node-agent -n velero
 kubectl get pods -n velero -l name=node-agent
@@ -98,6 +129,8 @@ kubectl logs -n velero daemonset/node-agent
 What it does: checks whether node-agent exists, whether volume operations are progressing, and what node-agent logged.
 
 ## Troubleshoot backup storage
+
+Source references: [^velero-locations][^velero-troubleshooting]
 
 Check the configured bucket, prefix, region, and access mode:
 
@@ -121,6 +154,8 @@ Common checks:
 - Object lifecycle rules have not deleted repository or backup archive data unexpectedly.
 
 ## Troubleshoot CSI snapshots
+
+Source references: [^velero-csi][^velero-troubleshooting]
 
 ```bash
 kubectl get volumesnapshotclass
@@ -149,6 +184,8 @@ kubectl get pvc -n <namespace> <claim-name> -o yaml
 What it does: compares the PVC storage driver and the available `VolumeSnapshotClass` objects. The snapshot class driver must match the PVC's CSI driver.
 
 ## Troubleshoot File System Backup
+
+Source references: [^velero-fsb][^velero-mover]
 
 ```bash
 kubectl get podvolumebackups -n velero
@@ -202,6 +239,8 @@ Common causes:
 
 ## Troubleshoot restore collisions and PVCs
 
+Source references: [^velero-restore][^velero-csi][^velero-fsb][^velero-mover]
+
 ```bash
 velero restore describe <restore-name> --details
 velero restore logs <restore-name>
@@ -212,11 +251,15 @@ kubectl get events -n <namespace> --sort-by=.lastTimestamp
 
 What it does: combines restore details with Kubernetes storage events so you can separate Velero restore problems from scheduler or CSI provisioning problems.
 
-If restore logs say resources already exist:
+If restore logs say resources already exist, compare the affected names
+with the intended destination. Velero's default policy skips existing
+objects, with special merge behavior for ServiceAccounts.[^velero-restore]
 
-- Restore into a temporary namespace with `--namespace-mappings`.
-- Delete only the failed test namespace and restore again.
-- Use `--existing-resource-policy update` only after confirming updates are safe.
+- For a rehearsal, map namespaced resources to a fresh test namespace with
+  `--namespace-mappings`. Review included cluster-scoped resources separately.
+- If an update is intentional, review the target objects before setting
+  `--existing-resource-policy=update`. This is a best-effort update to
+  existing resources. It does not roll back data inside an existing PVC.[^velero-restore]
 - Avoid restoring old GitOps-managed resources over actively reconciled objects unless ownership is clear.
 
 If PVCs stay pending:
@@ -227,6 +270,8 @@ If PVCs stay pending:
 - Confirm snapshots are accessible or File System Backup/data movement restored the data path.
 
 ## Verify a restore
+
+Source references: [^velero-restore]
 
 ```bash
 kubectl get all,pvc -n <namespace>
@@ -256,3 +301,10 @@ What it does: checks restored resources, PVC binding, and whether expected files
 - [Back to Velero index](index.md)
 - [Back to migrations index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^velero-troubleshooting]: [Velero 1.18 troubleshooting](https://velero.io/docs/v1.18/troubleshooting/).
+[^velero-locations]: [Velero 1.18 backupstoragelocation](https://velero.io/docs/v1.18/api-types/backupstoragelocation/).
+[^velero-csi]: [Velero 1.18 csi](https://velero.io/docs/v1.18/csi/).
+[^velero-mover]: [Velero 1.18 csi snapshot data movement](https://velero.io/docs/v1.18/csi-snapshot-data-movement/).
+[^velero-fsb]: [Velero 1.18 file system backup](https://velero.io/docs/v1.18/file-system-backup/).
+[^velero-restore]: [Velero 1.18 restore reference](https://velero.io/docs/v1.18/restore-reference/).
