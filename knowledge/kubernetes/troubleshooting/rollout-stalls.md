@@ -78,6 +78,11 @@ values mean the controller has observed the generation. Continue
 checking updated and available replicas and rollout status to verify
 that the update completed.[^deployment-api][^rollout-status]
 
+In an isolated API fixture, kubectl 1.38.0 printed `5 5` for current
+status, `5 4` for stale status, and `5` followed by a blank field when
+the observed generation was absent. The fixture verifies the JSONPath
+output. It does not exercise a Deployment controller.
+
 ## Diagnose a running Pod that stays unready
 
 Use the name of a Pod in the new ReplicaSet. In this example, replace
