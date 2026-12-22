@@ -3567,6 +3567,7 @@
       "path": "knowledge/kubernetes/applications-and-tools/kro/lifecycle-and-troubleshooting.md",
       "source_ids": [
         "kro-access-control",
+        "kro-rgd-status",
         "kro-v0-9-4-implementation"
       ],
       "stale_after": null,

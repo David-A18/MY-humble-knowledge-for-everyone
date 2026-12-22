@@ -13,6 +13,9 @@ sources:
 - id: kro-access-control
   resource: https://kro.run/docs/advanced/access-control/
   title: kro access control
+- id: kro-rgd-status
+  resource: https://kro.run/0.9.4/docs/concepts/rgd/overview/#rgd-status-conditions
+  title: kro 0.9.4 RGD status conditions
 - id: kro-v0-9-4-implementation
   resource: https://github.com/kro-run/kro/tree/v0.9.4
   title: kro v0.9.4 implementation
@@ -46,6 +49,22 @@ What it does: follows definition -> instance -> children -> events -> controller
 | API update rejected | CRD schema and existing instances | Design a compatible change or migration. |
 | Deletion stalls | Finalizers, children, controller health | Restore reconciliation before manual removal. |
 
+## Diagnose definition status in kro 0.9.4
+
+Read `status.conditions` from the first command above. If `Ready` is `False` or `Unknown`, inspect the
+`reason` and `message` on the conditions that have yet to reach `True`.[^kro-rgd-status]
+
+| Condition | Where to investigate |
+| --- | --- |
+| `GraphAccepted` | Read the rejection message and check the definition schema and CEL expressions. |
+| `GraphRevisionsResolved` | Check whether the newest graph revision has compiled and become active. |
+| `KindReady` | Check whether the API server accepted the generated CRD. |
+| `ControllerReady` | Check whether kro registered the controller for the generated kind. |
+
+A failed latest revision can stall instances even when older revisions compiled successfully. Check the
+revision list with `kubectl get gr` and submit a valid definition to restore progress. Once the RGD reports
+`Ready=True`, move on to the instance and its children to diagnose workload health.[^kro-rgd-status]
+
 ## Production boundaries
 
 RGD authors can influence resources created by a controller with its configured privileges. Restrict definition authoring and controller RBAC, especially across namespaces or cloud-provider CRDs. Tenant instance permissions alone do not fully constrain a privileged platform definition.
@@ -59,6 +78,8 @@ Source references: [^kro-access-control][^kro-v0-9-4-implementation]
 
 ## Related links
 
+- [kro 0.9.4 RGD status conditions](https://kro.run/0.9.4/docs/concepts/rgd/overview/#rgd-status-conditions)
+
 - [kro access control](https://kro.run/docs/advanced/access-control/)
 - [kro v0.9.4 implementation](https://github.com/kro-run/kro/tree/v0.9.4)
 - [Back to parent index](index.md)
@@ -67,3 +88,4 @@ Source references: [^kro-access-control][^kro-v0-9-4-implementation]
 
 [^kro-access-control]: [kro access control](https://kro.run/docs/advanced/access-control/).
 [^kro-v0-9-4-implementation]: [kro v0.9.4 implementation](https://github.com/kro-run/kro/tree/v0.9.4).
+[^kro-rgd-status]: [kro 0.9.4 RGD status conditions](https://kro.run/0.9.4/docs/concepts/rgd/overview/#rgd-status-conditions).
