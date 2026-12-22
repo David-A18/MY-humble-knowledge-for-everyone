@@ -50,12 +50,33 @@ can access the configured remote and that it contains the commit. The
 `--remote` option selects an upstream branch commit for a different
 workflow.[^git-submodule]
 
+## Refresh the local URL after an upstream move
+
+An initialized submodule can keep its old local URL after
+`.gitmodules` changes. Once you have reviewed the new URL and confirmed
+it should replace any local override, synchronize the affected path
+before retrying the pinned checkout.[^git-submodule]
+
+```bash
+git submodule sync -- vendor/tool
+git -C vendor/tool remote -v
+git submodule update --init --checkout -- vendor/tool
+```
+
+Check that the submodule remote reflects the reviewed URL. For a
+submodule that has never been initialized, the update with `--init`
+uses `.gitmodules` to initialize its configuration.[^git-submodule]
+
 ## Verification
 
 A disposable Git 2.55.0 fixture on Windows reproduced both the uninitialized
 and mismatched statuses. The same update command restored the recorded
 commit in both cases, even though the submodule remote contained a newer
 commit.
+
+A second disposable fixture changed the URL in `.gitmodules`.
+Synchronizing updated both the parent repository's local submodule URL
+and the submodule's `origin` URL while preserving the checked-out commit.
 
 ## Related links
 
