@@ -70,6 +70,22 @@ the file check with your own regression test when adapting the example.
 Skipped commits near the boundary can leave more than one possible first
 bad commit.[^bisect]
 
+## Find when a regression reached the main branch
+
+Use the default search to find the offending commit across merged history.
+To find when the failure first appeared on the integration branch, limit
+the search to the first-parent chain. Choose a known-good commit on that
+chain and run this in the disposable worktree after resetting any prior bisect.[^bisect]
+
+```bash
+git -C ../review-bisect bisect start --first-parent "$BAD_COMMIT" "$GOOD_COMMIT"
+```
+
+Run the same check at each candidate. This search can identify a merge
+commit as the introduction point even if the change originated in a
+commit on the merged branch. Record which search you used when reporting
+the result.[^bisect]
+
 ## When Git reports several possible first bad commits
 
 A skipped revision near the boundary can leave several candidates. Save
@@ -110,6 +126,10 @@ bad commits in a separate three-commit fixture when the middle revision
 was skipped. Repeating the bisect and marking the middle revision good
 left the last commit as the sole candidate. Both fixtures used linear
 history.
+
+On 22 December 2026, Git 2.55.0 on Windows reported the feature commit in
+a full-history search and the merge commit in a first-parent search of the
+same synthetic repository. Both runs reset to the original branch tip.
 
 ## Related links
 
