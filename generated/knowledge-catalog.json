@@ -5227,7 +5227,16 @@
       "description": "Use this page to understand what Velero is, where it fits, and the limits to account for before using it for Kubernetes migration or recovery.",
       "maintainer": "unassigned",
       "path": "knowledge/migrations/velero/fundamentals.md",
-      "source_ids": [],
+      "source_ids": [
+        "velero-overview",
+        "velero-flow",
+        "velero-backup",
+        "velero-locations",
+        "velero-csi",
+        "velero-mover",
+        "velero-fsb",
+        "velero-restore"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [

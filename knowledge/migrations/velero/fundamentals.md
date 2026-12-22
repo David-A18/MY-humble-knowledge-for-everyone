@@ -6,6 +6,31 @@ tags: [migrations, velero]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: velero-overview
+    title: Velero overview
+    resource: https://velero.io/docs/v1.18/
+  - id: velero-flow
+    title: How Velero works
+    resource: https://velero.io/docs/v1.18/how-velero-works/
+  - id: velero-backup
+    title: Velero backup reference
+    resource: https://velero.io/docs/v1.18/backup-reference/
+  - id: velero-locations
+    title: Velero storage locations
+    resource: https://velero.io/docs/v1.18/locations/
+  - id: velero-csi
+    title: Velero CSI support
+    resource: https://velero.io/docs/v1.18/csi/
+  - id: velero-mover
+    title: Velero CSI snapshot data movement
+    resource: https://velero.io/docs/v1.18/csi-snapshot-data-movement/
+  - id: velero-fsb
+    title: Velero File System Backup
+    resource: https://velero.io/docs/v1.18/file-system-backup/
+  - id: velero-restore
+    title: Velero restore reference
+    resource: https://velero.io/docs/v1.18/restore-reference/
 ---
 
 # Velero fundamentals
@@ -33,6 +58,8 @@ Use Velero when you need to recover Kubernetes resources after accidental deleti
 
 Do not treat Velero as a complete data migration platform by itself. It is very good at capturing Kubernetes desired objects and some volume data paths, but application-consistent state still depends on the application, database, storage system, and cutover process.
 
+Source references: [^velero-overview][^velero-flow]
+
 ## How Velero works
 
 Velero has two main interfaces:
@@ -43,7 +70,7 @@ Velero has two main interfaces:
 The common backup flow is:
 
 1. An operator runs a `velero backup create` command or a `Schedule` triggers a backup.
-2. The Velero CLI creates a `Backup` custom resource in the cluster.
+2. The CLI or the schedule controller creates a `Backup` custom resource in the cluster.
 3. The Velero server validates the request, queries the Kubernetes API, applies filters, and writes a backup archive to the configured `BackupStorageLocation`.
 4. If volume protection is enabled, Velero also coordinates provider snapshots, CSI snapshots, CSI data movement, or File System Backup.
 5. Velero stores logs, warnings, metadata, and backup status so another Velero instance can discover the backup from object storage.
@@ -58,6 +85,8 @@ The common restore flow is:
 > [!IMPORTANT]
 > A Velero backup is not a single globally atomic transaction. Kubernetes resources and application data can change while a backup is running. For write-heavy state, coordinate quiescing, replication, or application-native backup before relying on the recovery point.
 
+Source references: [^velero-flow][^velero-restore][^velero-fsb][^velero-mover]
+
 ## Core components
 
 | Component | What it is | Why it matters |
@@ -70,6 +99,8 @@ The common restore flow is:
 | Snapshot controller and CSI driver | Kubernetes storage components outside Velero. | Required for CSI volume snapshots and restore from CSI snapshots. |
 | Node-agent | Velero DaemonSet on cluster nodes. | Performs File System Backup and built-in data movement work. |
 | Backup repository | Repository used by node-agent and Kopia. | Stores file-system or moved volume data in object storage. |
+
+Source references: [^velero-flow][^velero-locations][^velero-csi][^velero-mover][^velero-fsb]
 
 ## What must be installed and configured
 
@@ -106,6 +137,8 @@ kubectl get backups,restores,schedules,backupstoragelocations,volumesnapshotloca
 
 What it does: reads Velero custom resources directly from Kubernetes so you can see requested and completed operations even when the CLI output is not enough.
 
+Source references: [^velero-overview][^velero-locations][^velero-csi][^velero-mover][^velero-fsb]
+
 ## Main use cases
 
 | Use case | How Velero helps | Watch for |
@@ -114,6 +147,8 @@ What it does: reads Velero custom resources directly from Kubernetes so you can 
 | Cluster migration | Uses shared object storage so a destination cluster can discover and restore source backups. | Kubernetes versions, CRDs, storage drivers, and cloud regions must be compatible. |
 | Pre-change safety point | Takes a backup before upgrades, controller changes, or risky releases. | Not all live object changes are captured atomically. |
 | Environment replication | Restores selected namespaces into dev, test, or staging. | Secrets, external endpoints, DNS, and credentials often need environment-specific changes. |
+
+Source references: [^velero-overview][^velero-flow][^velero-locations][^velero-restore]
 
 ## Kubernetes resources versus application data
 
@@ -138,6 +173,8 @@ Velero resource backup is not the same as application-consistent data migration:
 > [!WARNING]
 > Backing up a StatefulSet and PVC does not prove the database inside it is transaction-consistent. For databases, use database-native backup or replication as the primary data protection mechanism and use Velero for Kubernetes objects around it.
 
+Source references: [^velero-flow][^velero-backup][^velero-fsb]
+
 ## Volume backup paths
 
 For persistent volumes, Velero uses one of these methods:
@@ -149,7 +186,7 @@ For persistent volumes, Velero uses one of these methods:
 | CSI snapshot data movement | Velero snapshots a CSI volume and moves snapshot contents into an object-storage-backed repository. | More portable PVC data movement while still using CSI snapshot semantics. | Requires node-agent, extra restore staging resources, and careful performance testing. |
 | File System Backup | Node-agent reads files from mounted pod volumes and stores them with Kopia in object storage. | Volumes without snapshot support, NFS/EFS/AzureFile-style storage, or cross-provider PVC file data migration. | Reads live file systems and can be slower or less consistent for active write-heavy data. |
 
-### Create a resource-only namespace backup
+### Create a namespace backup with snapshots disabled
 
 ```bash
 velero backup create app-prod-resources \
@@ -158,7 +195,15 @@ velero backup create app-prod-resources \
   --wait
 ```
 
-What it does: backs up Kubernetes resources in `app-prod` and intentionally skips volume snapshots. Use this when GitOps or another process owns application data migration, or when you want to test resource restore without moving PVC data.
+What it does: backs up Kubernetes resources in `app-prod` and intentionally skips volume snapshots. File System Backup can still run for opted-in volumes or when enabled by default.
+If you need an object-only backup, check the File System Backup configuration and pod
+annotations before running the backup. Then inspect the backup details and check for
+`PodVolumeBackup` objects tied to this backup before relying on it as object-only.[^velero-fsb]
+
+```bash
+velero backup describe app-prod-resources --details
+kubectl -n velero get podvolumebackups -l velero.io/backup-name=app-prod-resources
+```
 
 ### Create a namespace backup with volume snapshots when configured
 
@@ -193,6 +238,8 @@ kubectl get podvolumebackups,datauploads -n velero
 
 What it does: shows whether Velero used snapshots, File System Backup, or data movement for protected volumes and lists the volume operation custom resources.
 
+Source references: [^velero-locations][^velero-csi][^velero-mover][^velero-fsb]
+
 ## What Velero does not solve
 
 - It does not make application data automatically transaction-consistent.
@@ -207,6 +254,8 @@ What it does: shows whether Velero used snapshots, File System Backup, or data m
 > [!WARNING]
 > Backups may include Kubernetes Secrets. Treat the backup bucket, repository credentials, logs, and restore workspaces as sensitive infrastructure.
 
+Source references: [^velero-flow][^velero-locations][^velero-restore]
+
 ## Capability and limitation checklist
 
 | Capability | Practical expectation |
@@ -219,6 +268,8 @@ What it does: shows whether Velero used snapshots, File System Backup, or data m
 | Stateful systems | Velero helps with Kubernetes wrappers and volume recovery, but application-native mechanisms should own correctness. |
 | Secrets | Velero can back them up, but restore may need rotation, environment-specific values, or external secret reconciliation. |
 | CRDs and operators | CRDs should usually exist before custom resources are restored. Operators should be installed in a controlled order. |
+
+Source references: [^velero-overview][^velero-locations][^velero-restore][^velero-fsb][^velero-mover]
 
 ## First commands to know
 
@@ -255,6 +306,8 @@ velero backup logs <backup-name>
 
 What it does: shows skipped resources, volume backup details, warnings, and errors that decide whether a backup is usable.
 
+Source references: [^velero-overview][^velero-flow][^velero-locations][^velero-backup]
+
 ## Related links
 
 - [Velero overview](https://velero.io/docs/v1.18/)
@@ -266,3 +319,12 @@ What it does: shows skipped resources, volume backup details, warnings, and erro
 - [Back to Velero index](index.md)
 - [Back to migrations index](../index.md)
 - [Back to root index](../../../README.md)
+
+[^velero-overview]: [Velero overview](https://velero.io/docs/v1.18/).
+[^velero-flow]: [How Velero works](https://velero.io/docs/v1.18/how-velero-works/).
+[^velero-backup]: [Velero backup reference](https://velero.io/docs/v1.18/backup-reference/).
+[^velero-locations]: [Velero storage locations](https://velero.io/docs/v1.18/locations/).
+[^velero-csi]: [Velero CSI support](https://velero.io/docs/v1.18/csi/).
+[^velero-mover]: [Velero CSI snapshot data movement](https://velero.io/docs/v1.18/csi-snapshot-data-movement/).
+[^velero-fsb]: [Velero File System Backup](https://velero.io/docs/v1.18/file-system-backup/).
+[^velero-restore]: [Velero restore reference](https://velero.io/docs/v1.18/restore-reference/).
