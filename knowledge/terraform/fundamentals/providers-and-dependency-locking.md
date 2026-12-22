@@ -86,6 +86,25 @@ a mirror. For a private provider distributed only through a mirror, use the
 appropriate mirror flag and review that mirror as the checksum
 source.[^tf-providers-lock]
 
+### Review the lockfile diff
+
+Run this from the root module after the platform checksum command:
+
+```bash
+git diff HEAD -- .terraform.lock.hcl
+```
+
+| Change in the provider entry | What to verify |
+| --- | --- |
+| New or changed `version` | Confirm a provider selection change was intended. Review the selected release and rerun the affected plans. |
+| Changed `constraints` | Compare the root and child module requirements. Terraform records the constraints for review, while `version` identifies the selected release. |
+| Added `hashes` with the same version | Confirm the platform list and package source used to populate the checksums. Verify a read-only init on each required platform. |
+| Removed or replaced hashes | Confirm why the package source or lockfile changed before accepting the diff. |
+
+When a change is only meant to add platform checksums for an existing
+selection, expect the provider version to stay the same. Review any
+unexpected version change before committing.[^tf-lock-file][^tf-providers-lock]
+
 ## Operational limits and cleanup
 
 Do not place credentials in provider blocks or assume the backend uses the provider's credentials. A provider alias with only an empty configuration can be valid for the local provider; cloud providers may require a real region and identity.
