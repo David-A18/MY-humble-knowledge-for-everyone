@@ -90,6 +90,7 @@ POST /_analyze
     "lowercase",
     {
       "type": "synonym_graph",
+      "expand": true,
       "synonyms": ["rbac, role based access control"]
     }
   ],
@@ -98,8 +99,9 @@ POST /_analyze
 ```
 
 Expect the result to contain `rbac` and the terms `role`, `based`, `access`,
-and `control`. Repeat with `attribute based access control` and check that
-the result contains no `rbac` token. This checks analysis. Document relevance
+and `control`. Repeat with `role based access control` and look for the
+`rbac` token to verify expansion in the other direction. Then repeat with
+`attribute based access control` and check that no `rbac` token appears. This checks analysis. Document relevance
 still needs the retrieval comparison below.[^elastic-analyze][^elastic-synonym-graph]
 
 Compare retrieval with and without the rule. Include a query for each
