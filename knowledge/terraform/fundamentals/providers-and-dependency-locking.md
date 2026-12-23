@@ -105,6 +105,13 @@ When a change is only meant to add platform checksums for an existing
 selection, expect the provider version to stay the same. Review any
 unexpected version change before committing.[^tf-lock-file][^tf-providers-lock]
 
+For example, a Windows-only lock can keep `hashicorp/local` at `2.9.1`
+and gain an `h1:` entry when you prepare it for Linux amd64. Keep the command
+and platform list with the review. The hash strings do not label their
+platforms, and `h1:` and `zh:` describe different checksum schemes.
+Confirm Linux coverage by running the read-only init on Linux, using the
+same provider installation configuration as CI.[^tf-lock-file][^tf-providers-lock]
+
 ## Operational limits and cleanup
 
 Do not place credentials in provider blocks or assume the backend uses the provider's credentials. A provider alias with only an empty configuration can be valid for the local provider; cloud providers may require a real region and identity.
