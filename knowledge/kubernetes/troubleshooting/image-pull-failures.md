@@ -68,6 +68,11 @@ If the container started and then exited repeatedly, continue with
 [CrashLoopBackOff](crashloopbackoff.md) and inspect termination status
 and logs for that container.[^images]
 
+With kubectl 1.38.0, a synthetic Pod API response returned the configured
+`IfNotPresent` and `Always` policies for two regular containers and
+`Never` for one init container. This verified how the command displays
+the Pod spec. The fixture did not perform image pulls.
+
 ## Inspect credential wiring without dumping credentials
 
 ```bash
