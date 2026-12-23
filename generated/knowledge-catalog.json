@@ -4885,7 +4885,10 @@
       "path": "knowledge/kubernetes/troubleshooting/image-pull-failures.md",
       "source_ids": [
         "images",
-        "private-images"
+        "kubectl-jsonpath",
+        "private-images",
+        "buildx-inspect",
+        "node-platform-labels"
       ],
       "stale_after": null,
       "status": "draft",

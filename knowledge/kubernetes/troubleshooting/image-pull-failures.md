@@ -15,9 +15,18 @@ sources:
 - id: images
   title: Images
   resource: https://kubernetes.io/docs/concepts/containers/images/
+- id: kubectl-jsonpath
+  title: kubectl JSONPath support
+  resource: https://kubernetes.io/docs/reference/kubectl/jsonpath/
 - id: private-images
   title: Pull an Image from a Private Registry
   resource: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+- id: buildx-inspect
+  title: Docker Buildx imagetools inspect
+  resource: https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/
+- id: node-platform-labels
+  title: Kubernetes well-known labels
+  resource: https://kubernetes.io/docs/reference/labels-annotations-taints/
 ---
 
 # Image pull failures
@@ -42,6 +51,52 @@ What it does: reads the failing image, assigned node, pull events, and credentia
 | Certificate validation failure | Registry chain and approved runtime trust configuration; do not disable TLS verification globally. |
 | No matching platform | Whether the image index includes the node's OS/architecture. |
 | Local image works on one node only | Per-node cache and pull policy; use the [kind guide](kind.md) for local clusters. |
+
+## Compare the image and pull policy on the affected Pod
+
+Inspect the effective Pod spec before assuming that a change to an image
+tag changed the pull policy. The command prints name, image, and pull
+policy for each regular container. For init containers, substitute
+`.spec.initContainers[*]`.[^images][^kubectl-jsonpath]
+
+```bash
+kubectl get pod example-pod -n app -o jsonpath='
+{range .spec.containers[*]}{.name}{"\t"}{.image}{"\t"}{.imagePullPolicy}{"\n"}{end}'
+```
+
+With `IfNotPresent`, a node can use an image it already has while a
+different node needs to reach the registry. Compare each Pod's assigned
+node and pull events when only some replicas fail. A pull policy set by
+default at creation stays in the spec when the image tag changes later,
+unless the policy itself is changed.[^images]
+
+If the container started and then exited repeatedly, continue with
+[CrashLoopBackOff](crashloopbackoff.md) and inspect termination status
+and logs for that container.[^images]
+
+With kubectl 1.38.0, a synthetic Pod API response returned the configured
+`IfNotPresent` and `Always` policies for two regular containers and
+`Never` for one init container. This verified how the command displays
+the Pod spec. The fixture did not perform image pulls.
+
+## Compare the image platform with the assigned node
+
+If the event reports a platform mismatch, use the node name shown on the
+affected Pod. Compare its operating system and architecture labels with
+the image platforms reported by Docker Buildx. Substitute the image from
+the affected container and use registry credentials authorized to read
+it.[^node-platform-labels][^buildx-inspect]
+
+```bash
+kubectl get node example-node -L kubernetes.io/os,kubernetes.io/arch
+docker buildx imagetools inspect registry.example.com/team/api:v2
+```
+
+For example, a node labeled `linux` and `arm64` needs a compatible image.
+If the index lists only `linux/amd64`, publish a compatible build or
+update the workload's placement rules to target nodes that match the
+image. Inspect the digest directly if the workload uses a digest-pinned
+reference.[^images][^buildx-inspect]
 
 ## Inspect credential wiring without dumping credentials
 
@@ -73,3 +128,8 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 
 [^images]: [Images](https://kubernetes.io/docs/concepts/containers/images/)
 [^private-images]: [Pull an Image from a Private Registry](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/)
+
+[^kubectl-jsonpath]: [kubectl JSONPath support](https://kubernetes.io/docs/reference/kubectl/jsonpath/).
+
+[^buildx-inspect]: [Docker Buildx imagetools inspect](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/).
+[^node-platform-labels]: [Kubernetes well-known labels](https://kubernetes.io/docs/reference/labels-annotations-taints/).
