@@ -58,6 +58,19 @@ endpoint marked both `serving` and `terminating`. Compare the conditions
 across all slices before concluding that a terminating Pod has stopped
 receiving Service traffic.[^endpoint-slices]
 
+### Match each endpoint to its resolved port
+
+For example, a Service can expose port `80` with `targetPort: http`
+while old Pods declare `http` as `8080` and new Pods declare it as
+`9090`. Kubernetes can publish the two port numbers in separate
+EndpointSlices for the same Service.[^debug-service][^endpoint-slices]
+
+When comparing a Service request with a direct endpoint request, take
+the IP and corresponding port from the same EndpointSlice. Test the old
+endpoint on `8080` and the new endpoint on `9090`, using the application's
+documented health path. A shared Service port does not imply a shared
+backend port during the rollout.[^endpoint-slices]
+
 ### Check for node-local routing
 
 If the Service works from some Pods but fails from others, compare the
