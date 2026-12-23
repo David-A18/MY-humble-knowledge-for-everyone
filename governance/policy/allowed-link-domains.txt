@@ -30,6 +30,7 @@ docs.astro.build
 docs.aws.amazon.com
 docs.cilium.io
 docs.crossplane.io
+docs.docker.com
 docs.fluentbit.io
 docs.github.com
 docs.kernel.org

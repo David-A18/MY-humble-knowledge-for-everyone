@@ -21,6 +21,12 @@ sources:
 - id: private-images
   title: Pull an Image from a Private Registry
   resource: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
+- id: buildx-inspect
+  title: Docker Buildx imagetools inspect
+  resource: https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/
+- id: node-platform-labels
+  title: Kubernetes well-known labels
+  resource: https://kubernetes.io/docs/reference/labels-annotations-taints/
 ---
 
 # Image pull failures
@@ -73,6 +79,25 @@ With kubectl 1.38.0, a synthetic Pod API response returned the configured
 `Never` for one init container. This verified how the command displays
 the Pod spec. The fixture did not perform image pulls.
 
+## Compare the image platform with the assigned node
+
+If the event reports a platform mismatch, use the node name shown on the
+affected Pod. Compare its operating system and architecture labels with
+the image platforms reported by Docker Buildx. Substitute the image from
+the affected container and use registry credentials authorized to read
+it.[^node-platform-labels][^buildx-inspect]
+
+```bash
+kubectl get node example-node -L kubernetes.io/os,kubernetes.io/arch
+docker buildx imagetools inspect registry.example.com/team/api:v2
+```
+
+For example, a node labeled `linux` and `arm64` needs a compatible image.
+If the index lists only `linux/amd64`, publish a compatible build or
+update the workload's placement rules to target nodes that match the
+image. Inspect the digest directly if the workload uses a digest-pinned
+reference.[^images][^buildx-inspect]
+
 ## Inspect credential wiring without dumping credentials
 
 ```bash
@@ -105,3 +130,6 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 [^private-images]: [Pull an Image from a Private Registry](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/)
 
 [^kubectl-jsonpath]: [kubectl JSONPath support](https://kubernetes.io/docs/reference/kubectl/jsonpath/).
+
+[^buildx-inspect]: [Docker Buildx imagetools inspect](https://docs.docker.com/reference/cli/docker/buildx/imagetools/inspect/).
+[^node-platform-labels]: [Kubernetes well-known labels](https://kubernetes.io/docs/reference/labels-annotations-taints/).
