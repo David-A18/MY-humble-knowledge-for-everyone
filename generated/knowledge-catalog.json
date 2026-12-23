@@ -4822,7 +4822,9 @@
       "source_ids": [
         "pod-lifecycle",
         "probes",
-        "node-pressure"
+        "node-pressure",
+        "pod-api",
+        "kubectl-jsonpath"
       ],
       "stale_after": null,
       "status": "draft",
