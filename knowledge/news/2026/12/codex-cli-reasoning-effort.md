@@ -38,6 +38,10 @@ option on the subcommand the script calls. If the script must support
 older installations, keep the existing invocation until those runners
 have been upgraded.[^codex-cli-release][^codex-effort-change]
 
+The released Windows binary reported version `0.180.0`.
+Both `codex exec --help` and `codex review --help` listed
+`--effort <LEVEL>`. This check covered CLI help output.
+
 ## Related links
 
 - [December 2026](index.md)
