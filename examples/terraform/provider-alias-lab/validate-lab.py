@@ -44,7 +44,11 @@ with tempfile.TemporaryDirectory(prefix="kb-terraform-") as temporary:
     results.append({"terraform": json.loads(run("version", "-json").stdout)["terraform_version"]})
     run("fmt", "-recursive", "-check")
 
+    lock_path = work / ".terraform.lock.hcl"
+    original_lock = lock_path.read_bytes()
     run("init", "-input=false", "-no-color", "-lockfile=readonly")
+    if lock_path.read_bytes() != original_lock:
+        raise RuntimeError("Read-only init changed the provider lockfile")
     run("validate", "-no-color")
     code, initial = plan("create.tfplan", codes=(2,))
     assert len(managed(initial)) == 1
