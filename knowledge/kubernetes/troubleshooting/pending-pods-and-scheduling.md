@@ -66,6 +66,30 @@ Hard node selectors and required affinity exclude nodes. Tolerations permit a ta
 
 When PVCs use `WaitForFirstConsumer`, binding depends on a schedulable consuming Pod and compatible storage topology. Setting `spec.nodeName` bypasses the scheduler and can leave that claim waiting; express placement through supported scheduling constraints instead.[^storage-classes]
 
+### Trace a Pending claim to its StorageClass
+
+Read the Pod's volume declarations to identify the claim, then inspect
+the claim and the StorageClass named in `spec.storageClassName`.
+Replace the example names with those from the affected workload.[^debug-pods][^storage-classes]
+
+```bash
+kubectl get pod example-pod -n app -o yaml
+kubectl describe pvc example-data -n app
+kubectl get storageclass example-storage -o yaml
+```
+
+- With `WaitForFirstConsumer`, a Pending claim can be expected until the
+  scheduler selects a suitable node. Compare the Pod's scheduling
+  conditions and events with the claim events and the StorageClass's
+  topology requirements.[^storage-classes][^debug-pods]
+- If the workload template assigns `spec.nodeName` directly, the scheduler
+  is bypassed. Use a node selector or affinity rule in the owning template
+  when scheduling must consider the volume topology.[^storage-classes]
+- With `Immediate`, binding or provisioning starts when the claim is
+  created. Check the claim's events for provisioning or binding errors.
+  If a volume was bound but the Pod remains unschedulable, check whether
+  the volume topology is compatible with eligible nodes.[^storage-classes]
+
 ## Recover and verify
 
 Choose capacity, requests, or placement changes from the event evidence and workload requirements. Do not lower requests below measured needs simply to clear the queue. Do not add broad tolerations for control-plane or unhealthy nodes. Autoscaling helps only when it can create an eligible node within quotas and pool limits.
