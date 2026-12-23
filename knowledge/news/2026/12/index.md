@@ -1,5 +1,9 @@
 # December 2026
 
+## Week of 21 December 2026
+
+- [Codex CLI adds a reasoning effort flag](codex-cli-reasoning-effort.md) - Review per-run settings in Codex scripts.
+
 ## Week of 14 December 2026
 
 - [Kubernetes 1.38 changes kubectl and API compatibility](kubernetes-138-upgrade-checks.md) - Review CI scripts and API consumers before upgrading.

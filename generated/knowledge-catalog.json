@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 328,
+  "concept_count": 329,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5631,6 +5631,26 @@
         "workflows"
       ],
       "title": "Claude Code can resume stopped or failed workflows",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Codex CLI 0.180.0 adds a per-invocation reasoning effort option for exec and review.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/codex-cli-reasoning-effort.md",
+      "published": "2026-12-23",
+      "source_ids": [
+        "codex-cli-release",
+        "codex-effort-change"
+      ],
+      "stale_after": "2027-03-23",
+      "status": "draft",
+      "tags": [
+        "news",
+        "codex",
+        "ai-tools"
+      ],
+      "title": "Codex CLI adds a reasoning effort flag",
       "type": "News Brief"
     },
     {
