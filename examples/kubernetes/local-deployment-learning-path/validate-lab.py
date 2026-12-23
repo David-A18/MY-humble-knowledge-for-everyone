@@ -130,6 +130,56 @@ with tempfile.TemporaryDirectory(prefix="kb-kind-learning-") as temporary:
         require(recovered["spec"]["template"]["spec"]["containers"][0]["image"] == expected_image, "Rollback did not restore the pinned image")
         verify_service()
         report["checks"]["rollback_restores_image_endpoints_and_http"] = True
+        # Check the controller's named-port resolution independently of HTTP listeners.
+        port_fixture = work / "named-ports.json"
+        port_fixture.write_text(json.dumps({
+            "apiVersion": "v1",
+            "kind": "List",
+            "items": [
+                {
+                    "apiVersion": "v1", "kind": "Service",
+                    "metadata": {"name": "named-port-fixture"},
+                    "spec": {
+                        "selector": {"app": "named-port-fixture"},
+                        "ports": [{"name": "http", "port": 80, "targetPort": "http"}],
+                    },
+                },
+                *[
+                    {
+                        "apiVersion": "v1", "kind": "Pod",
+                        "metadata": {"name": name, "labels": {"app": "named-port-fixture"}},
+                        "spec": {"containers": [{
+                            "name": "web", "image": expected_image,
+                            "ports": [{"name": "http", "containerPort": port}],
+                        }]},
+                    }
+                    for name, port in (("named-port-old", 8080), ("named-port-new", 9090))
+                ],
+            ],
+        }), encoding="utf-8")
+        kubectl("apply", "-n", namespace, "-f", str(port_fixture))
+        kubectl("wait", "-n", namespace, "--for=condition=Ready", "pod",
+                "-l", "app=named-port-fixture", "--timeout=120s")
+        deadline = time.monotonic() + 45
+        while time.monotonic() < deadline:
+            slices = json.loads(kubectl(
+                "get", "endpointslices", "-n", namespace, "-o", "json",
+                "-l", "kubernetes.io/service-name=named-port-fixture",
+            ).stdout)["items"]
+            pairs = {
+                (endpoint["targetRef"]["name"], port["port"])
+                for item in slices
+                for port in item.get("ports", [])
+                for endpoint in item.get("endpoints", [])
+                if port.get("name") == "http" and endpoint.get("conditions", {}).get("ready") is True
+            }
+            if pairs == {("named-port-old", 8080), ("named-port-new", 9090)}:
+                break
+            time.sleep(1)
+        else:
+            raise RuntimeError("Named Service port did not resolve separately for both Pods")
+        report["checks"]["named_target_port_resolves_per_endpoint"] = True
+
         kubectl("delete", "namespace", namespace, "--wait=true", "--timeout=120s")
         require(not kubectl("get", "namespace", namespace, "--ignore-not-found", "-o", "name").stdout.strip(), "Namespace remained after cleanup")
         report["checks"]["namespace_deleted"] = True
