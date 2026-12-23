@@ -57,6 +57,25 @@ across partitions, compare group behavior with shared downstream and broker
 signals. To check for recent member changes, use the same command with
 `--members --verbose` to see the assignments at the time of inspection.[^kafka-group-positions]
 
+### Check group state and the member assigned to a lagging partition
+
+For the same group, inspect its state and then list member assignments.
+The commands are read-only.[^kafka-group-positions]
+
+```bash
+bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
+  --describe --group orders-worker --state
+bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
+  --describe --group orders-worker --members --verbose
+```
+
+If the group is rebalancing, repeat the inspection when it settles before
+attributing lag to a member. For example, if lag grows on `orders(7)` and
+the verbose output assigns it to `worker-2`, check that member's logs and
+processing metrics for the same interval. A group can be `Stable` while
+that partition falls behind. A connected member with zero partitions is
+also possible, so check the assignment before adding more consumers.[^kafka-group-positions]
+
 ## Recovery habits
 
 - Scale consumers only when there are enough partitions to use them.
