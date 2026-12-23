@@ -24,6 +24,9 @@ sources:
 - id: storage-classes
   title: Storage Classes
   resource: https://kubernetes.io/docs/concepts/storage/storage-classes/
+- id: event-field-selectors
+  title: Kubernetes Event field selectors
+  resource: https://kubernetes.io/docs/concepts/overview/working-with-objects/field-selectors/
 ---
 
 # Pending Pods and scheduling failures
@@ -51,6 +54,25 @@ What it does: checks node assignment, `PodScheduled`, scheduler/kubelet events, 
 | Node assigned; `ErrImagePull` | [Image pull failures](image-pull-failures.md). |
 | Init container waiting or failing | Its state/logs and initialization dependencies. |
 | No Pod; controller reports `FailedCreate` | Admission policy, quota, LimitRange, or controller permissions. |
+
+### Filter events to one Pod instance
+
+When a controller recreates a Pod under the same name, filter by the
+current Pod's UID. Substitute the Pod name and namespace in both
+commands.[^pod-lifecycle][^event-field-selectors]
+
+```bash
+if pod_uid=$(kubectl get pod example-pod -n app -o jsonpath='{.metadata.uid}') &&
+  [ -n "$pod_uid" ]; then
+  kubectl get events -n app --field-selector "involvedObject.uid=$pod_uid"
+fi
+```
+
+Look for scheduling events tied to the captured UID. If the Pod is
+replaced while you investigate, capture its new UID before checking its
+events. When no events are returned, continue with the Pod's
+`PodScheduled` condition and inspect its owning controller if
+creation itself is failing.[^debug-pods][^event-field-selectors]
 
 ## Explain why no eligible node exists
 
@@ -86,3 +108,5 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 [^debug-pods]: [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
 [^assign-pods]: [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/)
 [^storage-classes]: [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/)
+
+[^event-field-selectors]: [Kubernetes Event field selectors](https://kubernetes.io/docs/concepts/overview/working-with-objects/field-selectors/).

@@ -4927,7 +4927,8 @@
         "pod-lifecycle",
         "debug-pods",
         "assign-pods",
-        "storage-classes"
+        "storage-classes",
+        "event-field-selectors"
       ],
       "stale_after": null,
       "status": "draft",
