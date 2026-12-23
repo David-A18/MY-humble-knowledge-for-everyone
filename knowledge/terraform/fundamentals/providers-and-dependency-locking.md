@@ -111,6 +111,8 @@ and platform list with the review. The hash strings do not label their
 platforms, and `h1:` and `zh:` describe different checksum schemes.
 Confirm Linux coverage by running the read-only init on Linux, using the
 same provider installation configuration as CI.[^tf-lock-file][^tf-providers-lock]
+The [local provider lab](../provider-alias-lab.md) also checks that read-only
+init leaves the lockfile byte-for-byte unchanged.
 
 ## Operational limits and cleanup
 
