@@ -74,6 +74,10 @@ events. When no events are returned, continue with the Pod's
 `PodScheduled` condition and inspect its owning controller if
 creation itself is failing.[^debug-pods][^event-field-selectors]
 
+A Bash fixture verified that the script passes the captured UID as a
+single field selector and skips event lookup if the Pod lookup fails
+or returns an empty UID. The fixture used simulated kubectl responses.
+
 ## Explain why no eligible node exists
 
 ```bash
