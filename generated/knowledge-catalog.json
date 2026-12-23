@@ -4927,7 +4927,8 @@
         "pod-lifecycle",
         "debug-pods",
         "assign-pods",
-        "storage-classes"
+        "storage-classes",
+        "persistent-volume-claim-class"
       ],
       "stale_after": null,
       "status": "draft",

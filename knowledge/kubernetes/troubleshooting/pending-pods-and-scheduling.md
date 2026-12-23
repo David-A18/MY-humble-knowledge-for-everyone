@@ -24,6 +24,9 @@ sources:
 - id: storage-classes
   title: Storage Classes
   resource: https://kubernetes.io/docs/concepts/storage/storage-classes/
+- id: persistent-volume-claim-class
+  title: Kubernetes PersistentVolumeClaim class selection
+  resource: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class-1
 ---
 
 # Pending Pods and scheduling failures
@@ -90,6 +93,21 @@ kubectl get storageclass example-storage -o yaml
   If a volume was bound but the Pod remains unschedulable, check whether
   the volume topology is compatible with eligible nodes.[^storage-classes]
 
+### Check for an unset or explicitly empty class
+
+If the claim has no class name in the summary, read its YAML so you can
+distinguish an omitted field from `storageClassName: ""`.[^persistent-volume-claim-class]
+
+```bash
+kubectl get pvc example-data -n app -o yaml
+kubectl get storageclass
+```
+
+An omitted field can receive a default StorageClass when one becomes
+available. An explicit empty string opts out of default assignment and
+requests a PersistentVolume with no class. In that case, check for a
+matching classless volume before changing cluster defaults.[^persistent-volume-claim-class][^storage-classes]
+
 ## Recover and verify
 
 Choose capacity, requests, or placement changes from the event evidence and workload requirements. Do not lower requests below measured needs simply to clear the queue. Do not add broad tolerations for control-plane or unhealthy nodes. Autoscaling helps only when it can create an eligible node within quotas and pool limits.
@@ -110,3 +128,5 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 [^debug-pods]: [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
 [^assign-pods]: [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/)
 [^storage-classes]: [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/)
+
+[^persistent-volume-claim-class]: [Kubernetes PersistentVolumeClaim class selection](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class-1).
