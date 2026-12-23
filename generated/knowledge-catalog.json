@@ -4885,6 +4885,7 @@
       "path": "knowledge/kubernetes/troubleshooting/image-pull-failures.md",
       "source_ids": [
         "images",
+        "kubectl-jsonpath",
         "private-images"
       ],
       "stale_after": null,

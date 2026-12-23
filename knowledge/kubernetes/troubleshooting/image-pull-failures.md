@@ -15,6 +15,9 @@ sources:
 - id: images
   title: Images
   resource: https://kubernetes.io/docs/concepts/containers/images/
+- id: kubectl-jsonpath
+  title: kubectl JSONPath support
+  resource: https://kubernetes.io/docs/reference/kubectl/jsonpath/
 - id: private-images
   title: Pull an Image from a Private Registry
   resource: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/
@@ -42,6 +45,28 @@ What it does: reads the failing image, assigned node, pull events, and credentia
 | Certificate validation failure | Registry chain and approved runtime trust configuration; do not disable TLS verification globally. |
 | No matching platform | Whether the image index includes the node's OS/architecture. |
 | Local image works on one node only | Per-node cache and pull policy; use the [kind guide](kind.md) for local clusters. |
+
+## Compare the image and pull policy on the affected Pod
+
+Inspect the effective Pod spec before assuming that a change to an image
+tag changed the pull policy. The command prints name, image, and pull
+policy for each regular container. For init containers, substitute
+`.spec.initContainers[*]`.[^images][^kubectl-jsonpath]
+
+```bash
+kubectl get pod example-pod -n app -o jsonpath='
+{range .spec.containers[*]}{.name}{"\t"}{.image}{"\t"}{.imagePullPolicy}{"\n"}{end}'
+```
+
+With `IfNotPresent`, a node can use an image it already has while a
+different node needs to reach the registry. Compare each Pod's assigned
+node and pull events when only some replicas fail. A pull policy set by
+default at creation stays in the spec when the image tag changes later,
+unless the policy itself is changed.[^images]
+
+If the container started and then exited repeatedly, continue with
+[CrashLoopBackOff](crashloopbackoff.md) and inspect termination status
+and logs for that container.[^images]
 
 ## Inspect credential wiring without dumping credentials
 
@@ -73,3 +98,5 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 
 [^images]: [Images](https://kubernetes.io/docs/concepts/containers/images/)
 [^private-images]: [Pull an Image from a Private Registry](https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/)
+
+[^kubectl-jsonpath]: [kubectl JSONPath support](https://kubernetes.io/docs/reference/kubectl/jsonpath/).
