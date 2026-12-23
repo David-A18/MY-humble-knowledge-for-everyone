@@ -21,6 +21,12 @@ sources:
 - id: node-pressure
   title: Kubernetes node-pressure eviction
   resource: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+- id: pod-api
+  title: Pod API reference
+  resource: https://kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/
+- id: kubectl-jsonpath
+  title: kubectl JSONPath reference
+  resource: https://kubernetes.io/docs/reference/kubectl/jsonpath/
 ---
 
 # CrashLoopBackOff
@@ -39,6 +45,24 @@ kubectl logs <pod> -n <namespace> -c <container> --previous --tail=100 --timesta
 ```
 
 What it does: identifies the affected container and compares its current attempt with the preceding terminated instance. In `describe`, inspect both regular and init containers, `Last State`, termination reason, exit code, restart count, and events. `--previous` addresses one previous instance of that named container, not the Pod's entire history.
+
+### Compare the current wait with the previous exit
+
+For a Pod with several containers, list each regular container alongside
+its current waiting reason and previous termination details. Substitute
+the Pod and namespace names. This example uses Bash quoting.[^pod-api][^kubectl-jsonpath]
+
+```bash
+kubectl get pod app-pod -n app-namespace \
+  -o jsonpath='{range .status.containerStatuses[*]}{.name}{"\t"}{.state.waiting.reason}{"\t"}{.lastState.terminated.reason}{"\t"}{.lastState.terminated.exitCode}{"\n"}{end}'
+```
+
+The columns are container name, waiting reason, previous termination
+reason, and previous exit code. For example, a row with
+`CrashLoopBackOff`, `OOMKilled`, and `137` reports a current wait after a
+memory-related termination. Empty fields can occur when the matching
+state is absent. For an init container, substitute
+`.status.initContainerStatuses[*]` and check its own logs.[^pod-api][^pod-lifecycle]
 
 ## Decide which evidence explains the restart
 
@@ -97,3 +121,6 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 [^pod-lifecycle]: [Pod Lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/)
 [^probes]: [Liveness, Readiness, and Startup Probes](https://kubernetes.io/docs/concepts/workloads/pods/probes/)
 [^node-pressure]: [Kubernetes node-pressure eviction](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)
+
+[^pod-api]: [Pod API reference](https://kubernetes.io/docs/reference/kubernetes-api/core/pod-v1/).
+[^kubectl-jsonpath]: [kubectl JSONPath reference](https://kubernetes.io/docs/reference/kubectl/jsonpath/).
