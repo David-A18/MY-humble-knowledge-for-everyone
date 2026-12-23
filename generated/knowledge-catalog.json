@@ -4928,7 +4928,8 @@
         "debug-pods",
         "assign-pods",
         "storage-classes",
-        "persistent-volume-claim-class"
+        "persistent-volume-claim-class",
+        "persistent-volume-node-affinity"
       ],
       "stale_after": null,
       "status": "draft",
