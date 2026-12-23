@@ -207,6 +207,19 @@ planning options cannot be supplied at apply time.[^terraform-apply]
 Expected result: Terraform reports completed resource actions and writes
 updated state through the configured backend.
 
+### Recover from a stale saved plan
+
+If applying a saved plan reports `Saved plan is stale`, confirm you are in
+the intended backend and workspace. Check whether another apply or state
+operation completed after the plan was created. Generate a fresh plan from
+the intended configuration and have the new plan reviewed before applying
+it. A saved plan is the artifact Terraform applies, so approval of the old
+plan should not carry over to its replacement.[^terraform-plan][^terraform-apply]
+
+A disposable Terraform 1.17.1 local-state test produced this error after an
+intervening apply to a built-in `terraform_data` resource. Applying the old
+plan returned exit status `1` and left the state file byte-for-byte unchanged.
+
 ## Provider Lock File Review
 
 Provider selections and checksums live in `.terraform.lock.hcl`. Terraform
