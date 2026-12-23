@@ -219,6 +219,8 @@ plan should not carry over to its replacement.[^terraform-plan][^terraform-apply
 A disposable Terraform 1.17.1 local-state test produced this error after an
 intervening apply to a built-in `terraform_data` resource. Applying the old
 plan returned exit status `1` and left the state file byte-for-byte unchanged.
+The [local state lab](../../../examples/terraform/local-state-lifecycle/README.md)
+repeats the check in a disposable workspace.
 
 ## Provider Lock File Review
 

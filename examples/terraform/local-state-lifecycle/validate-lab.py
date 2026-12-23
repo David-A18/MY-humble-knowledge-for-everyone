@@ -51,7 +51,13 @@ with tempfile.TemporaryDirectory(prefix="kb-state-learning-") as temporary:
     changed = managed(plan("change.tfplan", "-var=release_version=1.1.0", code=2))
     if len(changed) != 1 or changed[0]["change"]["actions"] != ["update"]:
         raise RuntimeError("Version input should update in place")
+    plan("stale.tfplan", "-var=release_version=1.2.0", code=2)
     run("apply", "-input=false", "-no-color", "change.tfplan")
+    state_path = work / "terraform.tfstate"
+    before_stale_apply = state_path.read_bytes()
+    rejected = run("apply", "-input=false", "-no-color", "stale.tfplan", codes=(1,))
+    if "Saved plan is stale" not in rejected.stderr or state_path.read_bytes() != before_stale_apply:
+        raise RuntimeError("Expected stale plan rejection with unchanged local state")
     state = json.loads(run("show", "-json").stdout)["values"]["root_module"]["resources"][0]
     output = json.loads(run("output", "-json").stdout)["release_summary"]["value"]
     if state["values"]["id"] != original["values"]["id"] or output["version"] != "1.1.0":
@@ -68,5 +74,5 @@ with tempfile.TemporaryDirectory(prefix="kb-state-learning-") as temporary:
         raise RuntimeError("Cleanup did not leave empty managed state")
 
 print(json.dumps({"terraform": version, "create": 1, "update_in_place": True, "no_change_exit": 0,
-                  "changed_exit": 2, "cli_variable_not_persisted": True,
+                  "changed_exit": 2, "stale_plan_rejected": True, "cli_variable_not_persisted": True,
                   "cleanup": "managed state empty; temporary files removed; no external resources"}, indent=2))
