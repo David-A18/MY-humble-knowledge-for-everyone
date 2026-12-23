@@ -24,6 +24,12 @@ sources:
 - id: storage-classes
   title: Storage Classes
   resource: https://kubernetes.io/docs/concepts/storage/storage-classes/
+- id: persistent-volume-claim-class
+  title: Kubernetes PersistentVolumeClaim class selection
+  resource: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class-1
+- id: persistent-volume-node-affinity
+  title: Kubernetes PersistentVolume node affinity
+  resource: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#node-affinity
 ---
 
 # Pending Pods and scheduling failures
@@ -66,6 +72,63 @@ Hard node selectors and required affinity exclude nodes. Tolerations permit a ta
 
 When PVCs use `WaitForFirstConsumer`, binding depends on a schedulable consuming Pod and compatible storage topology. Setting `spec.nodeName` bypasses the scheduler and can leave that claim waiting; express placement through supported scheduling constraints instead.[^storage-classes]
 
+### Trace a Pending claim to its StorageClass
+
+Read the Pod's volume declarations to identify the claim, then inspect
+the claim and the StorageClass named in `spec.storageClassName`.
+Replace the example names with those from the affected workload.[^debug-pods][^storage-classes]
+
+```bash
+kubectl get pod example-pod -n app -o yaml
+kubectl describe pvc example-data -n app
+kubectl get storageclass example-storage -o yaml
+```
+
+- With `WaitForFirstConsumer`, a Pending claim can be expected until the
+  scheduler selects a suitable node. Compare the Pod's scheduling
+  conditions and events with the claim events and the StorageClass's
+  topology requirements.[^storage-classes][^debug-pods]
+- If the workload template assigns `spec.nodeName` directly, the scheduler
+  is bypassed. Use a node selector or affinity rule in the owning template
+  when scheduling must consider the volume topology.[^storage-classes]
+- With `Immediate`, binding or provisioning starts when the claim is
+  created. Check the claim's events for provisioning or binding errors.
+  If a volume was bound but the Pod remains unschedulable, check whether
+  the volume topology is compatible with eligible nodes.[^storage-classes]
+
+### Check for an unset or explicitly empty class
+
+If the claim has no class name in the summary, read its YAML so you can
+distinguish an omitted field from `storageClassName: ""`.[^persistent-volume-claim-class]
+
+```bash
+kubectl get pvc example-data -n app -o yaml
+kubectl get storageclass
+```
+
+An omitted field can receive a default StorageClass when one becomes
+available. An explicit empty string opts out of default assignment and
+requests a PersistentVolume with no class. In that case, check for a
+matching classless volume before changing cluster defaults.[^persistent-volume-claim-class][^storage-classes]
+
+### Check topology when the claim is bound
+
+Read `spec.volumeName` on the claim, then use that name to inspect the
+cluster-scoped PersistentVolume. Compare the volume's
+`spec.nodeAffinity` with the Pod's placement rules and candidate node
+labels.[^persistent-volume-node-affinity][^storage-classes]
+
+```bash
+kubectl get pvc example-data -n app -o jsonpath='{.spec.volumeName}{"\n"}'
+kubectl get pv example-volume -o yaml
+kubectl get nodes -L topology.kubernetes.io/zone
+```
+
+For example, a Pod restricted to zone B cannot use a volume whose node
+affinity limits it to zone A. If the Pod uses several claims, check the
+bound volumes together. A candidate node must satisfy all applicable
+volume and Pod constraints.[^persistent-volume-node-affinity][^storage-classes]
+
 ## Recover and verify
 
 Choose capacity, requests, or placement changes from the event evidence and workload requirements. Do not lower requests below measured needs simply to clear the queue. Do not add broad tolerations for control-plane or unhealthy nodes. Autoscaling helps only when it can create an eligible node within quotas and pool limits.
@@ -86,3 +149,7 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 [^debug-pods]: [Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)
 [^assign-pods]: [Assigning Pods to Nodes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/)
 [^storage-classes]: [Storage Classes](https://kubernetes.io/docs/concepts/storage/storage-classes/)
+
+[^persistent-volume-claim-class]: [Kubernetes PersistentVolumeClaim class selection](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#class-1).
+
+[^persistent-volume-node-affinity]: [Kubernetes PersistentVolume node affinity](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#node-affinity).
