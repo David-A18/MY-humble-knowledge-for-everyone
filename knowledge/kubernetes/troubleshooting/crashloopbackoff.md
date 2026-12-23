@@ -64,6 +64,12 @@ memory-related termination. Empty fields can occur when the matching
 state is absent. For an init container, substitute
 `.status.initContainerStatuses[*]` and check its own logs.[^pod-api][^pod-lifecycle]
 
+With kubectl 1.38.0 and a synthetic Pod API response, the query printed blank
+failure fields for the running sidecar and `CrashLoopBackOff`, `OOMKilled`,
+and `137` for the restarting application. The init container query returned
+its own `Error` reason and exit code `1`. The fixture verified the command's
+output using supplied status values.
+
 ## Decide which evidence explains the restart
 
 | Evidence | Next check | Recovery direction |
