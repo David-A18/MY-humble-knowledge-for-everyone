@@ -7,6 +7,7 @@
 # individual URLs in allowed-link-prefixes.txt instead.
 #
 # Initial list: every domain already linked from reviewed content on 2026-11-19.
+agentskills.io
 apisix.apache.org
 argo-cd.readthedocs.io
 argocd-image-updater.readthedocs.io

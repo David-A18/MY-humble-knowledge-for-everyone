@@ -7,6 +7,7 @@ AI tooling guidance for MCP servers, Claude and Codex custom tools, skills, and 
 | Guide | Start here when |
 | --- | --- |
 | [Model Context Protocol](model-context-protocol.md) | You need to understand MCP hosts, clients, servers, tools, resources, prompts, transports, schemas, and server design. |
+| [Validate an Agent Skill](validate-an-agent-skill.md) | Check skill format and activation before sharing it. |
 | [Create AI tools for Claude and Codex](create-ai-tools-for-claude-and-codex.md) | You need to expose custom actions, APIs, files, skills, or MCP servers to Claude, Claude Code, Codex, or OpenAI tools. |
 | [Knowledge-base creation, management, and optimization](knowledge-bases-creation-management-and-optimization.md) | You need a short entry point for agent-ready Markdown, retrieval, and OKF knowledge-base design. |
 | [Agent knowledge bases](knowledge-bases/index.md) | You need the full Git-backed, standards-aware reference architecture for AI agent knowledge systems. |
