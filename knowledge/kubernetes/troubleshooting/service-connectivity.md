@@ -117,7 +117,14 @@ Correct the smallest evidenced problem in the owning configuration. Re-test from
 
 ## Evidence and scope
 
-Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace angle-bracket placeholders before running. No live cluster walkthrough was executed for this revision. Record client/server and controller versions during reproduction. Keep diagnostic logs private and redact credentials, customer data, and internal addresses before sharing.
+Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace angle-bracket placeholders before running. Record client/server and controller versions during reproduction. Keep diagnostic logs private and redact credentials, customer data, and internal addresses before sharing.
+
+The [local deployment lab](../../../examples/kubernetes/local-deployment-learning-path/README.md)
+verified in kind that two ready Pods with the same named port appeared in
+EndpointSlices with their respective ports, `8080` and `9090`. The assertion
+checked EndpointSlice metadata. HTTP requests in the lab used a separate
+Service, and node-local routing was outside the fixture's scope.
+[Passing GitHub Actions run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/51403806600/job/158829826569)
 
 ## Related routes
 
