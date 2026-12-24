@@ -148,7 +148,7 @@ def render(today, candidate, item):
     source_date = candidate["published"][:10]
     meta = {
         "type": "News Brief", "title": title, "description": item["change"],
-        "tags": ["news", "open-source", *candidate["tags"]], "status": "draft",
+        "tags": ["news", *candidate["tags"]], "status": "draft",
         "audience": "Engineering learners and practitioners", "maintainer": "unassigned",
         "published": today, "stale_after": today + timedelta(days=90),
         "sources": [

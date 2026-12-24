@@ -62,6 +62,8 @@ coverage.
 - The task writes dated `News Brief` Markdown, updates the news indexes and
   rebuilds the catalog. The website receives the same content format as it
   does for a manually written brief.
+  Automated tags describe the topic. Add an open-source tag during review
+  when an official project license supports it.
 - [Editorial prompt](news-automation-instructions.md)
 
 ### Verify a release before publishing
