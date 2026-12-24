@@ -182,7 +182,10 @@
         "mcp-base",
         "mcp-tools",
         "mcp-tools-2025",
-        "mcp-resources"
+        "mcp-resources",
+        "python-sdk-v1",
+        "python-sdk-v2",
+        "python-sdk-upgrade"
       ],
       "stale_after": null,
       "status": "draft",

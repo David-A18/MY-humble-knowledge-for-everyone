@@ -19,6 +19,15 @@ sources:
   - id: mcp-resources
     resource: https://modelcontextprotocol.io/specification/2026-07-28/server/resources
     title: MCP resources specification
+  - id: python-sdk-v1
+    resource: https://github.com/modelcontextprotocol/python-sdk/tree/v1.30.0
+    title: MCP Python SDK 1.30.0 documentation
+  - id: python-sdk-v2
+    resource: https://github.com/modelcontextprotocol/python-sdk/tree/v2.4.1
+    title: MCP Python SDK 2.4.1 documentation
+  - id: python-sdk-upgrade
+    resource: https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0
+    title: MCP Python SDK 2.4.0 upgrade notes
 ---
 
 # Model Context Protocol
@@ -227,7 +236,27 @@ await server.connect(new StdioServerTransport());
 
 What it does: exposes one read-only search tool and one Markdown resource over `stdio`. The helper functions are intentionally left as application code.
 
+## Choose the Python SDK version before copying an example
+
+The example below uses the built-in `FastMCP` API from the 1.x line.
+The 2.4.1 documentation starts new servers with
+`from mcp.server import MCPServer`. Use the example for the SDK version
+declared in your project's dependency file.[^python-sdk-v1][^python-sdk-v2]
+
+```bash
+python --version
+python -m pip show mcp
+```
+
+These commands show the interpreter version and the installed SDK version
+in the current environment. If you are moving from 2.3 to 2.4, check CI
+and deployment images for Python 3.10. SDK 2.4 requires Python 3.11 or
+newer. Re-run any tests that compare serialized tool results or generated
+schemas, because 2.4 changes both.[^python-sdk-upgrade]
+
 ## Minimal Python MCP server
+
+This example uses Python SDK 1.x.[^python-sdk-v1]
 
 ```python
 from mcp.server.fastmcp import FastMCP
@@ -293,3 +322,7 @@ What it does: creates a Python MCP server with a search tool and a dynamic resou
 [^mcp-resources]: [MCP resources specification](https://modelcontextprotocol.io/specification/2026-07-28/server/resources)
 
 [^mcp-tools-2025]: [MCP tools specification for revision 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+
+[^python-sdk-v1]: [MCP Python SDK 1.30.0 documentation](https://github.com/modelcontextprotocol/python-sdk/tree/v1.30.0)
+[^python-sdk-v2]: [MCP Python SDK 2.4.1 documentation](https://github.com/modelcontextprotocol/python-sdk/tree/v2.4.1)
+[^python-sdk-upgrade]: [MCP Python SDK 2.4.0 upgrade notes](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0)
