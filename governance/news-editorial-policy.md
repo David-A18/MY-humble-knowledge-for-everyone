@@ -36,7 +36,8 @@ A manual discovery run checks the sources without model calls or repository
 writes. [GitHub schedule reference](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onschedule)
 
 The [collector](../scripts/draft-tech-news.py) reads the official releases for
-Codex, Claude Code, MCP SDKs, Vercel Skills, Transformers, Kubernetes,
+Codex, Claude Code, the MCP Python, TypeScript, and Ruby SDKs, Vercel Skills,
+Transformers, Kubernetes,
 Terraform, and Docker Compose. It checks the release timestamp and resolves
 the tag to an upstream commit. The commit corroborates the release identity.
 The official release notes carry the factual claims, and can still require
