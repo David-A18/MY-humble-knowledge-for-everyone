@@ -70,7 +70,7 @@ bin/kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
 ```
 
 If the group is rebalancing, repeat the inspection when it settles before
-attributing lag to a member. For example, if lag grows on `orders(7)` and
+attributing lag to a member. For example, if lag grows on partition 7 of `orders` and
 the verbose output assigns it to `worker-2`, check that member's logs and
 processing metrics for the same interval. A group can be `Stable` while
 that partition falls behind. A connected member with zero partitions is

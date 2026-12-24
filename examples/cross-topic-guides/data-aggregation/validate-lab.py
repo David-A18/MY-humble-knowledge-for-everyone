@@ -149,7 +149,10 @@ def main():
             state = kube(*group_cli, "--state").stdout
             require("Stable" in state.split(), "Expected an active, stable fixture group")
             assignments = kube(*group_cli, "--members", "--verbose").stdout
-            require("orders(0)" in assignments.split(), "Expected a member assigned to orders partition 0")
+            require(
+                "orders:0" in assignments.split(),
+                f"Expected a member assigned to orders partition 0. CLI output:\n{assignments}",
+            )
             report["checks"]["consumer_group_state_and_assignment_visible"] = True
             broker_uid = pod_for("kafka")["metadata"]["uid"]
             consumer_uid = pod_for("aggregator")["metadata"]["uid"]
