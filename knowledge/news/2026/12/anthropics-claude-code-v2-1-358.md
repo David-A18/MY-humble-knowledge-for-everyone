@@ -1,11 +1,10 @@
 ---
 type: News Brief
-title: Claude Code v2.1.358 released
+title: Claude Code improves Git Bash removal checks on Windows
 description: On Windows, Claude Code can check a Git Bash removal command in auto
   mode when an earlier directory change determines where the command runs.
 tags:
 - news
-- open-source
 - ai
 - ai-tools
 - coding-agents
@@ -17,17 +16,17 @@ stale_after: 2027-03-24
 sources:
 - id: release
   resource: https://github.com/anthropics/claude-code/releases/tag/v2.1.358
-  title: Claude Code v2.1.358 released notes
+  title: Claude Code v2.1.358 release notes
 - id: tagged-commit
   resource: https://github.com/anthropics/claude-code/commit/ff48a07d3757af172f872b73df0d97143f0330d9
   title: Upstream commit resolved from the release tag
 ---
 
-# Claude Code v2.1.358 released
+# Claude Code improves Git Bash removal checks on Windows
 
 ## What happened
 
-Upstream published this release on 2026-12-24.[^release][^tagged-commit]
+Anthropic published Claude Code v2.1.358 on 2026-12-24.[^release][^tagged-commit]
 On Windows, Claude Code can check a Git Bash removal command in auto mode when an earlier directory change determines where the command runs.[^release]
 
 ## Why it matters

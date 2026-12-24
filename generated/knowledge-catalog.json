@@ -5595,12 +5595,11 @@
       "status": "draft",
       "tags": [
         "news",
-        "open-source",
         "ai",
         "ai-tools",
         "coding-agents"
       ],
-      "title": "Claude Code v2.1.358 released",
+      "title": "Claude Code improves Git Bash removal checks on Windows",
       "type": "News Brief"
     },
     {
