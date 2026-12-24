@@ -9,7 +9,7 @@ maintainer: unassigned
 sources:
   - id: skill-format
     title: Agent Skills specification
-    resource: https://agentskills.io/specification
+    resource: https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx
 ---
 
 # Validate an Agent Skill before sharing it
@@ -71,4 +71,4 @@ narrow the description and repeat both checks.
 - [AI index](../index.md)
 - [Repository index](../../../README.md)
 
-[^skill-format]: [Agent Skills specification](https://agentskills.io/specification)
+[^skill-format]: [Agent Skills specification](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx)
