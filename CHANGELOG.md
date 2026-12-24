@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a news brief on Claude Code auto mode checks for Git Bash on Windows.
+
 - Added a news brief about the Codex CLI reasoning-effort flag.
 
 - Expanded Vault authentication/delivery/lease guidance and SOPS/Sealed Secrets recovery boundaries; added a local 21-check encryption lab with Windows evidence and Linux/Windows CI jobs.
