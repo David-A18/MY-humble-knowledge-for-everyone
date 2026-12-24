@@ -70,4 +70,8 @@ after which it is history rather than current advice.
    [domain allowlist](../../governance/policy/allowed-link-domains.txt).
 4. Run the checks in [AGENTS.md](../../AGENTS.md) and open a pull request.
 
+## Upstream release coverage
+
+- [December 2026 upstream releases](2026/12/index.md#upstream-release-briefs)
+
 [Back to knowledge index](../index.md)
