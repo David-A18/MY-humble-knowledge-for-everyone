@@ -16,6 +16,7 @@ PROJECTS = {
     "openai/codex": ("Codex", ["ai", "ai-tools", "coding-agents"]),
     "anthropics/claude-code": ("Claude Code", ["ai", "ai-tools", "coding-agents"]),
     "modelcontextprotocol/typescript-sdk": ("MCP TypeScript SDK", ["ai-tools", "mcp"]),
+    "modelcontextprotocol/python-sdk": ("MCP Python SDK", ["ai-tools", "mcp", "python"]),
     "modelcontextprotocol/ruby-sdk": ("MCP Ruby SDK", ["ai-tools", "mcp"]),
     "vercel-labs/skills": ("Vercel Skills", ["ai-tools", "agent-skills"]),
     "huggingface/transformers": ("Transformers", ["ai", "ml"]),
