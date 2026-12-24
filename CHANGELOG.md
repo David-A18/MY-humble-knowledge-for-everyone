@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a guide to validating Agent Skills and checking client activation.
+
 - Expanded Vault authentication/delivery/lease guidance and SOPS/Sealed Secrets recovery boundaries; added a local 21-check encryption lab with Windows evidence and Linux/Windows CI jobs.
 
 - Added IAM consumer authorization checks to the EKS-to-MSK guide.

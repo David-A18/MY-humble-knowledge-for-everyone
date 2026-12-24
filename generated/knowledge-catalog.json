@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 327,
+  "concept_count": 328,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -193,6 +193,24 @@
       ],
       "title": "Model Context Protocol",
       "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Check the SKILL.md format and confirm that the target client activates the skill on the right tasks.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/ai-tooling/validate-an-agent-skill.md",
+      "source_ids": [
+        "skill-format"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "ai-tooling",
+        "agent-skills"
+      ],
+      "title": "Validate an Agent Skill before sharing it",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
