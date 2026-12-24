@@ -4992,7 +4992,8 @@
       "source_ids": [
         "debug-service",
         "endpoint-slices",
-        "network-policies"
+        "network-policies",
+        "internal-traffic-policy"
       ],
       "stale_after": null,
       "status": "draft",

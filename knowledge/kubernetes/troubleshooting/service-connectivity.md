@@ -22,6 +22,9 @@ sources:
 - id: network-policies
   title: Network Policies
   resource: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+- id: internal-traffic-policy
+  title: Kubernetes Service internal traffic policy
+  resource: https://kubernetes.io/docs/concepts/services-networking/service-traffic-policy/
 ---
 
 # Service connectivity failures
@@ -55,6 +58,38 @@ endpoint marked both `serving` and `terminating`. Compare the conditions
 across all slices before concluding that a terminating Pod has stopped
 receiving Service traffic.[^endpoint-slices]
 
+### Match each endpoint to its resolved port
+
+For example, a Service can expose port `80` with `targetPort: http`
+while old Pods declare `http` as `8080` and new Pods declare it as
+`9090`. Kubernetes can publish the two port numbers in separate
+EndpointSlices for the same Service.[^debug-service][^endpoint-slices]
+
+When comparing a Service request with a direct endpoint request, take
+the IP and corresponding port from the same EndpointSlice. Test the old
+endpoint on `8080` and the new endpoint on `9090`, using the application's
+documented health path. A shared Service port does not imply a shared
+backend port during the rollout.[^endpoint-slices]
+
+### Check for node-local routing
+
+If the Service works from some Pods but fails from others, compare the
+failing client's node with endpoint placement. Substitute the namespaces,
+client Pod, and Service names.[^endpoint-slices][^internal-traffic-policy]
+
+```bash
+kubectl get pod client -n client-app -o wide
+kubectl get service api -n app -o yaml
+kubectl get endpointslices.discovery.k8s.io -n app -l kubernetes.io/service-name=api -o yaml
+```
+
+If `spec.internalTrafficPolicy` is `Local`, compare the client's node
+with each endpoint's `nodeName` and conditions. A client on a node with
+no eligible local endpoint has no Service backends, even when other
+nodes have ready endpoints. If the policy is `Cluster`, continue with
+the request comparison below and check the Service ports and network
+path.[^internal-traffic-policy][^endpoint-slices]
+
 ## Compare the same request at two layers
 
 These commands send application requests. Use a safe read-only health path with no side effects and the correct protocol; `8080` and `/health` are illustrative.
@@ -82,7 +117,14 @@ Correct the smallest evidenced problem in the owning configuration. Re-test from
 
 ## Evidence and scope
 
-Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace angle-bracket placeholders before running. No live cluster walkthrough was executed for this revision. Record client/server and controller versions during reproduction. Keep diagnostic logs private and redact credentials, customer data, and internal addresses before sharing.
+Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace angle-bracket placeholders before running. Record client/server and controller versions during reproduction. Keep diagnostic logs private and redact credentials, customer data, and internal addresses before sharing.
+
+The [local deployment lab](../../../examples/kubernetes/local-deployment-learning-path/README.md)
+verified in kind that two ready Pods with the same named port appeared in
+EndpointSlices with their respective ports, `8080` and `9090`. The assertion
+checked EndpointSlice metadata. HTTP requests in the lab used a separate
+Service, and node-local routing was outside the fixture's scope.
+[Passing GitHub Actions run](https://github.com/David-A18/MY-humble-knowledge-for-everyone/actions/runs/51403806600/job/158829826569)
 
 ## Related routes
 
@@ -94,3 +136,5 @@ Source review: 2026-10-29. Commands are adaptable diagnostic examples; replace a
 [^debug-service]: [Debug Services](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)
 [^endpoint-slices]: [EndpointSlices](https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions)
 [^network-policies]: [Network Policies](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
+
+[^internal-traffic-policy]: [Kubernetes Service internal traffic policy](https://kubernetes.io/docs/concepts/services-networking/service-traffic-policy/).
