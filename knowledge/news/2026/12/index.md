@@ -18,4 +18,10 @@
 
 - [Claude Code adds REVIEW.md support to local code reviews](claude-code-review-guidance.md) - Check which branch supplies review guidance.
 
+## Upstream release briefs
+
+- [Claude Code improves Git Bash removal checks on Windows](anthropics-claude-code-v2-1-358.md)
+
+- [Codex CLI adds a reasoning-effort flag for exec and review](openai-codex-rust-v0-180-0.md)
+
 [Back to 2026](../index.md)

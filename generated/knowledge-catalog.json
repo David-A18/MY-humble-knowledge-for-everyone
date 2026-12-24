@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 327,
+  "concept_count": 329,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5583,6 +5583,27 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "On Windows, Claude Code can check a Git Bash removal command in auto mode when an earlier directory change determines where the command runs.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/anthropics-claude-code-v2-1-358.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "release",
+        "tagged-commit"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "ai-tools",
+        "coding-agents"
+      ],
+      "title": "Claude Code improves Git Bash removal checks on Windows",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Claude Code 2.1.333 lets local code reviews follow repository guidance from a root REVIEW.md on the default branch.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/claude-code-review-guidance.md",
@@ -5662,6 +5683,28 @@
         "developer-tools"
       ],
       "title": "Kubernetes 1.38 changes kubectl and API compatibility",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Codex CLI 0.180.0 adds a reasoning-effort flag to the exec and review commands.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/openai-codex-rust-v0-180-0.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "release",
+        "tagged-commit"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "open-source",
+        "ai",
+        "ai-tools",
+        "coding-agents"
+      ],
+      "title": "Codex CLI adds a reasoning-effort flag for exec and review",
       "type": "News Brief"
     },
     {
