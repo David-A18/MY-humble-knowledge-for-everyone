@@ -18,4 +18,8 @@
 
 - [Claude Code adds REVIEW.md support to local code reviews](claude-code-review-guidance.md) - Check which branch supplies review guidance.
 
+## Upstream release briefs
+
+- [Codex CLI adds a reasoning-effort flag for exec and review](openai-codex-rust-v0-180-0.md)
+
 [Back to 2026](../index.md)

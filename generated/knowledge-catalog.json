@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 327,
+  "concept_count": 328,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5662,6 +5662,28 @@
         "developer-tools"
       ],
       "title": "Kubernetes 1.38 changes kubectl and API compatibility",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Codex CLI 0.180.0 adds a reasoning-effort flag to the exec and review commands.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/openai-codex-rust-v0-180-0.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "release",
+        "tagged-commit"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "open-source",
+        "ai",
+        "ai-tools",
+        "coding-agents"
+      ],
+      "title": "Codex CLI adds a reasoning-effort flag for exec and review",
       "type": "News Brief"
     },
     {
