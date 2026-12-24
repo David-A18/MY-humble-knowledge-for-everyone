@@ -18,7 +18,29 @@ after which it is history rather than current advice.
 
 ## Briefs
 
-### Latest week of 7 December 2026
+### Latest week of 21 December 2026
+
+- [Attackers exploit flaws in Cisco firewalls, vCenter, and Drupal](2026/12/exploited-flaws-cisco-vcenter-drupal.md) - Patch now, and check exposed systems for earlier access.
+
+- [AI labs find weaknesses in current cryptography and urge a faster post-quantum move](2026/12/ai-labs-post-quantum-cryptography.md) - Start with an inventory of where you use cryptography.
+
+- [Anthropic releases Claude Opus 5.6 and Sonnet 5.6](2026/12/claude-opus-and-sonnet-5-6.md) - Check API calls that turn thinking off before switching.
+
+- [Google releases Gemini Helium for high-volume work](2026/12/google-gemini-helium.md) - Compare output tokens and answers with Hydrogen.
+
+- [OpenAI releases GPT-6.3 Astra with direct audio input](2026/12/openai-gpt-6-3-astra.md) - Watch the price step above 272,000 input tokens.
+
+- [The Fed and the ECB both raise interest rates in December](2026/12/fed-and-ecb-raise-interest-rates.md) - Review 2027 budgets that assume lower borrowing costs.
+
+### Week of 14 December 2026
+
+- [Kubernetes 1.38 changes kubectl and API compatibility](2026/12/kubernetes-138-upgrade-checks.md) - Review CI scripts and API consumers before upgrading.
+
+- [MCP Ruby SDK 1.14 adds beta Tasks support](2026/12/mcp-ruby-sdk-tasks.md) - Check task-based tool calls and input handling before upgrading.
+
+- [Vercel Skills sync stops on invalid package manifests](2026/12/vercel-skills-invalid-manifest.md) - Diagnose root manifest errors before retrying sync.
+
+### Week of 7 December 2026
 
 - [Codex Cloud adds a searchable picker for installed ChatGPT plugins](2026/12/codex-cloud-plugin-picker.md) - Find account plugins in a Cloud session.
 

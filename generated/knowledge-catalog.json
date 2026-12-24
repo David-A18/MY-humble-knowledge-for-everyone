@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 328,
+  "concept_count": 334,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -5453,7 +5453,7 @@
         "fomc-minutes"
       ],
       "stale_after": "2026-12-10",
-      "status": "draft",
+      "status": "deprecated",
       "tags": [
         "news",
         "economy",
@@ -5593,6 +5593,27 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "Anthropic and OpenAI say unreleased models helped find weaknesses in some cryptography used on the internet; US agencies ask organizations to speed up migration.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/ai-labs-post-quantum-cryptography.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "cisa-statement",
+        "labs-statement",
+        "industry-statement"
+      ],
+      "stale_after": "2027-06-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "cryptography"
+      ],
+      "title": "AI labs find weaknesses in current cryptography and urge a faster post-quantum move",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Claude Code 2.1.333 lets local code reviews follow repository guidance from a root REVIEW.md on the default branch.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/claude-code-review-guidance.md",
@@ -5635,6 +5656,27 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "The 21 December release keeps the previous prices, but thinking can no longer be turned off and some sensitive requests go to an earlier model.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/claude-opus-and-sonnet-5-6.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "anthropic-announcement",
+        "claude-code-release"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "llm",
+        "claude-code"
+      ],
+      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Codex CLI 0.177.0 lets Cloud users find installed ChatGPT plugins and mention them from the composer.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/codex-cloud-plugin-picker.md",
@@ -5652,6 +5694,70 @@
         "plugins"
       ],
       "title": "Codex Cloud adds a searchable picker for installed ChatGPT plugins",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Between 15 and 17 December, CISA listed three flaws as exploited that need no login and affect widely used infrastructure software; fixed releases are available.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/exploited-flaws-cisco-vcenter-drupal.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "cisa-kev",
+        "cisco-advisory",
+        "broadcom-advisory",
+        "drupal-advisory"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability"
+      ],
+      "title": "Attackers exploit flaws in Cisco firewalls, vCenter, and Drupal",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The US range is now 4 to 4.25 percent and the ECB deposit rate is 2.75 percent, as both central banks respond to inflation above their 2 percent goals.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/fed-and-ecb-raise-interest-rates.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "fomc-statement",
+        "ecb-decision"
+      ],
+      "stale_after": "2027-02-04",
+      "status": "draft",
+      "tags": [
+        "news",
+        "economy",
+        "interest-rates"
+      ],
+      "title": "The Fed and the ECB both raise interest rates in December",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Gemini Helium, released on 18 December, succeeds Gemini 4 Hydrogen and costs 1.50 US dollars per million input tokens, with a free tier.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/google-gemini-helium.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "google-announcement",
+        "gemini-release-notes",
+        "gemini-pricing"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "llm",
+        "pricing"
+      ],
+      "title": "Google releases Gemini Helium for high-volume work",
       "type": "News Brief"
     },
     {
@@ -5693,6 +5799,27 @@
         "ai-tools"
       ],
       "title": "MCP Ruby SDK 1.14 adds beta Tasks support",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "OpenAI's new flagship model accepts audio directly and can keep working across many tool calls; long requests cost more.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/openai-gpt-6-3-astra.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "openai-announcement",
+        "openai-model-page"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "llm",
+        "pricing"
+      ],
+      "title": "OpenAI releases GPT-6.3 Astra with direct audio input",
       "type": "News Brief"
     },
     {

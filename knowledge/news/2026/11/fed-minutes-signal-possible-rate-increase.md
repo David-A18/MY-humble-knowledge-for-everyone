@@ -3,7 +3,7 @@ type: News Brief
 title: Federal Reserve minutes point to possible rate increases
 description: The Fed held rates at 3.75 to 4 percent in October; minutes released on November 18 show most officials expect further increases may be needed to bring inflation down.
 tags: [news, economy, interest-rates]
-status: draft
+status: deprecated
 audience: Engineering learners and practitioners
 maintainer: unassigned
 published: 2026-11-19
@@ -18,6 +18,10 @@ sources:
 ---
 
 # Federal Reserve minutes point to possible rate increases
+
+> [!NOTE]
+> This brief is out of date. The Fed raised rates on 9 December 2026. Read
+> [the December brief](../12/fed-and-ecb-raise-interest-rates.md).
 
 ## What happened
 
