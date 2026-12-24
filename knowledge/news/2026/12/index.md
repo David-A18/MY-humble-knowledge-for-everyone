@@ -18,4 +18,8 @@
 
 - [Claude Code adds REVIEW.md support to local code reviews](claude-code-review-guidance.md) - Check which branch supplies review guidance.
 
+## Upstream release briefs
+
+- [Claude Code v2.1.358 released](anthropics-claude-code-v2-1-358.md)
+
 [Back to 2026](../index.md)
