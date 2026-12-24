@@ -76,6 +76,9 @@ processing metrics for the same interval. A group can be `Stable` while
 that partition falls behind. A connected member with zero partitions is
 also possible, so check the assignment before adding more consumers.[^kafka-group-positions]
 
+To practice these checks against a local broker, use the
+[data aggregation lab](../../../examples/cross-topic-guides/data-aggregation/README.md).
+
 ## Recovery habits
 
 - Scale consumers only when there are enough partitions to use them.
