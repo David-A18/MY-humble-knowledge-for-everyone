@@ -140,6 +140,17 @@ def main():
                 "late_count": 1, "seen_ids": ["a", "b", "c", "late"]}
             require(client("snapshot") == expected, "Wrong totals, watermark, deduplication or late-event state")
             report["checks"]["fixture_totals_duplicates_and_late_events"] = True
+
+            group_cli = (
+                "exec", "-n", NAMESPACE, "deployment/kafka", "--",
+                "/opt/kafka/bin/kafka-consumer-groups.sh", "--bootstrap-server",
+                "localhost:9092", "--describe", "--group", "kb-aggregate-v1",
+            )
+            state = kube(*group_cli, "--state").stdout
+            require("Stable" in state.split(), "Expected an active, stable fixture group")
+            assignments = kube(*group_cli, "--members", "--verbose").stdout
+            require("orders(0)" in assignments.split(), "Expected a member assigned to orders partition 0")
+            report["checks"]["consumer_group_state_and_assignment_visible"] = True
             broker_uid = pod_for("kafka")["metadata"]["uid"]
             consumer_uid = pod_for("aggregator")["metadata"]["uid"]
             consumer_container = pod_for("aggregator")["status"]["containerStatuses"][0]["containerID"]
