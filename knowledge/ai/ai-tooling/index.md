@@ -27,6 +27,8 @@ Use the smallest surface that solves the problem. A prompt is enough for one-off
 
 ## Related links
 
+- [Community AI projects](../community-projects/index.md)
+- [Recommendations](../recommendations/index.md)
 - [Back to AI index](../index.md)
 - [Back to LLM index](../../llm/index.md)
 - [Back to root index](../../../README.md)
