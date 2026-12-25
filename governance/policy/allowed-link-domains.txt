@@ -14,7 +14,9 @@ argo-cd.readthedocs.io
 argocd-image-updater.readthedocs.io
 arxiv.org
 aws.amazon.com
+azure.status.microsoft
 backstage.io
+bea.gov
 blog.cloudflare.com
 blog.crossplane.io
 blog.google
@@ -26,6 +28,7 @@ cluster-api.sigs.k8s.io
 code.claude.com
 containers.dev
 creativecommons.org
+cve.org
 dev.mysql.com
 developer.hashicorp.com
 developers.cloudflare.com
@@ -101,6 +104,8 @@ sec.cloudapps.cisco.com
 secrets-store-csi-driver.sigs.k8s.io
 spec.openapis.org
 sre.google
+status.hashicorp.com
+support.apple.com
 support.broadcom.com
 techdocs.akamai.com
 trivy.dev
