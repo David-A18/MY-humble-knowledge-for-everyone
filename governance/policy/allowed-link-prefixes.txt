@@ -17,3 +17,32 @@ https://www.youtube.com/watch?v=aWRWKnniqeM
 https://www.youtube.com/watch?v=jw8mMslpqOI
 https://www.youtube.com/watch?v=tbMCWp7rsk8
 https://www.youtube.com/results?search_query=Crossplane+Ep2+AWS+Resource+Control
+
+# The talk behind the Recommendations section, on the Anthropic channel, and the two
+# write-ups its summary was checked against.
+https://www.youtube.com/watch?v=6eBSHbLKuN0
+https://www.nibzard.com/claude-code
+https://explainx.ai/blog/boris-cherny-mastering-claude-code-30-minutes-talk-tips-claude-md-plan-first-2026
+
+# Independent tests and reviews quoted by the community project pages.
+https://blog.jetbrains.com/ai/2026/07/ponytail-skill-claude-tested/
+https://upstash.com/blog/ponytail-claude-code-benchmark
+https://pawelmiech.com/ai/claude-code/llm/fact-check/2026/12/15/omniroute-1-6-billion-free-tokens.html
+
+# Hacker News discussions credited as opinions by the community project pages.
+https://news.ycombinator.com/item?id=45405584
+https://news.ycombinator.com/item?id=46182031
+https://news.ycombinator.com/item?id=47398199
+https://news.ycombinator.com/item?id=47734871
+https://news.ycombinator.com/item?id=47786436
+https://news.ycombinator.com/item?id=47798878
+https://news.ycombinator.com/item?id=47952362
+https://news.ycombinator.com/item?id=48015397
+https://news.ycombinator.com/item?id=48463395
+https://news.ycombinator.com/item?id=48527946
+https://news.ycombinator.com/item?id=48842459
+https://news.ycombinator.com/item?id=49166984
+https://news.ycombinator.com/item?id=49231184
+https://news.ycombinator.com/item?id=50116806
+https://news.ycombinator.com/item?id=50442899
+https://news.ycombinator.com/item?id=50779783
