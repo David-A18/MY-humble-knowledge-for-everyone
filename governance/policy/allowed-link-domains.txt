@@ -7,6 +7,8 @@
 # individual URLs in allowed-link-prefixes.txt instead.
 #
 # Initial list: every domain already linked from reviewed content on 2026-11-19.
+ai.google.dev
+anthropic.com
 apisix.apache.org
 argo-cd.readthedocs.io
 argocd-image-updater.readthedocs.io
@@ -14,6 +16,7 @@ arxiv.org
 aws.amazon.com
 backstage.io
 blog.crossplane.io
+blog.google
 cert-manager.io
 cisa.gov
 cli.github.com
@@ -38,7 +41,9 @@ docs.px.dev
 docs.python.org
 docs.sonarsource.com
 docs.upbound.io
+drupal.org
 ebpf.io
+ecb.europa.eu
 eur-lex.europa.eu
 external-secrets.io
 falco.org
@@ -89,9 +94,11 @@ platform.claude.com
 platformengineering.org
 prometheus.io
 registry.terraform.io
+sec.cloudapps.cisco.com
 secrets-store-csi-driver.sigs.k8s.io
 spec.openapis.org
 sre.google
+support.broadcom.com
 techdocs.akamai.com
 trivy.dev
 vector.dev
