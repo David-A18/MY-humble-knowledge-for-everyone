@@ -64,7 +64,7 @@ For account ownership and workforce permissions, use [AWS governance and human a
 
 ## AI and architecture
 
-- [AI](ai/index.md) - AI systems, tooling, MCP, knowledge bases, and safe engineering use. Agent workflows, ML, and MLOps are planned topics in the [roadmap](../ROADMAP.md).
+- [AI](ai/index.md) - AI systems, tooling, MCP, knowledge bases, community projects with credit to their makers, recommendations, and safe engineering use. Agent workflows, ML, and MLOps are planned topics in the [roadmap](../ROADMAP.md).
 - [LLM](llm/index.md) - Retrieval-augmented generation (RAG): retrieval, citations, grounded answers, evaluation, and a local Python lab.
 - [Solutions architect](solutions-architect/index.md) - Design trade-offs, proofs of concept, and architecture reviews.
 - [Cross-topic guides](cross-topic-guides/index.md) - End-to-end workflows across technologies.

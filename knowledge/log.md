@@ -1,5 +1,9 @@
 # Knowledge bundle log
 
+## 2026-12-25
+
+- Added a community AI projects section with seventeen pages on open projects, their authors, licences, use, opinions and limits, plus a credits page, and a Recommendations section with two pages on working with Claude Code.
+
 ## 2026-12-17
 
 - Expanded Vault and GitOps encryption guidance, and added a local 21-check SOPS/kubeseal key, integrity, scope and recovery exercise with synthetic private files and explicit execution limits.
