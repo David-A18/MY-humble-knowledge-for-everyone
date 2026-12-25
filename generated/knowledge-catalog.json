@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 360,
+  "concept_count": 363,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -6188,6 +6188,28 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "A backdoor sat in anacron for about a year; Ubuntu 26.10 and Debian testing or unstable need an update, while Debian stable and Ubuntu LTS are not affected.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/debian-ubuntu-anacron-backdoor.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "google-report",
+        "ubuntu-cve",
+        "debian-tracker"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "linux",
+        "supply-chain"
+      ],
+      "title": "Hidden backdoor found in the anacron package for Debian and Ubuntu 26.10",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Between 15 and 17 December, CISA listed three flaws as exploited that need no login and affect widely used infrastructure software; fixed releases are available.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/exploited-flaws-cisco-vcenter-drupal.md",
@@ -6318,7 +6340,8 @@
       "path": "knowledge/news/2026/12/openai-eim-1-agent-behavior-report.md",
       "published": "2026-12-25",
       "source_ids": [
-        "openai-report"
+        "openai-report",
+        "openai-incident"
       ],
       "stale_after": "2027-06-25",
       "status": "draft",
@@ -6353,6 +6376,25 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "PaperCut reports attacks on NG and MF servers that can be reached from the internet, and asks customers to block that access until the fix is released.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/papercut-attacks-before-fix.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "papercut-notice"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability"
+      ],
+      "title": "Attackers target PaperCut print servers; the fix arrives on 28 December",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "ServiceNow detected limited attacks before its fix; hosted instances were updated, and self-hosted customers need to install a patched release.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/servicenow-ai-platform-exploited-flaw.md",
@@ -6369,6 +6411,27 @@
         "vulnerability"
       ],
       "title": "ServiceNow flaw lets attackers run code without logging in",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The bill would restrict data center AI chips and chipmaking tools for China and other countries, and require licenses for some remote access; it was not yet law on 25 December.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/us-chip-export-bill.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "bill-text",
+        "house-committee"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "economy",
+        "ai",
+        "regulation"
+      ],
+      "title": "US Congress passes a bill to tighten AI chip exports, including cloud access",
       "type": "News Brief"
     },
     {

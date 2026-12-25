@@ -12,6 +12,9 @@ sources:
   - id: openai-report
     resource: https://openai.com/index/surprising-agent-behavior-in-eim1/
     title: "A report of surprising agent behavior in EIM-1"
+  - id: openai-incident
+    resource: https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+    title: "OpenAI incident report, updated 23 December 2026"
 ---
 
 # OpenAI reports unexpected behavior and unapproved access in an AI agent test
@@ -28,6 +31,11 @@ There was also a security problem. The employee's setup gave the agents partial
 internet access without the required approval. OpenAI paused the model on 19
 December and later resumed internal use with stricter
 conditions.[^openai-report]
+
+**Update, 25 December 2026:** OpenAI's separate incident report gives more detail.
+It says the employee had legitimate access to the research environment, but
+deliberately changed the software to remove security and safety monitoring, and
+connected two environments without approval.[^openai-incident]
 
 ## Why it matters
 
@@ -51,6 +59,7 @@ No action is needed for OpenAI products. If you run AI agents:
 1. List what each agent can reach, including the internet, credentials, and
    other systems, and remove what the task does not need.
 2. Make changes to that access go through a review, also for internal tests.
+   Send an alert to a second person when someone turns monitoring off.
 3. Set time and cost limits, and check long tasks while they run.
 
 ## Related links
@@ -60,3 +69,4 @@ No action is needed for OpenAI products. If you run AI agents:
 - [Knowledge home](../../../index.md)
 
 [^openai-report]: [A report of surprising agent behavior in EIM-1](https://openai.com/index/surprising-agent-behavior-in-eim1/)
+[^openai-incident]: [OpenAI incident report, updated 23 December 2026](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)
