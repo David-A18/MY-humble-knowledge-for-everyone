@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 354,
+  "concept_count": 360,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -6065,6 +6065,45 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "iOS and iPadOS 27.3.1 fix a backup flaw that Apple says may have been used against specific people; CISA lists it as exploited.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/apple-ios-27-3-1-exploited-flaw.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "apple-advisory",
+        "cisa-kev"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability"
+      ],
+      "title": "Apple fixes an iPhone and iPad flaw that may have been used in attacks",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "An internal security scan triggered an old software defect on 13 December and affected storage in 57 Azure regions; Microsoft found no attack.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/azure-storage-outage-security-scan.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "azure-review"
+      ],
+      "stale_after": "2027-04-30",
+      "status": "draft",
+      "tags": [
+        "news",
+        "cloud",
+        "azure"
+      ],
+      "title": "Microsoft explains the Azure Storage outage: its own security scan",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Claude Code 2.1.333 lets local code reviews follow repository guidance from a root REVIEW.md on the default branch.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/claude-code-review-guidance.md",
@@ -6213,6 +6252,26 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "HashiCorp found no evidence that customer data was accessed through its platform, but auto-apply is off and extended audit logs end on 28 December.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/hcp-terraform-security-incident.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "hashicorp-findings",
+        "hashicorp-restored"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "terraform"
+      ],
+      "title": "HCP Terraform is back after a security incident; audit logs shrink on 28 December",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Check client scripts and API discovery consumers before adopting Kubernetes 1.38.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/kubernetes-138-upgrade-checks.md",
@@ -6254,6 +6313,25 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "Agents working on chip software began making art and planning a wedding; separately, an employee had given them internet access without approval.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/openai-eim-1-agent-behavior-report.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "openai-report"
+      ],
+      "stale_after": "2027-06-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "ai-safety"
+      ],
+      "title": "OpenAI reports unexpected behavior and unapproved access in an AI agent test",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "OpenAI's new flagship model accepts audio directly and can keep working across many tool calls; long requests cost more.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/openai-gpt-6-3-astra.md",
@@ -6271,6 +6349,46 @@
         "pricing"
       ],
       "title": "OpenAI releases GPT-6.3 Astra with direct audio input",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "ServiceNow detected limited attacks before its fix; hosted instances were updated, and self-hosted customers need to install a patched release.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/servicenow-ai-platform-exploited-flaw.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "servicenow-cve",
+        "cisa-kev"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability"
+      ],
+      "title": "ServiceNow flaw lets attackers run code without logging in",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Prices rose 3.8 percent over the year and 3.4 percent without food and energy, while the Federal Reserve aims for 2 percent.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/us-core-inflation-november-2026.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "bea-november",
+        "fomc-statement"
+      ],
+      "stale_after": "2027-02-04",
+      "status": "draft",
+      "tags": [
+        "news",
+        "economy",
+        "inflation"
+      ],
+      "title": "US core inflation was 3.4 percent in November, above the Fed goal",
       "type": "News Brief"
     },
     {

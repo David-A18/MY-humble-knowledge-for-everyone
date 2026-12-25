@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added six news briefs dated 25 December on the HCP Terraform incident, exploited Apple and ServiceNow flaws, the Azure Storage outage, the OpenAI EIM-1 report, and US inflation.
+
 - Added two AI sections: community projects, which explains and credits seventeen open projects and ideas made by other people, and Recommendations, which covers the Claude Code talk by its creator and what has changed since.
 
 - Added Velero 1.19 plugin matching and Restic removal warnings, and Crossplane 2.5 upgrade checks.
