@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 340,
+  "concept_count": 360,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -193,6 +193,457 @@
       ],
       "title": "Model Context Protocol",
       "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A free set of skills that makes a coding agent plan, test and review its work. What is inside, how to install one skill or all, and what experienced users say.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/agent-skills.md",
+      "source_ids": [
+        "repo",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "agent-skills",
+        "coding-agents",
+        "code-review"
+      ],
+      "title": "Agent Skills by Addy Osmani: engineering habits for coding agents",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Mods are small programs that add panels, commands and checks inside Claude Code. How to try one, how to check it first, how to turn mods off, and where to find them.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/claude-code-mods.md",
+      "source_ids": [
+        "docs",
+        "samples",
+        "list"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "claude-code",
+        "plugins",
+        "security"
+      ],
+      "title": "Claude Code mods: change how Claude Code looks and works",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Affaan Mustafa's guides and toolkit for Claude Code: context, memory, evaluation, parallel work and security, explained simply, with measured costs and criticism.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/everything-claude-code.md",
+      "source_ids": [
+        "repo",
+        "short",
+        "long",
+        "security",
+        "cost",
+        "hn",
+        "best"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "claude-code",
+        "coding-agents",
+        "security"
+      ],
+      "title": "Everything Claude Code: lessons from a hackathon winner",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Ponytail tells a coding agent to reuse what exists and write only what is needed. How to install it, and what two independent tests found compared with its author's claims.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/ponytail.md",
+      "source_ids": [
+        "repo",
+        "jetbrains",
+        "upstash",
+        "issue",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "coding-agents",
+        "tokens",
+        "agent-skills"
+      ],
+      "title": "Ponytail: make a coding agent write less code",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The parts of a good agent skill, based on the anatomy guide in Addy Osmani's Agent Skills: file layout, description, steps, excuses, warning signs and proof.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/skill-anatomy.md",
+      "source_ids": [
+        "anatomy",
+        "wiki",
+        "docs"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "agent-skills",
+        "how-to",
+        "prompting"
+      ],
+      "title": "How to write a good agent skill: the skill anatomy",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A free community list of tutorials where you build a whole program, in more than twenty languages. How to choose a project, learn from it, and use AI without skipping the lesson.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/learning-by-building/project-based-learning.md",
+      "source_ids": [
+        "repo",
+        "links"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "learning",
+        "programming",
+        "projects"
+      ],
+      "title": "Project Based Learning: learn to code by building something real",
+      "type": "Reference"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "claude-mem records what happened in each Claude Code session and brings back the useful parts in the next one. How to install it, privacy settings to change, and limits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/memory-and-search/claude-mem.md",
+      "source_ids": [
+        "repo",
+        "issue",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "claude-code",
+        "memory",
+        "privacy"
+      ],
+      "title": "claude-mem: memory between coding sessions",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Graphify turns a project into a graph of files, functions and links, so an agent can ask how parts connect. How to install the right package, use it, and judge its claims.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/memory-and-search/graphify.md",
+      "source_ids": [
+        "repo",
+        "hn-a",
+        "hn-b"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "knowledge-graph",
+        "coding-agents",
+        "search"
+      ],
+      "title": "Graphify: a map of your code that an agent can ask",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Hybrid search joins exact words with meaning, then re-orders the best results. How it works, and how to use it on your own computer with QMD by Tobi L\u00fctke.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/memory-and-search/qmd-hybrid-search.md",
+      "source_ids": [
+        "repo",
+        "hn-a",
+        "hn-b"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "hybrid-search",
+        "retrieval",
+        "local-ai"
+      ],
+      "title": "Hybrid search on your own notes with QMD",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "colibr\u00ec keeps most of a huge AI model on disk and loads only the parts it needs. How to start, how fast it really is, and when a smaller model is the better choice.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/models-and-training/colibri.md",
+      "source_ids": [
+        "repo",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "local-ai",
+        "inference",
+        "open-models"
+      ],
+      "title": "colibr\u00ec: run very large models on an ordinary computer",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Google Research's Nested Learning explained simply: why AI models forget old skills when they learn new ones, the idea of memories with different speeds, and its limits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/models-and-training/nested-learning.md",
+      "source_ids": [
+        "blog",
+        "paper",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "continual-learning",
+        "research",
+        "memory"
+      ],
+      "title": "Nested Learning: how a model could learn without forgetting",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Soup, by Alpamys Makazhan, adapts an open AI model to your examples from one settings file, even with 4 GB of graphics memory. How to use it, what it needs, and its limits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/models-and-training/soup.md",
+      "source_ids": [
+        "repo",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "fine-tuning",
+        "local-ai",
+        "open-models"
+      ],
+      "title": "Soup: train a model on a small graphics card",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "CLI-Anything, from the HKUDS group, wraps programs such as Blender, GIMP and LibreOffice in commands an AI agent can run. What it does, how to start, and its limits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/tools-and-tokens/cli-anything.md",
+      "source_ids": [
+        "repo",
+        "paper",
+        "pr",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "cli",
+        "coding-agents",
+        "automation"
+      ],
+      "title": "CLI-Anything: let an agent drive desktop software",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Code Mode lets a model write a short program against an API instead of loading every tool. How it works, what it saves, how to connect and build with it, and its risks.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/tools-and-tokens/cloudflare-code-mode.md",
+      "source_ids": [
+        "first",
+        "second",
+        "repo",
+        "docs",
+        "anthropic",
+        "hn-pattern",
+        "hn-build"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "mcp",
+        "tokens",
+        "cloudflare"
+      ],
+      "title": "Cloudflare Code Mode: large MCP servers for about 1,000 tokens",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "OmniRoute is a self-hosted gateway that sends requests to many AI providers and falls back when one fails. How to start, what its free-token figure means, and safe settings.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/tools-and-tokens/omniroute.md",
+      "source_ids": [
+        "repo",
+        "tiers",
+        "check",
+        "issue-free",
+        "issue-first",
+        "issue-ban"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "llm-gateway",
+        "tokens",
+        "self-hosted"
+      ],
+      "title": "OmniRoute: one address for many AI providers",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Eleven Claude skills that scan charts, read news, test a plan and check risk, on a practice account by default. What each does, how to install them, and why to be careful.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/trading-and-markets/day-trader-skill.md",
+      "source_ids": [
+        "repo"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "finance",
+        "agent-skills",
+        "claude-code"
+      ],
+      "title": "Day Trader skill: practise a trading plan with Claude",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Kronos is an open model that continues price charts the way a language model continues text. What it can do, why it does not replace Bloomberg, how to try it, and mixed results.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/trading-and-markets/kronos.md",
+      "source_ids": [
+        "repo",
+        "paper",
+        "good",
+        "bad"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "finance",
+        "forecasting",
+        "open-models"
+      ],
+      "title": "Kronos: an AI model for price charts",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A guide to open AI projects made by other people: what each is for, who made it, its licence and where to find it, and how these pages are written and corrected.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/who-made-these-projects.md",
+      "source_ids": [
+        "mit",
+        "apache"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "credits",
+        "licences",
+        "open-source"
+      ],
+      "title": "Community AI projects: start here, and who made them",
+      "type": "Reference"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Which popular Claude Code advice is out of date and what to do now: commands and keys, project files, permissions, effort, cost, long sessions and unattended work.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/recommendations/claude-code-advice-that-changed.md",
+      "source_ids": [
+        "best",
+        "balic",
+        "modes",
+        "costs"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "recommendations",
+        "claude-code",
+        "coding-agents",
+        "best-practices"
+      ],
+      "title": "Claude Code: what has changed since the 2025 talk",
+      "type": "Reference"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Every tip from Boris Cherny's 28-minute talk on Claude Code, in simple words: ask first, plan, let it check its work, share context, automate, and work in parallel.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/recommendations/claude-code-in-30-minutes.md",
+      "source_ids": [
+        "talk",
+        "explainx",
+        "balic",
+        "best",
+        "memory"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "recommendations",
+        "claude-code",
+        "coding-agents",
+        "workflow"
+      ],
+      "title": "Claude Code in 30 minutes: advice from its creator",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",

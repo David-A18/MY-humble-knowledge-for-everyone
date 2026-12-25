@@ -26,3 +26,9 @@ exclude = [
   # protection. developers.openai.com and the system card links are still checked.
   "^https://openai\\.com/index/.*$",
 ]
+
+# Hacker News answers 503 to parallel requests, so ask for one page at a time.
+# Every link there is still checked. Host tables must stay at the end of the file.
+[hosts."news.ycombinator.com"]
+concurrency = 1
+request_interval = "2s"

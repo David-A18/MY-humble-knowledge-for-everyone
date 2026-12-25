@@ -17,6 +17,7 @@ aws.amazon.com
 azure.status.microsoft
 backstage.io
 bea.gov
+blog.cloudflare.com
 blog.crossplane.io
 blog.google
 cert-manager.io
@@ -30,6 +31,7 @@ creativecommons.org
 cve.org
 dev.mysql.com
 developer.hashicorp.com
+developers.cloudflare.com
 developers.openai.com
 diataxis.fr
 docs.astro.build
@@ -97,6 +99,7 @@ platform.claude.com
 platformengineering.org
 prometheus.io
 registry.terraform.io
+research.google
 sec.cloudapps.cisco.com
 secrets-store-csi-driver.sigs.k8s.io
 spec.openapis.org
