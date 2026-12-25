@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added six news briefs dated 25 December on the HCP Terraform incident, exploited Apple and ServiceNow flaws, the Azure Storage outage, the OpenAI EIM-1 report, and US inflation.
+
 - Added Velero 1.19 plugin matching and Restic removal warnings, and Crossplane 2.5 upgrade checks.
 
 - Added six December news briefs on exploited security flaws, post-quantum migration, new Claude, Gemini, and OpenAI models, and interest rates. Marked the November Federal Reserve brief as deprecated and listed the week of 14 December on the News page.

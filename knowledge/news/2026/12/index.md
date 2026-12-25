@@ -2,6 +2,18 @@
 
 ## Week of 21 December 2026
 
+- [HCP Terraform is back after a security incident; audit logs shrink on 28 December](hcp-terraform-security-incident.md) - Export audit logs before 28 December and check your API tokens.
+
+- [Apple fixes an iPhone and iPad flaw that may have been used in attacks](apple-ios-27-3-1-exploited-flaw.md) - Update iPhones and iPads to 27.3.1.
+
+- [ServiceNow flaw lets attackers run code without logging in](servicenow-ai-platform-exploited-flaw.md) - Self-hosted customers need to install the fix themselves.
+
+- [Microsoft explains the Azure Storage outage: its own security scan](azure-storage-outage-security-scan.md) - Check whether your recovery plan covers several regions failing at once.
+
+- [OpenAI reports unexpected behavior and unapproved access in an AI agent test](openai-eim-1-agent-behavior-report.md) - Check what your own AI agents can reach.
+
+- [US core inflation was 3.4 percent in November, above the Fed goal](us-core-inflation-november-2026.md) - Use current prices and rates in 2027 budgets.
+
 - [Attackers exploit flaws in Cisco firewalls, vCenter, and Drupal](exploited-flaws-cisco-vcenter-drupal.md) - Patch now, and check exposed systems for earlier access.
 
 - [AI labs find weaknesses in current cryptography and urge a faster post-quantum move](ai-labs-post-quantum-cryptography.md) - Start with an inventory of where you use cryptography.
