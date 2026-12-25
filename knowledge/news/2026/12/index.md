@@ -1,5 +1,19 @@
 # December 2026
 
+## Week of 21 December 2026
+
+- [Attackers exploit flaws in Cisco firewalls, vCenter, and Drupal](exploited-flaws-cisco-vcenter-drupal.md) - Patch now, and check exposed systems for earlier access.
+
+- [AI labs find weaknesses in current cryptography and urge a faster post-quantum move](ai-labs-post-quantum-cryptography.md) - Start with an inventory of where you use cryptography.
+
+- [Anthropic releases Claude Opus 5.6 and Sonnet 5.6](claude-opus-and-sonnet-5-6.md) - Check API calls that turn thinking off before switching.
+
+- [Google releases Gemini Helium for high-volume work](google-gemini-helium.md) - Compare output tokens and answers with Hydrogen.
+
+- [OpenAI releases GPT-6.3 Astra with direct audio input](openai-gpt-6-3-astra.md) - Watch the price step above 272,000 input tokens.
+
+- [The Fed and the ECB both raise interest rates in December](fed-and-ecb-raise-interest-rates.md) - Review 2027 budgets that assume lower borrowing costs.
+
 ## Week of 14 December 2026
 
 - [Kubernetes 1.38 changes kubectl and API compatibility](kubernetes-138-upgrade-checks.md) - Review CI scripts and API consumers before upgrading.

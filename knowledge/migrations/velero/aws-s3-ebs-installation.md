@@ -176,6 +176,24 @@ What it does: defines the snapshot class Velero can use for EBS CSI-backed PVC s
 
 The exact command depends on whether you use Helm or `velero install`. The important settings are the AWS plugin image, S3 backup storage location, AWS region, EBS snapshot location, and CSI feature flag.
 
+### Match the plugin to the Velero version
+
+Each AWS plugin series supports one Velero series. The examples on this page use
+Velero v1.18 with plugin v1.14.
+
+| Velero | AWS plugin |
+| --- | --- |
+| v1.19.x | v1.15.x |
+| v1.18.x | v1.14.x |
+
+Source: [AWS plugin compatibility table](https://github.com/velero-io/velero-plugin-for-aws#compatibility).
+
+Velero v1.19.0 was released on 23 November 2026. The `velero install` command
+installs the version of your CLI, so run `velero version --client-only` first
+and choose the matching plugin. If you upgrade from v1.18, read the
+[Restic warning](backup-restore-workflows.md#before-you-upgrade-to-velero-119)
+first.
+
 ### Install with Helm values
 
 ```yaml
