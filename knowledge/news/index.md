@@ -20,6 +20,12 @@ after which it is history rather than current advice.
 
 ### Latest week of 21 December 2026
 
+- [Attackers target PaperCut print servers; the fix arrives on 28 December](2026/12/papercut-attacks-before-fix.md) - Block internet access to the server now and plan the update.
+
+- [Hidden backdoor found in the anacron package for Debian and Ubuntu 26.10](2026/12/debian-ubuntu-anacron-backdoor.md) - Update Ubuntu 26.10 and Debian testing or unstable.
+
+- [US Congress passes a bill to tighten AI chip exports, including cloud access](2026/12/us-chip-export-bill.md) - Check customer locations if you sell or host GPU capacity.
+
 - [HCP Terraform is back after a security incident; audit logs shrink on 28 December](2026/12/hcp-terraform-security-incident.md) - Export audit logs before 28 December and check your API tokens.
 
 - [Apple fixes an iPhone and iPad flaw that may have been used in attacks](2026/12/apple-ios-27-3-1-exploited-flaw.md) - Update iPhones and iPads to 27.3.1.
