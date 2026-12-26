@@ -2,6 +2,12 @@
 
 ## Week of 21 December 2026
 
+- [Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus](pypi-attacks-adalflow-pymilvus.md) - Check lockfiles and images, and change exposed credentials.
+
+- [Blackboard takes its learning platform offline worldwide after a security incident](blackboard-offline-security-incident.md) - Follow your institution and the status page.
+
+- [Proxmox fixes flaws that let console users take over the host](proxmox-console-root-flaws.md) - Update Proxmox VE 9 nodes, and plan to leave version 8.
+
 - [Attackers target PaperCut print servers; the fix arrives on 28 December](papercut-attacks-before-fix.md) - Block internet access to the server now and plan the update.
 
 - [Hidden backdoor found in the anacron package for Debian and Ubuntu 26.10](debian-ubuntu-anacron-backdoor.md) - Update Ubuntu 26.10 and Debian testing or unstable.

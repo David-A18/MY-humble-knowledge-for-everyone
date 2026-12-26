@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added three news briefs dated 26 December on malicious AdalFlow and PyMilvus releases, the Blackboard outage, and Proxmox VE console flaws.
+
 - Added three news briefs dated 25 December on PaperCut attacks, the anacron backdoor, and the US chip export bill. Updated the OpenAI EIM-1 brief with details from the incident report.
 
 - Added six news briefs dated 25 December on the HCP Terraform incident, exploited Apple and ServiceNow flaws, the Azure Storage outage, the OpenAI EIM-1 report, and US inflation.
