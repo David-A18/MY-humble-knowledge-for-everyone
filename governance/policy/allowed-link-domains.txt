@@ -55,6 +55,7 @@ falco.org
 federalreserve.gov
 fluxcd.io
 foreignaffairs.house.gov
+forum.proxmox.com
 gateway-api.sigs.k8s.io
 genai.owasp.org
 getbootstrap.com
@@ -83,6 +84,7 @@ learn.microsoft.com
 mariadb.com
 marketplace.upbound.io
 mermaid.js.org
+milvus.io
 mkdocs.org
 modelcontextprotocol.io
 nginx.org
@@ -106,6 +108,7 @@ secrets-store-csi-driver.sigs.k8s.io
 security-tracker.debian.org
 spec.openapis.org
 sre.google
+status.blackboard.com
 status.hashicorp.com
 support.apple.com
 support.broadcom.com
@@ -127,6 +130,7 @@ www.papercut.com
 www.postgresql.org
 www.rfc-editor.org
 www.sqlite.org
+www.stepsecurity.io
 www.upbound.io
 www.w3.org
 www.writethedocs.org
