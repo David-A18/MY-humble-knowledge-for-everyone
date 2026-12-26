@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 363,
+  "concept_count": 366,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -6104,6 +6104,26 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "Blackboard LMS went offline on 26 December while the company investigates, which affects students and teachers who use the hosted service.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/blackboard-offline-security-incident.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "blackboard-status"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "cloud",
+        "education"
+      ],
+      "title": "Blackboard takes its learning platform offline worldwide after a security incident",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Claude Code 2.1.333 lets local code reviews follow repository guidance from a root REVIEW.md on the default branch.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/claude-code-review-guidance.md",
@@ -6391,6 +6411,50 @@
         "vulnerability"
       ],
       "title": "Attackers target PaperCut print servers; the fix arrives on 28 December",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Someone with console access to one guest could run commands as root on the Proxmox VE host; updated packages are available for version 9.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/proxmox-console-root-flaws.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "proxmox-advisories",
+        "console-analysis"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "virtualization"
+      ],
+      "title": "Proxmox fixes flaws that let console users take over the host",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Bad versions of AdalFlow and PyMilvus on PyPI ran credential-stealing code on import, so anyone who imported them needs to act.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/pypi-attacks-adalflow-pymilvus.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "adalflow-advisory",
+        "adalflow-analysis",
+        "milvus-advisory"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "supply-chain",
+        "python",
+        "ai"
+      ],
+      "title": "Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus",
       "type": "News Brief"
     },
     {
