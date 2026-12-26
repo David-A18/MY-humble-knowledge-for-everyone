@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 366,
+  "concept_count": 369,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -6252,6 +6252,29 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "Attackers copied popular agent skills and pushed them to the top of the skills.sh lists, so anyone who installed skills in December should check the source.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/fake-agent-skills-skills-sh.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "vercel-bulletin",
+        "jfrog-analysis"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "ai-tools",
+        "agent-skills",
+        "security",
+        "supply-chain"
+      ],
+      "title": "Thousands of fake AI agent skills on skills.sh carried Windows malware",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "The US range is now 4 to 4.25 percent and the ECB deposit rate is 2.75 percent, as both central banks respond to inflation above their 2 percent goals.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/fed-and-ecb-raise-interest-rates.md",
@@ -6351,6 +6374,29 @@
         "ai-tools"
       ],
       "title": "MCP Ruby SDK 1.14 adds beta Tasks support",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A critical flaw in self-hosted MongoDB Ops Manager can give an attacker full control without a login, and versions 8.0.29 and 9.0.3 fix it.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/mongodb-ops-manager-password-reset-flaw.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "cve-record",
+        "release-notes",
+        "configuration"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "databases",
+        "mongodb"
+      ],
+      "title": "MongoDB Ops Manager flaw lets strangers reset the main administrator password",
       "type": "News Brief"
     },
     {
@@ -6559,6 +6605,28 @@
         "open-source"
       ],
       "title": "Vercel Skills sync stops on invalid package manifests",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A weakness in SMB signing lets an attacker on the network path change shared files, and Windows administrators need a workaround until Microsoft releases an update.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/windows-samba-smb-signing-flaw.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "microsoft-advisory",
+        "samba-advisory"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "windows",
+        "linux"
+      ],
+      "title": "File-sharing flaw in Windows has no fix yet; Samba already has one",
       "type": "News Brief"
     },
     {

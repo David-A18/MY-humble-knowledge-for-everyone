@@ -20,6 +20,12 @@ after which it is history rather than current advice.
 
 ### Latest week of 21 December 2026
 
+- [Thousands of fake AI agent skills on skills.sh carried Windows malware](2026/12/fake-agent-skills-skills-sh.md) - Check where your installed skills came from.
+
+- [File-sharing flaw in Windows has no fix yet; Samba already has one](2026/12/windows-samba-smb-signing-flaw.md) - Update Samba, and choose a workaround for Windows.
+
+- [MongoDB Ops Manager flaw lets strangers reset the main administrator password](2026/12/mongodb-ops-manager-password-reset-flaw.md) - Update to 8.0.29 or 9.0.3.
+
 - [Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus](2026/12/pypi-attacks-adalflow-pymilvus.md) - Check lockfiles and images, and change exposed credentials.
 
 - [Blackboard takes its learning platform offline worldwide after a security incident](2026/12/blackboard-offline-security-incident.md) - Follow your institution and the status page.

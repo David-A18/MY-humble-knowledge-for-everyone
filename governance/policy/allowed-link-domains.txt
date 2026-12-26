@@ -87,6 +87,7 @@ mermaid.js.org
 milvus.io
 mkdocs.org
 modelcontextprotocol.io
+msrc.microsoft.com
 nginx.org
 oeil.europarl.europa.eu
 ona.com
@@ -103,6 +104,7 @@ platformengineering.org
 prometheus.io
 registry.terraform.io
 research.google
+research.jfrog.com
 sec.cloudapps.cisco.com
 secrets-store-csi-driver.sigs.k8s.io
 security-tracker.debian.org
@@ -117,6 +119,7 @@ trivy.dev
 ubuntu.com
 vector.dev
 velero.io
+vercel.com
 www.akamai.com
 www.asyncapi.com
 www.conftest.dev
@@ -129,6 +132,7 @@ www.openwall.com
 www.papercut.com
 www.postgresql.org
 www.rfc-editor.org
+www.samba.org
 www.sqlite.org
 www.stepsecurity.io
 www.upbound.io
