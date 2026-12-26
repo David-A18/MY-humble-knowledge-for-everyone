@@ -2,7 +2,7 @@
 type: News Brief
 title: US Congress passes a bill to tighten AI chip exports, including cloud access
 description: The bill would restrict data center AI chips and chipmaking tools for China and other countries, and require licenses for some remote access; it was not yet law on 25 December.
-tags: [news, economy, ai, regulation]
+tags: [news, economy, regulation, semiconductors]
 status: draft
 audience: Engineering learners and practitioners
 maintainer: unassigned
