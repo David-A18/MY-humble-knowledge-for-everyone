@@ -54,6 +54,7 @@ external-secrets.io
 falco.org
 federalreserve.gov
 fluxcd.io
+foreignaffairs.house.gov
 gateway-api.sigs.k8s.io
 genai.owasp.org
 getbootstrap.com
@@ -102,6 +103,7 @@ registry.terraform.io
 research.google
 sec.cloudapps.cisco.com
 secrets-store-csi-driver.sigs.k8s.io
+security-tracker.debian.org
 spec.openapis.org
 sre.google
 status.hashicorp.com
@@ -109,6 +111,7 @@ support.apple.com
 support.broadcom.com
 techdocs.akamai.com
 trivy.dev
+ubuntu.com
 vector.dev
 velero.io
 www.akamai.com
@@ -116,8 +119,11 @@ www.asyncapi.com
 www.conftest.dev
 www.crossplane.io
 www.finops.org
+www.govinfo.gov
 www.mongodb.com
 www.nist.gov
+www.openwall.com
+www.papercut.com
 www.postgresql.org
 www.rfc-editor.org
 www.sqlite.org
