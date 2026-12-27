@@ -81,6 +81,7 @@ kyverno.io
 landscape.cncf.io
 learn.chatgpt.com
 learn.microsoft.com
+legislation.nysenate.gov
 mariadb.com
 marketplace.upbound.io
 mermaid.js.org
@@ -124,6 +125,7 @@ www.akamai.com
 www.asyncapi.com
 www.conftest.dev
 www.crossplane.io
+www.dfs.ny.gov
 www.finops.org
 www.govinfo.gov
 www.mongodb.com

@@ -20,6 +20,12 @@ after which it is history rather than current advice.
 
 ### Latest week of 21 December 2026
 
+- [NemesIIS attacks hit Windows web servers; some Hyper-V systems were not offered the fix](2026/12/nemesiis-net-framework-iis-attacks.md) - Check that the December updates are really installed.
+
+- [Adminer flaw lets strangers run code from the login page](2026/12/adminer-login-page-flaw.md) - Update to 6.3.4 and recreate Docker containers.
+
+- [New York's safety law for the largest AI models starts on 1 January](2026/12/new-york-raise-act-starts.md) - Look for transparency reports when you choose a model.
+
 - [Thousands of fake AI agent skills on skills.sh carried Windows malware](2026/12/fake-agent-skills-skills-sh.md) - Check where your installed skills came from.
 
 - [File-sharing flaw in Windows has no fix yet; Samba already has one](2026/12/windows-samba-smb-signing-flaw.md) - Update Samba, and choose a workaround for Windows.
@@ -28,7 +34,7 @@ after which it is history rather than current advice.
 
 - [Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus](2026/12/pypi-attacks-adalflow-pymilvus.md) - Check lockfiles and images, and change exposed credentials.
 
-- [Blackboard takes its learning platform offline worldwide after a security incident](2026/12/blackboard-offline-security-incident.md) - Follow your institution and the status page.
+- [Blackboard takes its learning platform offline worldwide after a security incident](2026/12/blackboard-offline-security-incident.md) - Service return is planned; follow the status page.
 
 - [Proxmox fixes flaws that let console users take over the host](2026/12/proxmox-console-root-flaws.md) - Update Proxmox VE 9 nodes, and plan to leave version 8.
 

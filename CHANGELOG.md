@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added three news briefs dated 27 December on NemesIIS attacks on Windows web servers, the Adminer login page flaw, and the New York RAISE Act. Updated the Blackboard brief with the restoration plan.
+
 - Added three news briefs dated 26 December on fake agent skills on skills.sh, the SMB signing flaw in Windows and Samba, and the MongoDB Ops Manager password reset flaw.
 
 - Added three news briefs dated 26 December on malicious AdalFlow and PyMilvus releases, the Blackboard outage, and Proxmox VE console flaws.

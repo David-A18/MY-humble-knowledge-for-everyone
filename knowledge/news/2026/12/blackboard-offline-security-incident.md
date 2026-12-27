@@ -23,16 +23,17 @@ Blackboard LMS, the system many universities use for courses and exams. It took
 the service offline as a precaution. The status page lists the hosted (SaaS)
 service as affected, worldwide.[^blackboard-status]
 
-At 16:59 UTC the company reported progress in fixing the problem, but the service
-was still offline.[^blackboard-status] This brief describes the situation at that
-time. Check the status page for the latest news.
+**Update, 27 December, 18:06 UTC:** the company confirmed unauthorized access. It
+planned to start bringing the service back later that day. For most customers, it
+expects this to take 24 to 36 hours after the start. Some customers must change their
+configuration first.[^blackboard-status] Check the status page for the latest news.
 
 ## Why it matters
 
 Students and teachers cannot reach course material, assignments, or grades that
-exist only in Blackboard. Up to that update, the company had not said what caused
-the incident, whether personal data was accessed, or when the service will
-return.[^blackboard-status]
+exist only in Blackboard. The company says it is contacting a limited number of
+customers that were directly affected. On the status page, it has not said what caused
+the incident or whether personal data was taken.[^blackboard-status]
 
 For people who build or run systems, it is a useful example: a provider may turn a
 service off on purpose to limit damage, so a recovery plan needs to cover that
@@ -45,8 +46,10 @@ case too.
 - **Everyone who uses Blackboard:** be careful with emails that mention the
   incident and ask you to log in or reset a password. Go to your institution's
   website yourself.
-- **Administrators:** follow the status page, and list which systems connect to
-  Blackboard and with which credentials, in case you need to change them.
+- **Administrators:** check whether Blackboard has asked you to change your
+  configuration, because access may depend on it. Follow the status page, and list
+  which systems connect to Blackboard and with which credentials, in case you need to
+  change them.
 
 ## Related links
 

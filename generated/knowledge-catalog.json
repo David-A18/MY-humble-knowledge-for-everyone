@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 369,
+  "concept_count": 372,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -6044,6 +6044,29 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "A critical flaw in the Adminer database tool affects versions up to 6.3.3, including older Docker images, and version 6.3.4 fixes it.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/adminer-login-page-flaw.md",
+      "published": "2026-12-27",
+      "source_ids": [
+        "advisory",
+        "release",
+        "docker-image"
+      ],
+      "stale_after": "2027-03-27",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "databases",
+        "docker"
+      ],
+      "title": "Adminer flaw lets strangers run code from the login page",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Anthropic and OpenAI say unreleased models helped find weaknesses in some cryptography used on the internet; US agencies ask organizations to speed up migration.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/ai-labs-post-quantum-cryptography.md",
@@ -6397,6 +6420,50 @@
         "mongodb"
       ],
       "title": "MongoDB Ops Manager flaw lets strangers reset the main administrator password",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Attackers use a critical .NET Framework flaw against IIS web servers, and Microsoft corrected a problem on 23 December that kept the update from Hyper-V systems.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/nemesiis-net-framework-iis-attacks.md",
+      "published": "2026-12-27",
+      "source_ids": [
+        "microsoft-advisory",
+        "cisa-alert"
+      ],
+      "stale_after": "2027-03-27",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "windows",
+        "dotnet"
+      ],
+      "title": "NemesIIS attacks hit Windows web servers; some Hyper-V systems were not offered the fix",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The RAISE Act makes developers of the most powerful AI models publish reports and tell the state about serious safety incidents within 72 hours.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/new-york-raise-act-starts.md",
+      "published": "2026-12-27",
+      "source_ids": [
+        "dfs-developers",
+        "dfs-public",
+        "bill-text"
+      ],
+      "stale_after": "2027-06-27",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "regulation",
+        "ai-safety"
+      ],
+      "title": "New York's safety law for the largest AI models starts on 1 January",
       "type": "News Brief"
     },
     {
