@@ -9,8 +9,10 @@ Thank you for improving this knowledge base. Read [AGENTS.md](AGENTS.md),
 - **Text only.** Knowledge is Markdown (`.md`) under `knowledge/`. Code goes in
   fenced code blocks; runnable lab files go in [examples](examples/README.md) in
   plain-text formats.
-- **No images, video, binaries, archives, or executables.** Use tables, lists, or
-  Mermaid diagrams instead of pictures.
+- **No video, binaries, archives, or executables, and images only from the
+  contributor studio.** Use tables, lists, or Mermaid diagrams instead of
+  pictures. Images sent through the website's contributor studio are the one
+  exception (see the [content policy](governance/content-policy.md)).
 - **Safe links only.** Use `https://` links to domains on the reviewed
   [allowlist](governance/policy/allowed-link-domains.txt). If you need a new
   domain, add it in the same pull request and explain why it is trustworthy.

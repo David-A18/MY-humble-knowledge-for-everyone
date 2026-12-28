@@ -32,8 +32,15 @@ Every file must be valid UTF-8 text. The checks reject:
 
 Outside code blocks and inline code:
 
-- **No images or embedded media.** Explain ideas in text, tables, or
-  [Mermaid](https://mermaid.js.org/) diagrams.
+- **No embedded media, and images only from the contributor studio.** Explain
+  ideas in text, tables, or [Mermaid](https://mermaid.js.org/) diagrams. The one
+  exception is an image sent through the website's contributor studio, which
+  checks it, re-encodes it, and has the owner look at it: a still WebP of at most
+  2048 px a side in an `images/` folder next to the page, written
+  `![description](images/name.webp)` with a description of what it shows. Images
+  must be the contributor's own work, or CC0 or CC BY 4.0 with the source and
+  author named; no identifiable people; screenshots must hide names, emails,
+  account IDs and keys.
 - **No raw HTML**, except the harmless `<br>`, `<details>`, `<summary>`,
   `<kbd>`, `<sub>`, and `<sup>` without attributes.
 - **Links must be safe**, in the text and in frontmatter (`sources[].resource`
