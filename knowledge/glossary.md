@@ -16,6 +16,9 @@ sources:
 - id: vault-leases
   resource: https://developer.hashicorp.com/vault/docs/concepts/lease
   title: Vault leases
+- id: certificate-api
+  resource: https://github.com/cert-manager/cert-manager/blob/v1.22.0/pkg/apis/certmanager/v1/types_certificate.go
+  title: cert-manager Certificate API
 ---
 
 # Glossary
@@ -158,7 +161,8 @@ Common terms used across the knowledge base.
 | BM25 | Lexical relevance-ranking function used by search engines such as SQLite FTS5. |
 | CDK | AWS Cloud Development Kit; constructs that synthesize CloudFormation infrastructure. Try the [paired synthesis lab](cloud/aws/cdk/typescript-and-python-labs.md) and [resource identity guide](cloud/aws/cdk/apps-stacks-and-constructs.md). |
 | CEL | Common Expression Language; bounded expressions used by systems such as kro to connect resource inputs and outputs. |
-| cert-manager | Kubernetes certificate controller managing issuance and renewal through Certificate and Issuer APIs. |
+| cert-manager | Kubernetes certificate issuance/renewal controllers; see [issuance, rotation and trust boundaries](kubernetes/applications-and-tools/platform-tooling/cert-manager.md).[^certificate-api] |
+| Certificate revision | cert-manager status field identifying the currently issued certificate revision; use it with [renewal and consumer checks](kubernetes/applications-and-tools/platform-tooling/certificate-renewal-and-recovery.md).[^certificate-api] |
 | Data aggregation | Combining records into summaries such as grouped counts, sums, or time-window results; try the [Kafka aggregation lab](cross-topic-guides/kubernetes-data-aggregation.md). |
 | Dev Container | Portable development-environment configuration using the Dev Container specification. |
 | Drift | Difference between actual state and the declared intended state. |
@@ -213,3 +217,4 @@ Common terms used across the knowledge base.
 [^sops-key-management]: [SOPS key management](https://getsops.io/docs/usage/key-management/).
 [^sealed-scope]: [Sealed Secrets 0.41.2](https://github.com/bitnami/sealed-secrets/blob/v0.41.2/README.md).
 [^vault-leases]: [Vault leases](https://developer.hashicorp.com/vault/docs/concepts/lease).
+[^certificate-api]: [cert-manager 1.22.0 API](https://github.com/cert-manager/cert-manager/blob/v1.22.0/pkg/apis/certmanager/v1/types_certificate.go).
