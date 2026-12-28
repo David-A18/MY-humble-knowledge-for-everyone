@@ -6,6 +6,10 @@ tags: [cross-topic-guides, kubernetes-on-aws]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: kubernetes-debug-service
+    title: Kubernetes Service troubleshooting
+    resource: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
 ---
 
 # Kubernetes on AWS
@@ -66,7 +70,7 @@ What it does: confirms the AWS principal and checks what that authenticated iden
 | Topic | Practical check | Why it matters |
 | --- | --- | --- |
 | VPC CNI | `kubectl get pods -n kube-system -l k8s-app=aws-node` | Pod networking depends on the CNI. |
-| Services | `kubectl get svc,endpoints -n <namespace>` | Services need matching Ready endpoints. |
+| Services | `kubectl get svc,endpointslices -n <namespace>` | Inspect Services and their backend EndpointSlices.[^kubernetes-debug-service] |
 | Load balancers | `kubectl describe svc <service> -n <namespace>` | LoadBalancer Services create AWS load balancers through controllers or cloud integration. |
 | Ingress | `kubectl get ingress -n <namespace>` | Ingress usually depends on an installed controller. |
 | Network policy | `kubectl get networkpolicy -A` | Policy support depends on the networking implementation. |
@@ -74,12 +78,19 @@ What it does: confirms the AWS principal and checks what that authenticated iden
 ### Debug Service reachability
 
 ```bash
-kubectl get svc,endpoints,endpointslice -n app
 kubectl describe svc web -n app
+kubectl get endpointslices -n app -l kubernetes.io/service-name=web -o yaml
 kubectl get pods -n app --show-labels
 ```
 
-What it does: checks whether the Service selector matches Ready pods and whether endpoints are being created.
+For a Service with a selector, use the label to inspect every
+EndpointSlice for that Service. If there are no backend addresses,
+compare the Service selector with the Pod labels. If the addresses
+are present, check their readiness and compare the endpoint ports
+with the Service's `targetPort`. Test directly against a backend
+Pod's address and port from an approved diagnostic Pod to see
+whether the application responds before investigating the Service
+traffic path.[^kubernetes-debug-service]
 
 ## Add-ons and platform components
 
@@ -153,3 +164,5 @@ What it does: checks claim state, provisioning events, and available StorageClas
 - [AWS index](../cloud/aws/index.md)
 - [Back to cross-topic guides](index.md)
 - [Back to root index](../../README.md)
+
+[^kubernetes-debug-service]: [Kubernetes Service troubleshooting](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/)

@@ -10,6 +10,8 @@ Use the [RAG learning series](../llm/rag/index.md) for retrieval and generation 
 
 | Guide | Use it for |
 | --- | --- |
+| [Community AI projects](community-projects/index.md) | Open projects made by other people: what they do, who made them, how to use them, and what users say. |
+| [Recommendations](recommendations/index.md) | Advice from the people who build the tools, starting with a talk by the creator of Claude Code. |
 | [AI tooling](ai-tooling/index.md) | MCP servers, Claude and Codex custom tools, skills, Markdown knowledge bases, retrieval, OKF, and agent knowledge-base reference architecture. |
 
 ## Expected content

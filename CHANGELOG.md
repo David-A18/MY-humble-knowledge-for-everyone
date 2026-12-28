@@ -6,7 +6,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Expanded cert-manager guidance with versioned rotation defaults, trust/CA lifecycle boundaries and focused renewal/recovery checks; validated the example schema and cmctl help without claiming cluster execution.
+
+- Added three news briefs dated 26 December on fake agent skills on skills.sh, the SMB signing flaw in Windows and Samba, and the MongoDB Ops Manager password reset flaw.
+
+- Added three news briefs dated 26 December on malicious AdalFlow and PyMilvus releases, the Blackboard outage, and Proxmox VE console flaws.
+
+- Added three news briefs dated 25 December on PaperCut attacks, the anacron backdoor, and the US chip export bill. Updated the OpenAI EIM-1 brief with details from the incident report.
+
+- Added six news briefs dated 25 December on the HCP Terraform incident, exploited Apple and ServiceNow flaws, the Azure Storage outage, the OpenAI EIM-1 report, and US inflation.
+
+- Added two AI sections: community projects, which explains and credits seventeen open projects and ideas made by other people, and Recommendations, which covers the Claude Code talk by its creator and what has changed since.
+
+- Added Velero 1.19 plugin matching and Restic removal warnings, and Crossplane 2.5 upgrade checks.
+
+- Added six December news briefs on exploited security flaws, post-quantum migration, new Claude, Gemini, and OpenAI models, and interest rates. Marked the November Federal Reserve brief as deprecated and listed the week of 14 December on the News page.
+
+- Added a synthetic trace troubleshooting check to the observability stack guide.
+
+- Updated the EKS Service troubleshooting example to inspect Service-specific EndpointSlices.
+
+- Added Flux 2.10 object identity upgrade checks to the GitOps on EKS guide.
+
+- Added CloudFront origin TLS troubleshooting to the CDN and EKS guide.
+
 - Expanded Vault authentication/delivery/lease guidance and SOPS/Sealed Secrets recovery boundaries; added a local 21-check encryption lab with Windows evidence and Linux/Windows CI jobs.
+
+- Added a December news brief on beta Tasks support in the MCP Ruby SDK.
 
 - Added IAM consumer authorization checks to the EKS-to-MSK guide.
 

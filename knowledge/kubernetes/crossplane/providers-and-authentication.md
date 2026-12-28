@@ -245,6 +245,19 @@ kubectl apply --dry-run=server -f bucket.yaml
 
 What it does: asks the Kubernetes API server to validate the manifest against installed schemas without creating or updating the resource.
 
+## Before you upgrade to Crossplane 2.5
+
+This page was reviewed against Crossplane v2.4. Version 2.5 was released on
+24 November 2026. Before you upgrade:
+
+- Upgrade one minor version at a time. Move to v2.4 before v2.5.
+- Check your XRDs for fields under `status.crossplane`. Version 2.5 reserves that
+  name for Crossplane on modern composite resources (XRs), so move your own
+  fields elsewhere. Legacy XRs are not affected.
+- Plan to leave v1.20. It reached end of life when v2.5 was released.
+
+Source: [Crossplane v2.5.0 release notes](https://github.com/crossplane/crossplane/releases/tag/v2.5.0).
+
 ## Related links
 
 - [Crossplane](index.md)

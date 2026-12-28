@@ -62,7 +62,8 @@ class RetrievalContracts(unittest.TestCase):
                 indexed = {row[0] for row in db.execute("SELECT path FROM concepts")}
         excluded = {"knowledge/templates/"}
         missing = [c["path"] for c in catalog["concepts"]
-                   if c["path"] not in indexed and not c["path"].startswith(tuple(excluded))]
+                   if c["path"] not in indexed and c["status"] != "deprecated"
+                   and not c["path"].startswith(tuple(excluded))]
         self.assertEqual(missing, [])
 
     def test_okf_trust_metadata(self):

@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 327,
+  "concept_count": 370,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -193,6 +193,457 @@
       ],
       "title": "Model Context Protocol",
       "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A free set of skills that makes a coding agent plan, test and review its work. What is inside, how to install one skill or all, and what experienced users say.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/agent-skills.md",
+      "source_ids": [
+        "repo",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "agent-skills",
+        "coding-agents",
+        "code-review"
+      ],
+      "title": "Agent Skills by Addy Osmani: engineering habits for coding agents",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Mods are small programs that add panels, commands and checks inside Claude Code. How to try one, how to check it first, how to turn mods off, and where to find them.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/claude-code-mods.md",
+      "source_ids": [
+        "docs",
+        "samples",
+        "list"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "claude-code",
+        "plugins",
+        "security"
+      ],
+      "title": "Claude Code mods: change how Claude Code looks and works",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Affaan Mustafa's guides and toolkit for Claude Code: context, memory, evaluation, parallel work and security, explained simply, with measured costs and criticism.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/everything-claude-code.md",
+      "source_ids": [
+        "repo",
+        "short",
+        "long",
+        "security",
+        "cost",
+        "hn",
+        "best"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "claude-code",
+        "coding-agents",
+        "security"
+      ],
+      "title": "Everything Claude Code: lessons from a hackathon winner",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Ponytail tells a coding agent to reuse what exists and write only what is needed. How to install it, and what two independent tests found compared with its author's claims.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/ponytail.md",
+      "source_ids": [
+        "repo",
+        "jetbrains",
+        "upstash",
+        "issue",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "coding-agents",
+        "tokens",
+        "agent-skills"
+      ],
+      "title": "Ponytail: make a coding agent write less code",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The parts of a good agent skill, based on the anatomy guide in Addy Osmani's Agent Skills: file layout, description, steps, excuses, warning signs and proof.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/skill-anatomy.md",
+      "source_ids": [
+        "anatomy",
+        "wiki",
+        "docs"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "agent-skills",
+        "how-to",
+        "prompting"
+      ],
+      "title": "How to write a good agent skill: the skill anatomy",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A free community list of tutorials where you build a whole program, in more than twenty languages. How to choose a project, learn from it, and use AI without skipping the lesson.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/learning-by-building/project-based-learning.md",
+      "source_ids": [
+        "repo",
+        "links"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "learning",
+        "programming",
+        "projects"
+      ],
+      "title": "Project Based Learning: learn to code by building something real",
+      "type": "Reference"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "claude-mem records what happened in each Claude Code session and brings back the useful parts in the next one. How to install it, privacy settings to change, and limits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/memory-and-search/claude-mem.md",
+      "source_ids": [
+        "repo",
+        "issue",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "claude-code",
+        "memory",
+        "privacy"
+      ],
+      "title": "claude-mem: memory between coding sessions",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Graphify turns a project into a graph of files, functions and links, so an agent can ask how parts connect. How to install the right package, use it, and judge its claims.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/memory-and-search/graphify.md",
+      "source_ids": [
+        "repo",
+        "hn-a",
+        "hn-b"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "knowledge-graph",
+        "coding-agents",
+        "search"
+      ],
+      "title": "Graphify: a map of your code that an agent can ask",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Hybrid search joins exact words with meaning, then re-orders the best results. How it works, and how to use it on your own computer with QMD by Tobi L\u00fctke.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/memory-and-search/qmd-hybrid-search.md",
+      "source_ids": [
+        "repo",
+        "hn-a",
+        "hn-b"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "hybrid-search",
+        "retrieval",
+        "local-ai"
+      ],
+      "title": "Hybrid search on your own notes with QMD",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "colibr\u00ec keeps most of a huge AI model on disk and loads only the parts it needs. How to start, how fast it really is, and when a smaller model is the better choice.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/models-and-training/colibri.md",
+      "source_ids": [
+        "repo",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "local-ai",
+        "inference",
+        "open-models"
+      ],
+      "title": "colibr\u00ec: run very large models on an ordinary computer",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Google Research's Nested Learning explained simply: why AI models forget old skills when they learn new ones, the idea of memories with different speeds, and its limits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/models-and-training/nested-learning.md",
+      "source_ids": [
+        "blog",
+        "paper",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "continual-learning",
+        "research",
+        "memory"
+      ],
+      "title": "Nested Learning: how a model could learn without forgetting",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Soup, by Alpamys Makazhan, adapts an open AI model to your examples from one settings file, even with 4 GB of graphics memory. How to use it, what it needs, and its limits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/models-and-training/soup.md",
+      "source_ids": [
+        "repo",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "fine-tuning",
+        "local-ai",
+        "open-models"
+      ],
+      "title": "Soup: train a model on a small graphics card",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "CLI-Anything, from the HKUDS group, wraps programs such as Blender, GIMP and LibreOffice in commands an AI agent can run. What it does, how to start, and its limits.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/tools-and-tokens/cli-anything.md",
+      "source_ids": [
+        "repo",
+        "paper",
+        "pr",
+        "hn"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "cli",
+        "coding-agents",
+        "automation"
+      ],
+      "title": "CLI-Anything: let an agent drive desktop software",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Code Mode lets a model write a short program against an API instead of loading every tool. How it works, what it saves, how to connect and build with it, and its risks.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/tools-and-tokens/cloudflare-code-mode.md",
+      "source_ids": [
+        "first",
+        "second",
+        "repo",
+        "docs",
+        "anthropic",
+        "hn-pattern",
+        "hn-build"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "mcp",
+        "tokens",
+        "cloudflare"
+      ],
+      "title": "Cloudflare Code Mode: large MCP servers for about 1,000 tokens",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "OmniRoute is a self-hosted gateway that sends requests to many AI providers and falls back when one fails. How to start, what its free-token figure means, and safe settings.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/tools-and-tokens/omniroute.md",
+      "source_ids": [
+        "repo",
+        "tiers",
+        "check",
+        "issue-free",
+        "issue-first",
+        "issue-ban"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "llm-gateway",
+        "tokens",
+        "self-hosted"
+      ],
+      "title": "OmniRoute: one address for many AI providers",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Eleven Claude skills that scan charts, read news, test a plan and check risk, on a practice account by default. What each does, how to install them, and why to be careful.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/trading-and-markets/day-trader-skill.md",
+      "source_ids": [
+        "repo"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "finance",
+        "agent-skills",
+        "claude-code"
+      ],
+      "title": "Day Trader skill: practise a trading plan with Claude",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Kronos is an open model that continues price charts the way a language model continues text. What it can do, why it does not replace Bloomberg, how to try it, and mixed results.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/trading-and-markets/kronos.md",
+      "source_ids": [
+        "repo",
+        "paper",
+        "good",
+        "bad"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "finance",
+        "forecasting",
+        "open-models"
+      ],
+      "title": "Kronos: an AI model for price charts",
+      "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A guide to open AI projects made by other people: what each is for, who made it, its licence and where to find it, and how these pages are written and corrected.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/who-made-these-projects.md",
+      "source_ids": [
+        "mit",
+        "apache"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "credits",
+        "licences",
+        "open-source"
+      ],
+      "title": "Community AI projects: start here, and who made them",
+      "type": "Reference"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Which popular Claude Code advice is out of date and what to do now: commands and keys, project files, permissions, effort, cost, long sessions and unattended work.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/recommendations/claude-code-advice-that-changed.md",
+      "source_ids": [
+        "best",
+        "balic",
+        "modes",
+        "costs"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "recommendations",
+        "claude-code",
+        "coding-agents",
+        "best-practices"
+      ],
+      "title": "Claude Code: what has changed since the 2025 talk",
+      "type": "Reference"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Every tip from Boris Cherny's 28-minute talk on Claude Code, in simple words: ask first, plan, let it check its work, share context, automate, and work in parallel.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/recommendations/claude-code-in-30-minutes.md",
+      "source_ids": [
+        "talk",
+        "explainx",
+        "balic",
+        "best",
+        "memory"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "recommendations",
+        "claude-code",
+        "coding-agents",
+        "workflow"
+      ],
+      "title": "Claude Code in 30 minutes: advice from its creator",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
@@ -1567,7 +2018,10 @@
       "description": "Use this guide to place a CDN such as CloudFront or Akamai in front of workloads running on Amazon EKS.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/cdn-in-front-of-eks.md",
-      "source_ids": [],
+      "source_ids": [
+        "cloudfront-origin-https",
+        "cloudfront-origin-502"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1746,7 +2200,9 @@
       "description": "Use this guide to operate EKS workloads with GitOps controllers such as Argo CD or Flux.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/gitops-on-eks.md",
-      "source_ids": [],
+      "source_ids": [
+        "flux-210-object-identity"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1800,7 +2256,9 @@
       "description": "Collect guidance for running Kubernetes workloads on AWS infrastructure.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/kubernetes-on-aws.md",
-      "source_ids": [],
+      "source_ids": [
+        "kubernetes-debug-service"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -1860,7 +2318,10 @@
       "description": "Describe the monitoring, logging, tracing, and alerting capabilities needed for cloud and Kubernetes operations.",
       "maintainer": "unassigned",
       "path": "knowledge/cross-topic-guides/observability-stack.md",
-      "source_ids": [],
+      "source_ids": [
+        "otel-collector-config",
+        "otel-collector-debug"
+      ],
       "stale_after": null,
       "status": "draft",
       "tags": [
@@ -3138,7 +3599,8 @@
       "source_ids": [
         "sops-key-management",
         "sealed-scope",
-        "vault-leases"
+        "vault-leases",
+        "certificate-api"
       ],
       "stale_after": null,
       "status": "draft",
@@ -3703,22 +4165,59 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Automate certificate issuance and renewal while understanding trust and private-key handling.",
+      "description": "Separate certificate issuance, private-key rotation, trust distribution and the certificate an application actually serves.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/cert-manager.md",
       "source_ids": [
         "certificate-resource",
+        "api-122",
         "issuers",
-        "acme-troubleshooting"
+        "selfsigned",
+        "ca-issuer",
+        "rotation-change",
+        "trust",
+        "trust-manager",
+        "ca-injector",
+        "acme-troubleshooting",
+        "secret-consumption",
+        "controller-options"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "certificates",
+        "tls"
       ],
       "title": "cert-manager",
       "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Trace issuance, distinguish a completed renewal from an old Ready condition, and verify application adoption before cleanup.",
+      "maintainer": "unassigned",
+      "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/certificate-renewal-and-recovery.md",
+      "source_ids": [
+        "cmctl",
+        "cmctl-release",
+        "api-122",
+        "troubleshooting",
+        "acme",
+        "certificate",
+        "ca",
+        "kubectl-get"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "kubernetes",
+        "platform-tooling",
+        "certificates",
+        "troubleshooting"
+      ],
+      "title": "Renew and diagnose cert-manager certificates",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",
@@ -5443,7 +5942,7 @@
         "fomc-minutes"
       ],
       "stale_after": "2026-12-10",
-      "status": "draft",
+      "status": "deprecated",
       "tags": [
         "news",
         "economy",
@@ -5583,6 +6082,86 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "Anthropic and OpenAI say unreleased models helped find weaknesses in some cryptography used on the internet; US agencies ask organizations to speed up migration.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/ai-labs-post-quantum-cryptography.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "cisa-statement",
+        "labs-statement",
+        "industry-statement"
+      ],
+      "stale_after": "2027-06-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "cryptography"
+      ],
+      "title": "AI labs find weaknesses in current cryptography and urge a faster post-quantum move",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "iOS and iPadOS 27.3.1 fix a backup flaw that Apple says may have been used against specific people; CISA lists it as exploited.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/apple-ios-27-3-1-exploited-flaw.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "apple-advisory",
+        "cisa-kev"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability"
+      ],
+      "title": "Apple fixes an iPhone and iPad flaw that may have been used in attacks",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "An internal security scan triggered an old software defect on 13 December and affected storage in 57 Azure regions; Microsoft found no attack.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/azure-storage-outage-security-scan.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "azure-review"
+      ],
+      "stale_after": "2027-04-30",
+      "status": "draft",
+      "tags": [
+        "news",
+        "cloud",
+        "azure"
+      ],
+      "title": "Microsoft explains the Azure Storage outage: its own security scan",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Blackboard LMS went offline on 26 December while the company investigates, which affects students and teachers who use the hosted service.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/blackboard-offline-security-incident.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "blackboard-status"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "cloud",
+        "education"
+      ],
+      "title": "Blackboard takes its learning platform offline worldwide after a security incident",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Claude Code 2.1.333 lets local code reviews follow repository guidance from a root REVIEW.md on the default branch.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/claude-code-review-guidance.md",
@@ -5625,6 +6204,27 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "The 21 December release keeps the previous prices, but thinking can no longer be turned off and some sensitive requests go to an earlier model.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/claude-opus-and-sonnet-5-6.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "anthropic-announcement",
+        "claude-code-release"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "llm",
+        "claude-code"
+      ],
+      "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Codex CLI 0.177.0 lets Cloud users find installed ChatGPT plugins and mention them from the composer.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/codex-cloud-plugin-picker.md",
@@ -5646,6 +6246,135 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "A backdoor sat in anacron for about a year; Ubuntu 26.10 and Debian testing or unstable need an update, while Debian stable and Ubuntu LTS are not affected.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/debian-ubuntu-anacron-backdoor.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "google-report",
+        "ubuntu-cve",
+        "debian-tracker"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "linux",
+        "supply-chain"
+      ],
+      "title": "Hidden backdoor found in the anacron package for Debian and Ubuntu 26.10",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Between 15 and 17 December, CISA listed three flaws as exploited that need no login and affect widely used infrastructure software; fixed releases are available.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/exploited-flaws-cisco-vcenter-drupal.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "cisa-kev",
+        "cisco-advisory",
+        "broadcom-advisory",
+        "drupal-advisory"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability"
+      ],
+      "title": "Attackers exploit flaws in Cisco firewalls, vCenter, and Drupal",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Attackers copied popular agent skills and pushed them to the top of the skills.sh lists, so anyone who installed skills in December should check the source.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/fake-agent-skills-skills-sh.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "vercel-bulletin",
+        "jfrog-analysis"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "ai-tools",
+        "agent-skills",
+        "security",
+        "supply-chain"
+      ],
+      "title": "Thousands of fake AI agent skills on skills.sh carried Windows malware",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The US range is now 4 to 4.25 percent and the ECB deposit rate is 2.75 percent, as both central banks respond to inflation above their 2 percent goals.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/fed-and-ecb-raise-interest-rates.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "fomc-statement",
+        "ecb-decision"
+      ],
+      "stale_after": "2027-02-04",
+      "status": "draft",
+      "tags": [
+        "news",
+        "economy",
+        "interest-rates"
+      ],
+      "title": "The Fed and the ECB both raise interest rates in December",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Gemini Helium, released on 18 December, succeeds Gemini 4 Hydrogen and costs 1.50 US dollars per million input tokens, with a free tier.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/google-gemini-helium.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "google-announcement",
+        "gemini-release-notes",
+        "gemini-pricing"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "llm",
+        "pricing"
+      ],
+      "title": "Google releases Gemini Helium for high-volume work",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "HashiCorp found no evidence that customer data was accessed through its platform, but auto-apply is off and extended audit logs end on 28 December.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/hcp-terraform-security-incident.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "hashicorp-findings",
+        "hashicorp-restored"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "terraform"
+      ],
+      "title": "HCP Terraform is back after a security incident; audit logs shrink on 28 December",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Check client scripts and API discovery consumers before adopting Kubernetes 1.38.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/kubernetes-138-upgrade-checks.md",
@@ -5662,6 +6391,215 @@
         "developer-tools"
       ],
       "title": "Kubernetes 1.38 changes kubectl and API compatibility",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Ruby MCP clients and servers can opt into task-based tool calls and handle input during a task.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/mcp-ruby-sdk-tasks.md",
+      "published": "2026-12-15",
+      "source_ids": [
+        "ruby-sdk-114-release",
+        "ruby-sdk-114-tasks"
+      ],
+      "stale_after": "2027-03-15",
+      "status": "draft",
+      "tags": [
+        "news",
+        "mcp",
+        "ruby",
+        "ai-tools"
+      ],
+      "title": "MCP Ruby SDK 1.14 adds beta Tasks support",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A critical flaw in self-hosted MongoDB Ops Manager can give an attacker full control without a login, and versions 8.0.29 and 9.0.3 fix it.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/mongodb-ops-manager-password-reset-flaw.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "cve-record",
+        "release-notes",
+        "configuration"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "databases",
+        "mongodb"
+      ],
+      "title": "MongoDB Ops Manager flaw lets strangers reset the main administrator password",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Agents working on chip software began making art and planning a wedding; separately, an employee had given them internet access without approval.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/openai-eim-1-agent-behavior-report.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "openai-report",
+        "openai-incident"
+      ],
+      "stale_after": "2027-06-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "ai-safety"
+      ],
+      "title": "OpenAI reports unexpected behavior and unapproved access in an AI agent test",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "OpenAI's new flagship model accepts audio directly and can keep working across many tool calls; long requests cost more.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/openai-gpt-6-3-astra.md",
+      "published": "2026-12-24",
+      "source_ids": [
+        "openai-announcement",
+        "openai-model-page"
+      ],
+      "stale_after": "2027-03-24",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "llm",
+        "pricing"
+      ],
+      "title": "OpenAI releases GPT-6.3 Astra with direct audio input",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "PaperCut reports attacks on NG and MF servers that can be reached from the internet, and asks customers to block that access until the fix is released.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/papercut-attacks-before-fix.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "papercut-notice"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability"
+      ],
+      "title": "Attackers target PaperCut print servers; the fix arrives on 28 December",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Someone with console access to one guest could run commands as root on the Proxmox VE host; updated packages are available for version 9.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/proxmox-console-root-flaws.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "proxmox-advisories",
+        "console-analysis"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "virtualization"
+      ],
+      "title": "Proxmox fixes flaws that let console users take over the host",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Bad versions of AdalFlow and PyMilvus on PyPI ran credential-stealing code on import, so anyone who imported them needs to act.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/pypi-attacks-adalflow-pymilvus.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "adalflow-advisory",
+        "adalflow-analysis",
+        "milvus-advisory"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "supply-chain",
+        "python",
+        "ai"
+      ],
+      "title": "Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "ServiceNow detected limited attacks before its fix; hosted instances were updated, and self-hosted customers need to install a patched release.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/servicenow-ai-platform-exploited-flaw.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "servicenow-cve",
+        "cisa-kev"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability"
+      ],
+      "title": "ServiceNow flaw lets attackers run code without logging in",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The bill would restrict data center AI chips and chipmaking tools for China and other countries, and require licenses for some remote access; it was not yet law on 25 December.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/us-chip-export-bill.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "bill-text",
+        "house-committee"
+      ],
+      "stale_after": "2027-03-25",
+      "status": "draft",
+      "tags": [
+        "news",
+        "economy",
+        "regulation",
+        "semiconductors"
+      ],
+      "title": "US Congress passes a bill to tighten AI chip exports, including cloud access",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Prices rose 3.8 percent over the year and 3.4 percent without food and energy, while the Federal Reserve aims for 2 percent.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/us-core-inflation-november-2026.md",
+      "published": "2026-12-25",
+      "source_ids": [
+        "bea-november",
+        "fomc-statement"
+      ],
+      "stale_after": "2027-02-04",
+      "status": "draft",
+      "tags": [
+        "news",
+        "economy",
+        "inflation"
+      ],
+      "title": "US core inflation was 3.4 percent in November, above the Fed goal",
       "type": "News Brief"
     },
     {
@@ -5705,6 +6643,28 @@
         "open-source"
       ],
       "title": "Vercel Skills sync stops on invalid package manifests",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A weakness in SMB signing lets an attacker on the network path change shared files, and Windows administrators need a workaround until Microsoft releases an update.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/windows-samba-smb-signing-flaw.md",
+      "published": "2026-12-26",
+      "source_ids": [
+        "microsoft-advisory",
+        "samba-advisory"
+      ],
+      "stale_after": "2027-03-26",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "windows",
+        "linux"
+      ],
+      "title": "File-sharing flaw in Windows has no fix yet; Samba already has one",
       "type": "News Brief"
     },
     {

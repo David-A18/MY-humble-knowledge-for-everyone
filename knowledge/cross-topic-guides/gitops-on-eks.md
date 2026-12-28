@@ -6,6 +6,10 @@ tags: [cross-topic-guides, gitops-on-eks]
 status: draft
 audience: "Engineering learners and practitioners"
 maintainer: "unassigned"
+sources:
+  - id: flux-210-object-identity
+    title: Flux 2.10 object identity upgrade guidance
+    resource: https://fluxcd.io/blog/2026/10/flux-v2.10.0/#object-identity
 ---
 
 # GitOps on EKS
@@ -30,6 +34,26 @@ Use this guide to operate EKS workloads with GitOps controllers such as Argo CD 
 - Store secrets through a secure secret-management workflow.
 - Avoid manual changes to GitOps-owned resources.
 
+## Check Flux object identity before upgrading to 2.10
+
+Flux 2.10 calls credentials assigned to individual Flux resources
+through `.spec.serviceAccountName` **object identity**. The feature is
+always enabled in 2.10 and the `ObjectLevelWorkloadIdentity` feature
+gate has retired.[^flux-210-object-identity]
+
+Before upgrading an EKS cluster, inventory the resources that use
+object identity and identify which controllers request Kubernetes
+service account tokens. Flux 2.10 removes the default controller
+grant to create `serviceaccounts/token`. If your setup relied on
+that default with the Kubernetes credential provider, review the
+permissions in the upgrade instructions for each affected
+controller.[^flux-210-object-identity]
+
+For example, test reconciliation of a private OCI source in a test
+namespace after the upgrade. If the controller reports a token
+creation denial, check its Kubernetes RBAC against the Flux upgrade
+instructions before changing the registry's AWS permissions.[^flux-210-object-identity]
+
 ## Navigation path
 
 1. Start with [GitOps](../kubernetes/applications-and-tools/gitops.md) for the operating model.
@@ -47,3 +71,5 @@ Use this guide to operate EKS workloads with GitOps controllers such as Argo CD 
 - [EKS workload identity](eks-workload-identity.md)
 - [Back to cross-topic guides](index.md)
 - [Back to root index](../../README.md)
+
+[^flux-210-object-identity]: [Flux 2.10 object identity upgrade guidance](https://fluxcd.io/blog/2026/10/flux-v2.10.0/#object-identity)

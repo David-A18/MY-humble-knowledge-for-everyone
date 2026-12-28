@@ -41,6 +41,7 @@ Next review: After a successful cluster-backed restore drill or by 2026-12-19
 - [Restore backups](#restore-backups)
 - [Change resources during restore](#change-resources-during-restore)
 - [Cleanup test restores](#cleanup-test-restores)
+- [Before you upgrade to Velero 1.19](#before-you-upgrade-to-velero-119)
 
 ## Create backups
 
@@ -413,6 +414,21 @@ What it does: removes the temporary namespace and Velero restore object after va
 
 > [!WARNING]
 > Deleting a namespace deletes namespaced workloads and PVCs. Confirm you are cleaning up a test namespace before running this command.
+
+## Before you upgrade to Velero 1.19
+
+Velero 1.19 removes the Restic path for file system backups. After the upgrade:
+
+- Restores from backups made with Restic fail validation.
+- Backup sync ignores Restic backups, so they do not appear in the cluster. The
+  files stay in the backup storage.
+- Requests to delete existing Restic backups fail.
+
+Before you upgrade, find backups that used Restic. Make new backups with the
+current method and test a restore from them. Keep a cluster on v1.18 if you still
+need to restore the old ones.
+
+Source: [Upgrading to Velero 1.19](https://velero.io/docs/v1.19/upgrade-to-1.19/).
 
 ## Related links
 

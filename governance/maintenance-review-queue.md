@@ -15,6 +15,8 @@ Prefer one coherent improvement per run. Rebuild the catalog after metadata chan
 
 ## Section quality cycle
 
+The [cert-manager lifecycle review](../knowledge/kubernetes/applications-and-tools/platform-tooling/cert-manager.md) adds versioned rotation defaults, CA/trust responsibilities and a [renewal/recovery route](../knowledge/kubernetes/applications-and-tools/platform-tooling/certificate-renewal-and-recovery.md). CRD-schema validation and cmctl help checks are separate from the still-open issuance, revision/key change, serving-certificate, trust and cleanup runtime drill. Next platform concepts include storage/snapshots and the remaining catalog chapters.
+
 The [GitOps encryption exercise](../knowledge/kubernetes/applications-and-tools/platform-tooling/gitops-encryption-lab.md) has 21 actual local Windows checks for identity failure, integrity, recipient changes, data-key rotation, historical access, sealing scope and key recovery. Its Linux/Windows workflow results are revision-specific. Vault login, lease and recovery guidance is source-reviewed; actual Vault/Flux/KMS/controller-restore evidence remains open. Next platform concepts include cert-manager and storage/snapshot recovery.
 
 Use the [section quality ledger](section-quality-progress.md) for the actual directory inventory and next batches. Kubernetes troubleshooting now has eleven focused guides; AWS networking has ten connected guides, including a read-only inspection lab and the regional/zonal NAT distinction. Cluster/controller execution, redacted diagnostic outputs, and real reader testing remain open evidence; no draft was promoted.
