@@ -61,7 +61,11 @@ computer.[^vercel-bulletin]
 3. **If the match is on Windows, or on Linux with a Windows drive:** treat the
    computer as compromised. Disconnect it. From a clean device, change saved
    passwords, end active sessions, and replace API keys and
-   tokens.[^vercel-bulletin]
+   tokens.[^vercel-bulletin] If the script ran, JFrog advises two more
+   steps.[^jfrog-analysis] If you are not sure, assume that it ran.
+   - **Reinstall Windows.** Cleaning the computer by hand is not reliable.
+   - **If you had a crypto wallet extension in the browser:** create a new wallet
+     with a new recovery phrase on a clean device, and move your funds to it.
 4. **For later:** install skills only from owners you know, and read `SKILL.md` and
    its scripts first. Be careful with any skill that asks the agent to run a script
    right after installation.
