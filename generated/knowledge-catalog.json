@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 372,
+  "concept_count": 373,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -3599,7 +3599,8 @@
       "source_ids": [
         "sops-key-management",
         "sealed-scope",
-        "vault-leases"
+        "vault-leases",
+        "certificate-api"
       ],
       "stale_after": null,
       "status": "draft",
@@ -4164,22 +4165,59 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Automate certificate issuance and renewal while understanding trust and private-key handling.",
+      "description": "Separate certificate issuance, private-key rotation, trust distribution and the certificate an application actually serves.",
       "maintainer": "unassigned",
       "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/cert-manager.md",
       "source_ids": [
         "certificate-resource",
+        "api-122",
         "issuers",
-        "acme-troubleshooting"
+        "selfsigned",
+        "ca-issuer",
+        "rotation-change",
+        "trust",
+        "trust-manager",
+        "ca-injector",
+        "acme-troubleshooting",
+        "secret-consumption",
+        "controller-options"
       ],
       "stale_after": null,
       "status": "draft",
       "tags": [
         "kubernetes",
-        "platform-tooling"
+        "platform-tooling",
+        "certificates",
+        "tls"
       ],
       "title": "cert-manager",
       "type": "Explanation"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Trace issuance, distinguish a completed renewal from an old Ready condition, and verify application adoption before cleanup.",
+      "maintainer": "unassigned",
+      "path": "knowledge/kubernetes/applications-and-tools/platform-tooling/certificate-renewal-and-recovery.md",
+      "source_ids": [
+        "cmctl",
+        "cmctl-release",
+        "api-122",
+        "troubleshooting",
+        "acme",
+        "certificate",
+        "ca",
+        "kubectl-get"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "kubernetes",
+        "platform-tooling",
+        "certificates",
+        "troubleshooting"
+      ],
+      "title": "Renew and diagnose cert-manager certificates",
+      "type": "How-to Guide"
     },
     {
       "audience": "Engineering learners and practitioners",

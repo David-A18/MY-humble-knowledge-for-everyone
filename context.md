@@ -34,6 +34,10 @@ Use the [aggregation tutorial](knowledge/cross-topic-guides/kubernetes-data-aggr
 
 Use [platform secret management](knowledge/kubernetes/applications-and-tools/platform-tooling/secret-management.md) to separate source storage, retrieval identity, delivery and application adoption. The [synthetic ESO lab](knowledge/kubernetes/applications-and-tools/platform-tooling/secret-delivery-lab.md) records nineteen passing Linux cluster checks for refresh/reload, policy triggers, missing-key and controller-outage recovery, ownership and cleanup; retain the exact source-revision evidence boundary. Fake-provider results cannot establish real-store authorization, revocation or CSI behavior. CSI release-specific flags are checked against the 1.6.2 source.
 
+## Certificate lifecycle routing
+
+Use [cert-manager](knowledge/kubernetes/applications-and-tools/platform-tooling/cert-manager.md) and [renewal/recovery](knowledge/kubernetes/applications-and-tools/platform-tooling/certificate-renewal-and-recovery.md) to distinguish issuance, private-key rotation, trust distribution and the certificate actually served. The example is schema-checked against cert-manager 1.22.0 and cmctl 2.7.0 help was checked; no controller, renewal, TLS, revocation or cleanup drill is implied. A Ready condition alone does not identify a particular completed renewal; inspect revision and consumer evidence too.
+
 ## GitOps encryption and Vault routing
 
 Use the [local encryption lab](knowledge/kubernetes/applications-and-tools/platform-tooling/gitops-encryption-lab.md) for actual SOPS/kubeseal file cryptography, wrong/missing identities, integrity, recipient/data-key changes, sealing scopes and backup recovery. The 21-check Windows result uses synthetic values and fresh private keys; hosted Linux/Windows results are revision-specific. It does not execute Flux, KMS, a controller restore or credential revocation. The [Vault guide](knowledge/kubernetes/applications-and-tools/platform-tooling/vault.md) separates login identity, TokenReview authority, policies, delivery integrations and leases; its server procedures remain source-reviewed only.
