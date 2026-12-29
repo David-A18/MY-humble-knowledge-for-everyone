@@ -34,6 +34,9 @@ sources:
 - id: ca-injector
   resource: https://cert-manager.io/docs/concepts/ca-injector/
   title: CA injection into Kubernetes API objects
+- id: acme-config
+  resource: https://cert-manager.io/docs/configuration/acme/
+  title: ACME issuer accounts, challenges and staging examples
 - id: acme-troubleshooting
   resource: https://cert-manager.io/docs/troubleshooting/acme/
   title: ACME Orders, Challenges and propagation
@@ -125,9 +128,9 @@ A regular Secret volume updates eventually, while a `subPath` mount does not rec
 | --- | --- | --- |
 | SelfSigned | Disposable tests or bootstrapping a CA. | Distribute trust through an authenticated channel. |
 | Built-in CA issuer | An existing private PKI with experienced operators. | Protect the CA key, plan rotation and operate revocation infrastructure where needed. |
-| ACME | Issuance through an ACME authority. | Complete domain challenges, protect account/DNS credentials and test against staging first. |
+| ACME | Issuance through an ACME authority. | Complete domain challenges, protect account/DNS credentials and start with the authority's staging server, as cert-manager's examples do. |
 
-These are selection criteria based on the issuer documentation, not a production recommendation to run your own CA.[^selfsigned][^ca-issuer][^acme-troubleshooting]
+These are selection criteria based on the issuer documentation, not a production recommendation to run your own CA.[^selfsigned][^ca-issuer][^acme-config]
 
 The CA issuer does not manage rotation of its configured CA certificate or ensure a leaf expires before that CA. Updating its CA Secret also does not automatically reissue existing leaves. Plan trust overlap, leaf reissuance and eventual removal of the old CA as separate tasks. The issuer does not generate or maintain CRLs or OCSP responses for you.[^ca-issuer]
 
@@ -169,6 +172,7 @@ Official documentation and cert-manager 1.22.0 API/controller source reviewed on
 [^trust]: [Trusting certificates](https://cert-manager.io/docs/trust/).
 [^trust-manager]: [trust-manager](https://cert-manager.io/docs/trust/trust-manager/).
 [^ca-injector]: [CA Injector](https://cert-manager.io/docs/concepts/ca-injector/).
+[^acme-config]: [ACME issuer configuration](https://cert-manager.io/docs/configuration/acme/).
 [^acme-troubleshooting]: [ACME troubleshooting](https://cert-manager.io/docs/troubleshooting/acme/).
 [^secret-consumption]: [Kubernetes Secrets](https://kubernetes.io/docs/concepts/configuration/secret/).
 [^controller-options]: [1.22.0 controller flags](https://github.com/cert-manager/cert-manager/blob/v1.22.0/cmd/controller/app/options/options.go).

@@ -4178,6 +4178,7 @@
         "trust",
         "trust-manager",
         "ca-injector",
+        "acme-config",
         "acme-troubleshooting",
         "secret-consumption",
         "controller-options"
