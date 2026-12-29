@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Corrected the brief on fake agent skills: the recovery steps now include reinstalling Windows and replacing crypto wallets, as the JFrog analysis advises.
 
+- Expanded cert-manager guidance with versioned rotation defaults, trust/CA lifecycle boundaries and focused renewal/recovery checks; validated the example schema and cmctl help without claiming cluster execution.
+
 - Added three news briefs dated 26 December on fake agent skills on skills.sh, the SMB signing flaw in Windows and Samba, and the MongoDB Ops Manager password reset flaw.
 
 - Added three news briefs dated 26 December on malicious AdalFlow and PyMilvus releases, the Blackboard outage, and Proxmox VE console flaws.

@@ -1,5 +1,9 @@
 # Knowledge bundle log
 
+## 2026-12-28
+
+- Expanded cert-manager fundamentals and added a focused renewal/recovery route; recorded schema and CLI-help checks separately from unexecuted controller/TLS acceptance work.
+
 ## 2026-12-25
 
 - Added a community AI projects section with seventeen pages on open projects, their authors, licences, use, opinions and limits, plus a credits page, and a Recommendations section with two pages on working with Claude Code.
