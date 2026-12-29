@@ -18,7 +18,15 @@ after which it is history rather than current advice.
 
 ## Briefs
 
-### Latest week of 21 December 2026
+### Latest week of 28 December 2026
+
+- [Ansible Galaxy is offline after a security incident; check what you downloaded in December](2026/12/ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
+
+- [Mailcow flaw can open every mailbox without a login; attacks are reported](2026/12/mailcow-sogo-mailbox-flaw.md) - Update to 2026-12b.
+
+- [China's parliament starts work on a national AI law](2026/12/china-draft-ai-law.md) - No action yet; the draft can still change.
+
+### Week of 21 December 2026
 
 - [NemesIIS attacks hit Windows web servers; some Hyper-V systems were not offered the fix](2026/12/nemesiis-net-framework-iis-attacks.md) - Check that the December updates are really installed.
 
@@ -34,11 +42,11 @@ after which it is history rather than current advice.
 
 - [Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus](2026/12/pypi-attacks-adalflow-pymilvus.md) - Check lockfiles and images, and change exposed credentials.
 
-- [Blackboard takes its learning platform offline worldwide after a security incident](2026/12/blackboard-offline-security-incident.md) - Service return is planned; follow the status page.
+- [Blackboard is back for most customers after a worldwide security shutdown](2026/12/blackboard-offline-security-incident.md) - Check your single sign-on settings.
 
 - [Proxmox fixes flaws that let console users take over the host](2026/12/proxmox-console-root-flaws.md) - Update Proxmox VE 9 nodes, and plan to leave version 8.
 
-- [Attackers target PaperCut print servers; the fix arrives on 28 December](2026/12/papercut-attacks-before-fix.md) - Block internet access to the server now and plan the update.
+- [PaperCut releases the fix for print servers under attack](2026/12/papercut-attacks-before-fix.md) - Install 26.0.8 or 25.0.15, and look for signs of an attack.
 
 - [Hidden backdoor found in the anacron package for Debian and Ubuntu 26.10](2026/12/debian-ubuntu-anacron-backdoor.md) - Update Ubuntu 26.10 and Debian testing or unstable.
 

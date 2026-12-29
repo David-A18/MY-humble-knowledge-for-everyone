@@ -1,5 +1,13 @@
 # December 2026
 
+## Week of 28 December 2026
+
+- [Ansible Galaxy is offline after a security incident; check what you downloaded in December](ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
+
+- [Mailcow flaw can open every mailbox without a login; attacks are reported](mailcow-sogo-mailbox-flaw.md) - Update to 2026-12b.
+
+- [China's parliament starts work on a national AI law](china-draft-ai-law.md) - No action yet; the draft can still change.
+
 ## Week of 21 December 2026
 
 - [NemesIIS attacks hit Windows web servers; some Hyper-V systems were not offered the fix](nemesiis-net-framework-iis-attacks.md) - Check that the December updates are really installed.
@@ -16,11 +24,11 @@
 
 - [Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus](pypi-attacks-adalflow-pymilvus.md) - Check lockfiles and images, and change exposed credentials.
 
-- [Blackboard takes its learning platform offline worldwide after a security incident](blackboard-offline-security-incident.md) - Service return is planned; follow the status page.
+- [Blackboard is back for most customers after a worldwide security shutdown](blackboard-offline-security-incident.md) - Check your single sign-on settings.
 
 - [Proxmox fixes flaws that let console users take over the host](proxmox-console-root-flaws.md) - Update Proxmox VE 9 nodes, and plan to leave version 8.
 
-- [Attackers target PaperCut print servers; the fix arrives on 28 December](papercut-attacks-before-fix.md) - Block internet access to the server now and plan the update.
+- [PaperCut releases the fix for print servers under attack](papercut-attacks-before-fix.md) - Install 26.0.8 or 25.0.15, and look for signs of an attack.
 
 - [Hidden backdoor found in the anacron package for Debian and Ubuntu 26.10](debian-ubuntu-anacron-backdoor.md) - Update Ubuntu 26.10 and Debian testing or unstable.
 

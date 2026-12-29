@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 373,
+  "concept_count": 376,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -6126,6 +6126,29 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "The public registry for Ansible collections and roles went offline on 26 December, and researchers say that an attacker ran code on its servers from 7 December.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/ansible-galaxy-security-incident.md",
+      "published": "2026-12-29",
+      "source_ids": [
+        "ansible-forum",
+        "importer-change",
+        "stepsecurity"
+      ],
+      "stale_after": "2027-03-29",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "ansible",
+        "supply-chain",
+        "devops"
+      ],
+      "title": "Ansible Galaxy is offline after a security incident; check what you downloaded in December",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "iOS and iPadOS 27.3.1 fix a backup flaw that Apple says may have been used against specific people; CISA lists it as exploited.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/apple-ios-27-3-1-exploited-flaw.md",
@@ -6165,12 +6188,13 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Blackboard LMS went offline on 26 December while the company investigates, which affects students and teachers who use the hosted service.",
+      "description": "Blackboard LMS went offline on 26 December after unauthorized access through a single sign-on problem, and it returned for most customers on 28 December.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/blackboard-offline-security-incident.md",
       "published": "2026-12-26",
       "source_ids": [
-        "blackboard-status"
+        "blackboard-status",
+        "blackboard-updates"
       ],
       "stale_after": "2027-03-26",
       "status": "draft",
@@ -6180,7 +6204,27 @@
         "cloud",
         "education"
       ],
-      "title": "Blackboard takes its learning platform offline worldwide after a security incident",
+      "title": "Blackboard is back for most customers after a worldwide security shutdown",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A draft law with 81 articles had its first review on 28 December, and it would set rules for AI development, risk levels, and legal responsibility.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/china-draft-ai-law.md",
+      "published": "2026-12-29",
+      "source_ids": [
+        "justice-ministry"
+      ],
+      "stale_after": "2027-06-29",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "regulation",
+        "ai-safety"
+      ],
+      "title": "China's parliament starts work on a national AI law",
       "type": "News Brief"
     },
     {
@@ -6418,6 +6462,27 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "A flaw in the SOGo webmail part of mailcow affects default installations, and version 2026-12b fixes it.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/mailcow-sogo-mailbox-flaw.md",
+      "published": "2026-12-29",
+      "source_ids": [
+        "release"
+      ],
+      "stale_after": "2027-03-29",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "email",
+        "docker"
+      ],
+      "title": "Mailcow flaw can open every mailbox without a login; attacks are reported",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Ruby MCP clients and servers can opt into task-based tool calls and handle input during a task.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/mcp-ruby-sdk-tasks.md",
@@ -6547,11 +6612,12 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "PaperCut reports attacks on NG and MF servers that can be reached from the internet, and asks customers to block that access until the fix is released.",
+      "description": "PaperCut NG and MF 26.0.8 and 25.0.15 fix seven flaws, and attackers have combined several flaws to run code on servers that can be reached from the internet.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/papercut-attacks-before-fix.md",
       "published": "2026-12-25",
       "source_ids": [
+        "papercut-bulletin",
         "papercut-notice"
       ],
       "stale_after": "2027-03-25",
@@ -6561,7 +6627,7 @@
         "security",
         "vulnerability"
       ],
-      "title": "Attackers target PaperCut print servers; the fix arrives on 28 December",
+      "title": "PaperCut releases the fix for print servers under attack",
       "type": "News Brief"
     },
     {

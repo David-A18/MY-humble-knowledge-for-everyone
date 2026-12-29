@@ -55,6 +55,7 @@ falco.org
 federalreserve.gov
 fluxcd.io
 foreignaffairs.house.gov
+forum.ansible.com
 forum.proxmox.com
 gateway-api.sigs.k8s.io
 genai.owasp.org
@@ -81,6 +82,7 @@ kyverno.io
 landscape.cncf.io
 learn.chatgpt.com
 learn.microsoft.com
+legalinfo.moj.gov.cn
 legislation.nysenate.gov
 mariadb.com
 marketplace.upbound.io
@@ -123,6 +125,7 @@ velero.io
 vercel.com
 www.akamai.com
 www.asyncapi.com
+www.blackboard.com
 www.conftest.dev
 www.crossplane.io
 www.dfs.ny.gov

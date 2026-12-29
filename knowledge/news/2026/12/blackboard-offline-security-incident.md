@@ -1,7 +1,7 @@
 ---
 type: News Brief
-title: Blackboard takes its learning platform offline worldwide after a security incident
-description: Blackboard LMS went offline on 26 December while the company investigates, which affects students and teachers who use the hosted service.
+title: Blackboard is back for most customers after a worldwide security shutdown
+description: Blackboard LMS went offline on 26 December after unauthorized access through a single sign-on problem, and it returned for most customers on 28 December.
 tags: [news, security, cloud, education]
 status: draft
 audience: Engineering learners and practitioners
@@ -12,44 +12,45 @@ sources:
   - id: blackboard-status
     resource: https://status.blackboard.com/incidents/c35ypdd8l8zq
     title: "Blackboard LMS service interruption, global"
+  - id: blackboard-updates
+    resource: https://www.blackboard.com/outage-updates
+    title: "Blackboard outage updates"
 ---
 
-# Blackboard takes its learning platform offline worldwide after a security incident
+# Blackboard is back for most customers after a worldwide security shutdown
 
 ## What happened
 
-On 26 December 2026, Blackboard said it was investigating a security incident in
-Blackboard LMS, the system many universities use for courses and exams. It took
-the service offline as a precaution. The status page lists the hosted (SaaS)
-service as affected, worldwide.[^blackboard-status]
+On 26 December 2026, Blackboard took Blackboard LMS offline worldwide because of a
+security incident. Many universities use this system for courses and
+exams.[^blackboard-status]
 
-**Update, 27 December, 18:06 UTC:** the company confirmed unauthorized access. It
-planned to start bringing the service back later that day. For most customers, it
-expects this to take 24 to 36 hours after the start. Some customers must change their
-configuration first.[^blackboard-status] Check the status page for the latest news.
+**Update, 28 December, 13:35 UTC:** the service is back for all customers except the
+small number that were directly affected.[^blackboard-status] The company says that
+someone got into a limited number of customer systems through a configuration problem in
+single sign-on (SSO), the feature that lets people log in with their school
+account.[^blackboard-updates]
 
 ## Why it matters
 
-Students and teachers cannot reach course material, assignments, or grades that
-exist only in Blackboard. The company says it is contacting a limited number of
-customers that were directly affected. On the status page, it has not said what caused
-the incident or whether personal data was taken.[^blackboard-status]
+Data from a limited number of institutions may have been accessed. Blackboard says it is
+working with them directly, and that other customers' data was not accessed. An outside
+security company is still investigating.[^blackboard-updates]
 
-For people who build or run systems, it is a useful example: a provider may turn a
-service off on purpose to limit damage, so a recovery plan needs to cover that
-case too.
+For people who build or run systems, there are two lessons. A small SSO setting can open
+a whole system. And a provider may turn a service off on purpose to limit damage, so a
+recovery plan needs to cover that case too.
 
 ## What to do
 
 - **Students and teachers:** follow messages from your own institution about exams
   and deadlines. Keep local copies of important work.
-- **Everyone who uses Blackboard:** be careful with emails that mention the
-  incident and ask you to log in or reset a password. Go to your institution's
-  website yourself.
-- **Administrators:** check whether Blackboard has asked you to change your
-  configuration, because access may depend on it. Follow the status page, and list
-  which systems connect to Blackboard and with which credentials, in case you need to
-  change them.
+- **Everyone who uses Blackboard:** be careful with messages about the incident that ask
+  for a password, a code, or a payment. Go to your institution's website yourself.
+- **Administrators:** if SSO does not work, update your SAML settings. Your identity
+  provider must sign both the SAML response and the SAML assertion. Do not loosen these
+  settings to fix a login problem. Turn on multi-factor authentication, first for
+  administrators.[^blackboard-updates]
 
 ## Related links
 
@@ -58,3 +59,4 @@ case too.
 - [Knowledge home](../../../index.md)
 
 [^blackboard-status]: [Blackboard LMS service interruption, global](https://status.blackboard.com/incidents/c35ypdd8l8zq)
+[^blackboard-updates]: [Blackboard outage updates](https://www.blackboard.com/outage-updates)
