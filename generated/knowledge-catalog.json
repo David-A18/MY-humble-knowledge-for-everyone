@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 376,
+  "concept_count": 377,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -6567,6 +6567,29 @@
         "ai-safety"
       ],
       "title": "New York's safety law for the largest AI models starts on 1 January",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Attackers use a critical flaw in the HTML checker when it runs as a web service, and version 26.12.22 fixes it; normal command-line use is not affected.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/nu-html-checker-server-flaw.md",
+      "published": "2026-12-29",
+      "source_ids": [
+        "advisory",
+        "cisa-alert",
+        "readme"
+      ],
+      "stale_after": "2027-03-29",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "docker",
+        "web"
+      ],
+      "title": "Flaw in the Nu Html Checker lets strangers run commands on servers that host it",
       "type": "News Brief"
     },
     {

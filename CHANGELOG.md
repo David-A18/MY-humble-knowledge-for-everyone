@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
-- Added three news briefs dated 29 December on the Ansible Galaxy security incident, the mailcow mailbox flaw, and the draft AI law in China. Updated the PaperCut brief with the released fix and the Blackboard brief with the return of the service.
+- Added four news briefs dated 29 December on the Ansible Galaxy security incident, the mailcow mailbox flaw, the Nu Html Checker server flaw, and the draft AI law in China. Updated the PaperCut brief with the released fix and the Blackboard brief with the return of the service.
 
 - Added three news briefs dated 27 December on NemesIIS attacks on Windows web servers, the Adminer login page flaw, and the New York RAISE Act. Updated the Blackboard brief with the restoration plan.
 - Expanded cert-manager guidance with versioned rotation defaults, trust/CA lifecycle boundaries and focused renewal/recovery checks; validated the example schema and cmctl help without claiming cluster execution.

@@ -2,6 +2,8 @@
 
 ## Week of 28 December 2026
 
+- [Flaw in the Nu Html Checker lets strangers run commands on servers that host it](nu-html-checker-server-flaw.md) - Update to 26.12.22 if you run it as a web service.
+
 - [Ansible Galaxy is offline after a security incident; check what you downloaded in December](ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
 
 - [Mailcow flaw can open every mailbox without a login; attacks are reported](mailcow-sogo-mailbox-flaw.md) - Update to 2026-12b.
