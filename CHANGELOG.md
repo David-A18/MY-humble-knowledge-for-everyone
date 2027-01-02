@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a community project page on SkillSpector, NVIDIA's open-source scanner for agent skills.
+
 - Corrected the source for the ACME staging advice on the cert-manager page.
 
 - Corrected the brief on fake agent skills: the recovery steps now include reinstalling Windows and replacing crypto wallets, as the JFrog analysis advises.

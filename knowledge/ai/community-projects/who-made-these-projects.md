@@ -25,6 +25,7 @@ Many useful AI tools are built in the open by people who share them for free. Th
 | --- | --- |
 | Make a coding agent work more carefully | [Agent Skills](agent-skills-and-rules/agent-skills.md) |
 | Write your own skill | [Skill anatomy](agent-skills-and-rules/skill-anatomy.md) |
+| Check a skill before you install it | [SkillSpector](agent-skills-and-rules/skillspector.md) |
 | Get less code from an agent | [Ponytail](agent-skills-and-rules/ponytail.md) |
 | Learn from a hackathon winner | [Everything Claude Code](agent-skills-and-rules/everything-claude-code.md) |
 | Change how Claude Code looks and works | [Claude Code mods](agent-skills-and-rules/claude-code-mods.md) |
@@ -43,7 +44,7 @@ Many useful AI tools are built in the open by people who share them for free. Th
 
 ## Credits and licences
 
-Read on 25 December 2026.
+Read on 25 December 2026. SkillSpector was added on 2 January 2027.
 
 | Project | Made by | Licence |
 | --- | --- | --- |
@@ -61,6 +62,7 @@ Read on 25 December 2026.
 | [Ponytail](https://github.com/DietrichGebert/ponytail) | Dietrich Gebert and contributors | MIT |
 | [Project Based Learning](https://github.com/practical-tutorials/project-based-learning) | Its contributors | MIT |
 | [QMD](https://github.com/tobi/qmd) | Tobi Lütke and contributors | MIT |
+| [SkillSpector](https://github.com/NVIDIA/SkillSpector) | NVIDIA and contributors | Apache-2.0 |
 | [Soup](https://github.com/MakazhanAlpamys/Soup) | Alpamys Makazhan and contributors | Apache-2.0 |
 
 Two entries are ideas, not projects to install. [Nested Learning](models-and-training/nested-learning.md) is research from Google, and [Code Mode](tools-and-tokens/cloudflare-code-mode.md) is a method from Cloudflare. Their pages name the authors.
@@ -96,7 +98,7 @@ If you made one of these projects and want a correction, a better credit or remo
 
 ## Evidence and limits
 
-Names and licences were read from each repository on 25 December 2026. Projects change owners, names and licences, so the original page always wins over this one. This is a selection, not a complete list of AI projects.
+Names and licences were read from each repository on 25 December 2026, or on the later date that the project's own page gives. Projects change owners, names and licences, so the original page always wins over this one. This is a selection, not a complete list of AI projects.
 
 ## Related links
 

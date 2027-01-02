@@ -9,6 +9,7 @@ Projects that change how a coding agent works: skills, rules and mods.
 | [Ponytail: make a coding agent write less code](ponytail.md) | Your agent writes too much code. |
 | [Everything Claude Code: lessons from a hackathon winner](everything-claude-code.md) | You want lessons from a hackathon winner. |
 | [Claude Code mods: change how Claude Code looks and works](claude-code-mods.md) | You want to change how Claude Code looks or works. |
+| [SkillSpector: check an agent skill before you install it](skillspector.md) | You want to check a skill from someone else. |
 
 ## Related links
 
