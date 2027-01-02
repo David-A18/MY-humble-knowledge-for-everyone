@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 380,
+  "concept_count": 381,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -307,6 +307,29 @@
         "prompting"
       ],
       "title": "How to write a good agent skill: the skill anatomy",
+      "type": "How-to Guide"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A free scanner from NVIDIA that looks for dangerous patterns in AI agent skills. How to scan a skill, how to read the result, what it sends out, and what it can miss.",
+      "maintainer": "unassigned",
+      "path": "knowledge/ai/community-projects/agent-skills-and-rules/skillspector.md",
+      "source_ids": [
+        "repo",
+        "clawhub",
+        "bypass",
+        "negation"
+      ],
+      "stale_after": null,
+      "status": "draft",
+      "tags": [
+        "ai",
+        "community-projects",
+        "agent-skills",
+        "security",
+        "coding-agents"
+      ],
+      "title": "SkillSpector: check an agent skill before you install it",
       "type": "How-to Guide"
     },
     {

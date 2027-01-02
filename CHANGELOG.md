@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added a community project page on SkillSpector, NVIDIA's open-source scanner for agent skills.
+
 - Added three news briefs dated 2 January on the US list of cryptography to replace, the Claude chat titles sent to Sift, and South Korean chip exports. Marked the December post-quantum brief as deprecated. Updated the Ansible Galaxy, SOGo and mailcow, Blackboard, and China AI law briefs with new facts.
 
 - Added four news briefs dated 29 December on the Ansible Galaxy security incident, the mailcow mailbox flaw, the Nu Html Checker server flaw, and the draft AI law in China. Updated the PaperCut brief with the released fix and the Blackboard brief with the return of the service.
