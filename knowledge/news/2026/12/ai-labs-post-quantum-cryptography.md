@@ -3,7 +3,7 @@ type: News Brief
 title: AI labs find weaknesses in current cryptography and urge a faster post-quantum move
 description: Anthropic and OpenAI say unreleased models helped find weaknesses in some cryptography used on the internet; US agencies ask organizations to speed up migration.
 tags: [news, security, cryptography]
-status: draft
+status: deprecated
 audience: Engineering learners and practitioners
 maintainer: unassigned
 published: 2026-12-24
@@ -21,6 +21,11 @@ sources:
 ---
 
 # AI labs find weaknesses in current cryptography and urge a faster post-quantum move
+
+> [!NOTE]
+> This brief is out of date. On 30 December 2026, US agencies named the affected
+> algorithms and NIST published new dates. Read
+> [the January brief](../../2027/01/us-agencies-name-cryptography-to-replace.md).
 
 ## What happened
 

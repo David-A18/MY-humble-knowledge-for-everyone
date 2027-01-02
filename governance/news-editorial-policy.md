@@ -153,6 +153,27 @@ Rules:
 
 ## Review
 
-Every brief goes through the [repository gate](../.github/workflows/repository-gate.yml),
-the [content policy](content-policy.md), and a maintainer review before it
-merges.
+Every brief goes through the [repository gate](../.github/workflows/repository-gate.yml)
+and the [content policy](content-policy.md). A brief from a contributor also
+needs a maintainer review before it merges.
+
+### Briefs published by the scheduled task
+
+Since 2 January 2027, at the maintainer's request, a scheduled task on the
+maintainer's computer researches, writes, and publishes briefs up to three times
+a day. Another task does the same once a day for
+[community AI projects](../knowledge/ai/community-projects/index.md). No person
+reads these pages before they go live, so the tasks work within limits:
+
+- They publish only news and community project pages, and never delete a page.
+- Every claim needs a primary source that the task opened. Every link on the
+  page must open just before publishing, and again in the repository gate.
+- They use only domains already on the allowlist. A maintainer approves each
+  new domain.
+- They never set `alert` and never decide how urgent a brief is. The website
+  shows "Not rated yet" until a maintainer adds a label.
+- A project needs at least 5,000 GitHub stars, a licence, a change in the last
+  90 days, and proof of use besides its stars.
+- Pages keep `status: draft` until a person has reviewed them.
+
+If one of these checks fails, nothing is published and the maintainer is told.

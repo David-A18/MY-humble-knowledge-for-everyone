@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 371,
+  "concept_count": 381,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -6106,6 +6106,29 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "A critical flaw in the Adminer database tool affects versions up to 6.3.3, including older Docker images, and version 6.3.4 fixes it.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/adminer-login-page-flaw.md",
+      "published": "2026-12-27",
+      "source_ids": [
+        "advisory",
+        "release",
+        "docker-image"
+      ],
+      "stale_after": "2027-03-27",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "databases",
+        "docker"
+      ],
+      "title": "Adminer flaw lets strangers run code from the login page",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Anthropic and OpenAI say unreleased models helped find weaknesses in some cryptography used on the internet; US agencies ask organizations to speed up migration.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/ai-labs-post-quantum-cryptography.md",
@@ -6116,13 +6139,36 @@
         "industry-statement"
       ],
       "stale_after": "2027-06-24",
-      "status": "draft",
+      "status": "deprecated",
       "tags": [
         "news",
         "security",
         "cryptography"
       ],
       "title": "AI labs find weaknesses in current cryptography and urge a faster post-quantum move",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Downloads from the public registry for Ansible collections and roles work again since 30 December, and researchers say that an attacker ran code on its servers from 7 December.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/ansible-galaxy-security-incident.md",
+      "published": "2026-12-29",
+      "source_ids": [
+        "ansible-forum",
+        "importer-change",
+        "stepsecurity"
+      ],
+      "stale_after": "2027-03-29",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "ansible",
+        "supply-chain",
+        "devops"
+      ],
+      "title": "Ansible Galaxy is partly back after a security incident; check what you downloaded in December",
       "type": "News Brief"
     },
     {
@@ -6166,12 +6212,13 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "Blackboard LMS went offline on 26 December while the company investigates, which affects students and teachers who use the hosted service.",
+      "description": "Blackboard LMS went offline on 26 December after unauthorized access through a single sign-on problem, and it returned for most customers on 28 December.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/blackboard-offline-security-incident.md",
       "published": "2026-12-26",
       "source_ids": [
-        "blackboard-status"
+        "blackboard-status",
+        "blackboard-updates"
       ],
       "stale_after": "2027-03-26",
       "status": "draft",
@@ -6181,7 +6228,28 @@
         "cloud",
         "education"
       ],
-      "title": "Blackboard takes its learning platform offline worldwide after a security incident",
+      "title": "Blackboard is back for most customers after a worldwide security shutdown",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The full draft, with 81 articles, is open for public comments until 29 January 2027, and it has rules for AI agents, \"key AI\", and fines.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/china-draft-ai-law.md",
+      "published": "2026-12-29",
+      "source_ids": [
+        "justice-ministry",
+        "draft-text"
+      ],
+      "stale_after": "2027-06-29",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "regulation",
+        "ai-safety"
+      ],
+      "title": "China's parliament starts work on a national AI law",
       "type": "News Brief"
     },
     {
@@ -6419,6 +6487,30 @@
     },
     {
       "audience": "Engineering learners and practitioners",
+      "description": "Attackers use a flaw in SOGo, the webmail part of mailcow; SOGo 5.12.15 and mailcow 2026-12c contain the fixes.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/mailcow-sogo-mailbox-flaw.md",
+      "published": "2026-12-29",
+      "source_ids": [
+        "release",
+        "release-c",
+        "sogo-advisory",
+        "sogo-release"
+      ],
+      "stale_after": "2027-03-29",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "email",
+        "docker"
+      ],
+      "title": "Flaw in SOGo webmail can open mailboxes without a login; mailcow is affected too",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
       "description": "Ruby MCP clients and servers can opt into task-based tool calls and handle input during a task.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/mcp-ruby-sdk-tasks.md",
@@ -6459,6 +6551,73 @@
         "mongodb"
       ],
       "title": "MongoDB Ops Manager flaw lets strangers reset the main administrator password",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Attackers use a critical .NET Framework flaw against IIS web servers, and Microsoft corrected a problem on 23 December that kept the update from Hyper-V systems.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/nemesiis-net-framework-iis-attacks.md",
+      "published": "2026-12-27",
+      "source_ids": [
+        "microsoft-advisory",
+        "cisa-alert"
+      ],
+      "stale_after": "2027-03-27",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "windows",
+        "dotnet"
+      ],
+      "title": "NemesIIS attacks hit Windows web servers; some Hyper-V systems were not offered the fix",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "The RAISE Act makes developers of the most powerful AI models publish reports and tell the state about serious safety incidents within 72 hours.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/new-york-raise-act-starts.md",
+      "published": "2026-12-27",
+      "source_ids": [
+        "dfs-developers",
+        "dfs-public",
+        "bill-text"
+      ],
+      "stale_after": "2027-06-27",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "regulation",
+        "ai-safety"
+      ],
+      "title": "New York's safety law for the largest AI models starts on 1 January",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Attackers use a critical flaw in the HTML checker when it runs as a web service, and version 26.12.22 fixes it; normal command-line use is not affected.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2026/12/nu-html-checker-server-flaw.md",
+      "published": "2026-12-29",
+      "source_ids": [
+        "advisory",
+        "cisa-alert",
+        "readme"
+      ],
+      "stale_after": "2027-03-29",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "vulnerability",
+        "docker",
+        "web"
+      ],
+      "title": "Flaw in the Nu Html Checker lets strangers run commands on servers that host it",
       "type": "News Brief"
     },
     {
@@ -6504,11 +6663,12 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "PaperCut reports attacks on NG and MF servers that can be reached from the internet, and asks customers to block that access until the fix is released.",
+      "description": "PaperCut NG and MF 26.0.8 and 25.0.15 fix seven flaws, and attackers have combined several flaws to run code on servers that can be reached from the internet.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/papercut-attacks-before-fix.md",
       "published": "2026-12-25",
       "source_ids": [
+        "papercut-bulletin",
         "papercut-notice"
       ],
       "stale_after": "2027-03-25",
@@ -6518,7 +6678,7 @@
         "security",
         "vulnerability"
       ],
-      "title": "Attackers target PaperCut print servers; the fix arrives on 28 December",
+      "title": "PaperCut releases the fix for print servers under attack",
       "type": "News Brief"
     },
     {
@@ -6689,6 +6849,67 @@
         "linux"
       ],
       "title": "File-sharing flaw in Windows has no fix yet; Samba already has one",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Titles of chats, projects, and artifacts went to the fraud-detection company Sift from June 2024 to December 2026, and some titles can contain words from prompts.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2027/01/claude-chat-titles-shared-with-sift.md",
+      "published": "2027-01-02",
+      "source_ids": [
+        "sift-notice",
+        "test-notice"
+      ],
+      "stale_after": "2027-04-02",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "privacy"
+      ],
+      "title": "Anthropic sent Claude chat titles to an outside company by mistake",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Chip exports were 74.5 billion US dollars in December, and contract prices for memory fell that month but stayed far above the 2025 average.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2027/01/south-korea-record-chip-exports.md",
+      "published": "2027-01-02",
+      "source_ids": [
+        "trade-ministry"
+      ],
+      "stale_after": "2027-04-02",
+      "status": "draft",
+      "tags": [
+        "news",
+        "economy",
+        "pricing",
+        "hardware"
+      ],
+      "title": "South Korea's chip exports reach a record as AI demand keeps memory expensive",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A statement from 30 December lists the algorithms to move away from, and NIST has brought its dates forward, with the first large change at the end of 2027.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2027/01/us-agencies-name-cryptography-to-replace.md",
+      "published": "2027-01-02",
+      "source_ids": [
+        "joint-statement",
+        "nist-news",
+        "nist-timelines"
+      ],
+      "stale_after": "2027-07-02",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "cryptography"
+      ],
+      "title": "US agencies name the cryptography to replace first, including P-256 and Ed25519",
       "type": "News Brief"
     },
     {
