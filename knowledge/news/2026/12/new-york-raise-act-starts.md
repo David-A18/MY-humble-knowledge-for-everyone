@@ -27,7 +27,7 @@ sources:
 New York's Responsible AI Safety and Education (RAISE) Act takes effect on 1 January
 2027. It covers companies that develop "frontier models", the most powerful AI
 models, and operate in New York. A new state office called DIGIT oversees
-it.[^dfs-developers]
+it.[^bill-text][^dfs-developers]
 
 A model counts as a frontier model when its training used more than 10^26 computing
 operations, including later fine-tuning by the developer.[^dfs-developers]

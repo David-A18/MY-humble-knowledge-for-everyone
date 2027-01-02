@@ -37,7 +37,9 @@ finished.[^ansible-forum]
 The team has not published the cause. The security company StepSecurity studied
 public evidence and says that an attacker uploaded special collections on 7 December.
 They ran code on Galaxy's own servers and tried to read its
-credentials.[^stepsecurity] On 27 December, the project turned off a documentation
+credentials. StepSecurity also mentions press reports that the attacker got cloud access
+keys and administrator credentials; the Ansible team's post does not confirm
+this.[^stepsecurity][^ansible-forum] On 27 December, the project turned off a documentation
 step in the import process, which StepSecurity says was the way
 in.[^importer-change][^stepsecurity]
 
