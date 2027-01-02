@@ -48,7 +48,7 @@ updated, it still runs the old version.
 
 ## What to do
 
-1. Update to 6.3.4. With Docker, pull the image again **and** recreate the
+1. Update to 6.3.4 or later. With Docker, pull the image again **and** recreate the
    container. Then check the version that Adminer shows on its page.
 2. If you use the `5` tag, move to `6.3.4`.
 3. Do not leave Adminer open to the internet. Remove it when you do not need it.

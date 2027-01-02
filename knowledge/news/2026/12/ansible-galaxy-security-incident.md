@@ -1,7 +1,7 @@
 ---
 type: News Brief
-title: Ansible Galaxy is offline after a security incident; check what you downloaded in December
-description: The public registry for Ansible collections and roles went offline on 26 December, and researchers say that an attacker ran code on its servers from 7 December.
+title: Ansible Galaxy is partly back after a security incident; check what you downloaded in December
+description: Downloads from the public registry for Ansible collections and roles work again since 30 December, and researchers say that an attacker ran code on its servers from 7 December.
 tags: [news, security, ansible, supply-chain, devops]
 status: draft
 audience: Engineering learners and practitioners
@@ -20,15 +20,19 @@ sources:
     title: "StepSecurity: Ansible Galaxy compromise analysis"
 ---
 
-# Ansible Galaxy is offline after a security incident; check what you downloaded in December
+# Ansible Galaxy is partly back after a security incident; check what you downloaded in December
 
 ## What happened
 
 Ansible Galaxy is the public site where many teams download Ansible collections and
 roles. It went offline on 26 December 2026. On 28 December, the Ansible community
-team confirmed a security incident. It has changed credentials and ended all Galaxy
-login sessions. The site stays offline during the investigation, and there is no
-return date.[^ansible-forum]
+team confirmed a security incident.[^ansible-forum]
+
+**Update, 30 December:** Galaxy is back with limited functions. You can download
+collections and roles, but nobody can upload new ones yet. The team compared everything in
+the registry with stored copies and checksums, and saw no sign that files were changed. It
+also cancelled all login sessions and all Galaxy API tokens. Its review is not
+finished.[^ansible-forum]
 
 The team has not published the cause. The security company StepSecurity studied
 public evidence and says that an attacker uploaded special collections on 7 December.
@@ -39,14 +43,14 @@ in.[^importer-change][^stepsecurity]
 
 ## Why it matters
 
-Playbooks and build pipelines that download from Galaxy fail while it is offline. The
-next Ansible package release, 15.2.0, also has to wait.[^ansible-forum]
+Build pipelines that only download from Galaxy can work again. Pipelines that publish to
+Galaxy, or that use an old token, still fail.[^ansible-forum]
 
-The bigger question is whether any collection was changed. StepSecurity checked 1,026
+The bigger question is whether any collection was changed. The Ansible team says that it
+saw no evidence of this.[^ansible-forum] StepSecurity checked 1,026
 collection versions published between 7 and 26 December and found no harmful change
 that would reach users. It also says that this is **not an all-clear**, because public
-copies do not show everything.[^stepsecurity] In its latest notice, from 28 December,
-the Ansible team does not say whether collections were changed.[^ansible-forum]
+copies do not show everything.[^stepsecurity]
 
 The attacker's code also asked Galaxy's database for the GitHub login tokens of
 Galaxy users.[^stepsecurity]
@@ -62,14 +66,13 @@ These steps come from StepSecurity, except where noted.[^stepsecurity]
 3. **Compare your copies** with the publisher's Git tag or GitHub release, not with a
    new download from Galaxy.
 4. **If you ever logged in to Galaxy with GitHub**, remove the "Ansible Galaxy" app in
-   your GitHub settings. If you publish collections, change your Galaxy API token.
-5. **If you are blocked now**, you can install a collection from its Git repository.
-   An Ansible Steering Committee member advises using a release tag, not the main
-   branch, and adding the dependencies too.[^ansible-forum]
+   your GitHub settings. Allow it again only when you need to log in.
+5. **If you use a Galaxy API token**, create a new one. The old one does not work any
+   more.[^ansible-forum]
 6. **If you run your own `galaxy_ng` server** where users can upload collections, set
    `run_ansible_doc = False` in the importer configuration until there is a fix.
 
-Check the forum post before you use Galaxy again.
+Check the forum post for the return of uploads and the result of the review.
 
 ## Related links
 

@@ -1,7 +1,7 @@
 {
   "bundle_root": "knowledge",
   "catalog_version": "1",
-  "concept_count": 377,
+  "concept_count": 380,
   "concepts": [
     {
       "audience": "Engineering learners and practitioners",
@@ -4178,6 +4178,7 @@
         "trust",
         "trust-manager",
         "ca-injector",
+        "acme-config",
         "acme-troubleshooting",
         "secret-consumption",
         "controller-options"
@@ -6115,7 +6116,7 @@
         "industry-statement"
       ],
       "stale_after": "2027-06-24",
-      "status": "draft",
+      "status": "deprecated",
       "tags": [
         "news",
         "security",
@@ -6126,7 +6127,7 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "The public registry for Ansible collections and roles went offline on 26 December, and researchers say that an attacker ran code on its servers from 7 December.",
+      "description": "Downloads from the public registry for Ansible collections and roles work again since 30 December, and researchers say that an attacker ran code on its servers from 7 December.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/ansible-galaxy-security-incident.md",
       "published": "2026-12-29",
@@ -6144,7 +6145,7 @@
         "supply-chain",
         "devops"
       ],
-      "title": "Ansible Galaxy is offline after a security incident; check what you downloaded in December",
+      "title": "Ansible Galaxy is partly back after a security incident; check what you downloaded in December",
       "type": "News Brief"
     },
     {
@@ -6209,12 +6210,13 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "A draft law with 81 articles had its first review on 28 December, and it would set rules for AI development, risk levels, and legal responsibility.",
+      "description": "The full draft, with 81 articles, is open for public comments until 29 January 2027, and it has rules for AI agents, \"key AI\", and fines.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/china-draft-ai-law.md",
       "published": "2026-12-29",
       "source_ids": [
-        "justice-ministry"
+        "justice-ministry",
+        "draft-text"
       ],
       "stale_after": "2027-06-29",
       "status": "draft",
@@ -6462,12 +6464,15 @@
     },
     {
       "audience": "Engineering learners and practitioners",
-      "description": "A flaw in the SOGo webmail part of mailcow affects default installations, and version 2026-12b fixes it.",
+      "description": "Attackers use a flaw in SOGo, the webmail part of mailcow; SOGo 5.12.15 and mailcow 2026-12c contain the fixes.",
       "maintainer": "unassigned",
       "path": "knowledge/news/2026/12/mailcow-sogo-mailbox-flaw.md",
       "published": "2026-12-29",
       "source_ids": [
-        "release"
+        "release",
+        "release-c",
+        "sogo-advisory",
+        "sogo-release"
       ],
       "stale_after": "2027-03-29",
       "status": "draft",
@@ -6478,7 +6483,7 @@
         "email",
         "docker"
       ],
-      "title": "Mailcow flaw can open every mailbox without a login; attacks are reported",
+      "title": "Flaw in SOGo webmail can open mailboxes without a login; mailcow is affected too",
       "type": "News Brief"
     },
     {
@@ -6821,6 +6826,67 @@
         "linux"
       ],
       "title": "File-sharing flaw in Windows has no fix yet; Samba already has one",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Titles of chats, projects, and artifacts went to the fraud-detection company Sift from June 2024 to December 2026, and some titles can contain words from prompts.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2027/01/claude-chat-titles-shared-with-sift.md",
+      "published": "2027-01-02",
+      "source_ids": [
+        "sift-notice",
+        "test-notice"
+      ],
+      "stale_after": "2027-04-02",
+      "status": "draft",
+      "tags": [
+        "news",
+        "ai",
+        "privacy"
+      ],
+      "title": "Anthropic sent Claude chat titles to an outside company by mistake",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "Chip exports were 74.5 billion US dollars in December, and contract prices for memory fell that month but stayed far above the 2025 average.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2027/01/south-korea-record-chip-exports.md",
+      "published": "2027-01-02",
+      "source_ids": [
+        "trade-ministry"
+      ],
+      "stale_after": "2027-04-02",
+      "status": "draft",
+      "tags": [
+        "news",
+        "economy",
+        "pricing",
+        "hardware"
+      ],
+      "title": "South Korea's chip exports reach a record as AI demand keeps memory expensive",
+      "type": "News Brief"
+    },
+    {
+      "audience": "Engineering learners and practitioners",
+      "description": "A statement from 30 December lists the algorithms to move away from, and NIST has brought its dates forward, with the first large change at the end of 2027.",
+      "maintainer": "unassigned",
+      "path": "knowledge/news/2027/01/us-agencies-name-cryptography-to-replace.md",
+      "published": "2027-01-02",
+      "source_ids": [
+        "joint-statement",
+        "nist-news",
+        "nist-timelines"
+      ],
+      "stale_after": "2027-07-02",
+      "status": "draft",
+      "tags": [
+        "news",
+        "security",
+        "cryptography"
+      ],
+      "title": "US agencies name the cryptography to replace first, including P-256 and Ed25519",
       "type": "News Brief"
     },
     {

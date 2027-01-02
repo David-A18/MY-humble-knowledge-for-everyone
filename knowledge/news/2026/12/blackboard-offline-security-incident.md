@@ -31,10 +31,17 @@ someone got into a limited number of customer systems through a configuration pr
 single sign-on (SSO), the feature that lets people log in with their school
 account.[^blackboard-updates]
 
+**Update, 29 December:** Blackboard says that the attacker got into the systems of seven
+customers: two in Spain, and one each in Bahrain, France, the Netherlands, the United
+Kingdom, and Ireland. The attacker used several methods, including forged single sign-on
+logins. Some other customers still have to change their settings before everything
+works.[^blackboard-updates]
+
 ## Why it matters
 
-Data from a limited number of institutions may have been accessed. Blackboard says it is
-working with them directly, and that other customers' data was not accessed. An outside
+Data from the seven institutions may have been accessed. Blackboard has contacted them, and
+says it has no evidence that other customers' data was accessed. It also says that course
+content, grades, and exam work were not deleted or changed by the shutdown. An outside
 security company is still investigating.[^blackboard-updates]
 
 For people who build or run systems, there are two lessons. A small SSO setting can open

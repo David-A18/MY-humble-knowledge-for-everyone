@@ -20,13 +20,19 @@ after which it is history rather than current advice.
 
 ### Latest week of 28 December 2026
 
+- [US agencies name the cryptography to replace first, including P-256 and Ed25519](2027/01/us-agencies-name-cryptography-to-replace.md) - List where you use them; the first large NIST change is at the end of 2027.
+
+- [Anthropic sent Claude chat titles to an outside company by mistake](2027/01/claude-chat-titles-shared-with-sift.md) - Restart Claude Desktop, and check your titles for secrets.
+
+- [South Korea's chip exports reach a record as AI demand keeps memory expensive](2027/01/south-korea-record-chip-exports.md) - Ask for new prices before you fix a hardware budget.
+
 - [Flaw in the Nu Html Checker lets strangers run commands on servers that host it](2026/12/nu-html-checker-server-flaw.md) - Update to 26.12.22 if you run it as a web service.
 
-- [Ansible Galaxy is offline after a security incident; check what you downloaded in December](2026/12/ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
+- [Ansible Galaxy is partly back after a security incident; check what you downloaded in December](2026/12/ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
 
-- [Mailcow flaw can open every mailbox without a login; attacks are reported](2026/12/mailcow-sogo-mailbox-flaw.md) - Update to 2026-12b.
+- [Flaw in SOGo webmail can open mailboxes without a login; mailcow is affected too](2026/12/mailcow-sogo-mailbox-flaw.md) - Update mailcow to 2026-12c, or SOGo to 5.12.15.
 
-- [China's parliament starts work on a national AI law](2026/12/china-draft-ai-law.md) - No action yet; the draft can still change.
+- [China's parliament starts work on a national AI law](2026/12/china-draft-ai-law.md) - The full draft is open for comments until 29 January.
 
 ### Week of 21 December 2026
 
@@ -126,6 +132,7 @@ after which it is history rather than current advice.
 
 ### Archive
 
+- [2027](2027/index.md)
 - [2026](2026/index.md)
 
 ## Contribute a brief

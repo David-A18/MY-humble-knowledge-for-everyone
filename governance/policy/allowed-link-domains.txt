@@ -30,6 +30,7 @@ containers.dev
 creativecommons.org
 cve.org
 dev.mysql.com
+csrc.nist.gov
 developer.hashicorp.com
 developers.cloudflare.com
 developers.openai.com
@@ -53,6 +54,7 @@ eur-lex.europa.eu
 external-secrets.io
 falco.org
 federalreserve.gov
+flk.npc.gov.cn
 fluxcd.io
 foreignaffairs.house.gov
 forum.ansible.com
@@ -117,6 +119,7 @@ status.blackboard.com
 status.hashicorp.com
 support.apple.com
 support.broadcom.com
+support.claude.com
 techdocs.akamai.com
 trivy.dev
 ubuntu.com
@@ -132,6 +135,7 @@ www.dfs.ny.gov
 www.finops.org
 www.govinfo.gov
 www.mongodb.com
+www.motir.go.kr
 www.nist.gov
 www.openwall.com
 www.papercut.com

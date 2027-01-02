@@ -4,11 +4,11 @@
 
 - [Flaw in the Nu Html Checker lets strangers run commands on servers that host it](nu-html-checker-server-flaw.md) - Update to 26.12.22 if you run it as a web service.
 
-- [Ansible Galaxy is offline after a security incident; check what you downloaded in December](ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
+- [Ansible Galaxy is partly back after a security incident; check what you downloaded in December](ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
 
-- [Mailcow flaw can open every mailbox without a login; attacks are reported](mailcow-sogo-mailbox-flaw.md) - Update to 2026-12b.
+- [Flaw in SOGo webmail can open mailboxes without a login; mailcow is affected too](mailcow-sogo-mailbox-flaw.md) - Update mailcow to 2026-12c, or SOGo to 5.12.15.
 
-- [China's parliament starts work on a national AI law](china-draft-ai-law.md) - No action yet; the draft can still change.
+- [China's parliament starts work on a national AI law](china-draft-ai-law.md) - The full draft is open for comments until 29 January.
 
 ## Week of 21 December 2026
 

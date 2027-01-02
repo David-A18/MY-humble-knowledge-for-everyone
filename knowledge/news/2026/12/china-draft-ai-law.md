@@ -1,7 +1,7 @@
 ---
 type: News Brief
 title: China's parliament starts work on a national AI law
-description: A draft law with 81 articles had its first review on 28 December, and it would set rules for AI development, risk levels, and legal responsibility.
+description: The full draft, with 81 articles, is open for public comments until 29 January 2027, and it has rules for AI agents, "key AI", and fines.
 tags: [news, ai, regulation, ai-safety]
 status: draft
 audience: Engineering learners and practitioners
@@ -12,6 +12,9 @@ sources:
   - id: justice-ministry
     resource: https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202612/t20261228_543518.html
     title: "China's Ministry of Justice legal information site: Xinhua report on the draft AI law (in Chinese)"
+  - id: draft-text
+    resource: https://flk.npc.gov.cn/
+    title: "National People's Congress: national database of laws, with the link to draft laws open for comment (in Chinese)"
 ---
 
 # China's parliament starts work on a national AI law
@@ -23,30 +26,29 @@ Committee of China's National People's Congress for its first review. The draft 
 chapters and 81 articles. The state news agency Xinhua describes it as a basic,
 general law for the whole AI field.[^justice-ministry]
 
-This is a draft, not a law in force. The official summary gives no start
-date.[^justice-ministry]
+**Update, 31 December:** the full text is public, and people can send comments until 29
+January 2027.[^draft-text] This is still a draft, not a law in force. The space for the
+start date is empty.[^draft-text]
 
 ## Why it matters
 
-According to the summary, the draft would:[^justice-ministry]
+These are some of the main points in the draft:[^draft-text]
 
-| Area | What the draft covers |
+| Area | What the draft says |
 | --- | --- |
-| Risk levels | Different rules for different classes and levels of AI, with special rules for "key AI". |
-| Safety | A system to prevent and handle risks during the whole life of an AI system. |
-| Responsibility | Legal liability for not meeting safety duties, for causing safety risks or serious harm, and for attacking the safety of AI systems. |
-| Development | Support for research, use in industry, and study of the effects on society. |
-| Other countries | Cooperation on global AI rules. |
+| AI agents | Providers must clearly tell users what an agent is allowed to do and what the risks are (article 47). |
+| "Key AI" | The state decides which AI is "key". It looks at how important the AI is, how independently it decides, and how much harm a failure or attack could cause (article 55). |
+| Duties for "key AI" | Human oversight, and safety tests and an impact assessment before launch and before large changes (article 57). |
+| Fines | For not meeting safety duties, up to 500,000 yuan if the provider does not correct the problem or the case is serious, and up to 10 million yuan in the most serious cases (article 75). |
 
-The summary does not explain what counts as "key AI", and it names no
-fines.[^justice-ministry] So it is too early to say what a company or developer would
-have to do.
+The draft does not list which products are "key AI", and the text can still change. So it
+is too early to say exactly what a company or developer would have to do.
 
 ## What to do
 
 - **Most learners and teams:** no action needed.
-- **If you offer AI products in China:** follow the next versions of the draft, and get
-  legal advice before you change a product. Rules that already apply stay in force.
+- **If you offer AI products in China:** read the draft, decide before 29 January whether
+  you want to comment, and get legal advice before you change a product. Rules that already apply stay in force.
 - **If you study AI rules:** compare the idea of risk levels with the
   [EU AI Act changes from December](../11/eu-ai-act-new-prohibitions-december-2026.md).
 
@@ -57,3 +59,4 @@ have to do.
 - [Knowledge home](../../../index.md)
 
 [^justice-ministry]: [China's Ministry of Justice legal information site: Xinhua report on the draft AI law (in Chinese)](https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202612/t20261228_543518.html)
+[^draft-text]: [National People's Congress: national database of laws](https://flk.npc.gov.cn/). In Chinese. Choose the link for draft laws open for comment (法律草案征求意见), then the draft AI law (人工智能法草案) and its PDF.
