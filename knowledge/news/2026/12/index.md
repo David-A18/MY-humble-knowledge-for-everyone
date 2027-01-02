@@ -1,6 +1,22 @@
 # December 2026
 
+## Week of 28 December 2026
+
+- [Flaw in the Nu Html Checker lets strangers run commands on servers that host it](nu-html-checker-server-flaw.md) - Update to 26.12.22 if you run it as a web service.
+
+- [Ansible Galaxy is partly back after a security incident; check what you downloaded in December](ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
+
+- [Flaw in SOGo webmail can open mailboxes without a login; mailcow is affected too](mailcow-sogo-mailbox-flaw.md) - Update mailcow to 2026-12c, or SOGo to 5.12.15.
+
+- [China's parliament starts work on a national AI law](china-draft-ai-law.md) - The full draft is open for comments until 29 January.
+
 ## Week of 21 December 2026
+
+- [NemesIIS attacks hit Windows web servers; some Hyper-V systems were not offered the fix](nemesiis-net-framework-iis-attacks.md) - Check that the December updates are really installed.
+
+- [Adminer flaw lets strangers run code from the login page](adminer-login-page-flaw.md) - Update to 6.3.4 and recreate Docker containers.
+
+- [New York's safety law for the largest AI models starts on 1 January](new-york-raise-act-starts.md) - Look for transparency reports when you choose a model.
 
 - [Thousands of fake AI agent skills on skills.sh carried Windows malware](fake-agent-skills-skills-sh.md) - Check where your installed skills came from.
 
@@ -10,11 +26,11 @@
 
 - [Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus](pypi-attacks-adalflow-pymilvus.md) - Check lockfiles and images, and change exposed credentials.
 
-- [Blackboard takes its learning platform offline worldwide after a security incident](blackboard-offline-security-incident.md) - Follow your institution and the status page.
+- [Blackboard is back for most customers after a worldwide security shutdown](blackboard-offline-security-incident.md) - Check your single sign-on settings.
 
 - [Proxmox fixes flaws that let console users take over the host](proxmox-console-root-flaws.md) - Update Proxmox VE 9 nodes, and plan to leave version 8.
 
-- [Attackers target PaperCut print servers; the fix arrives on 28 December](papercut-attacks-before-fix.md) - Block internet access to the server now and plan the update.
+- [PaperCut releases the fix for print servers under attack](papercut-attacks-before-fix.md) - Install 26.0.8 or 25.0.15, and look for signs of an attack.
 
 - [Hidden backdoor found in the anacron package for Debian and Ubuntu 26.10](debian-ubuntu-anacron-backdoor.md) - Update Ubuntu 26.10 and Debian testing or unstable.
 

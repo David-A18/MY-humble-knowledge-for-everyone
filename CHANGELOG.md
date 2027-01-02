@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+- Added three news briefs dated 2 January on the US list of cryptography to replace, the Claude chat titles sent to Sift, and South Korean chip exports. Marked the December post-quantum brief as deprecated. Updated the Ansible Galaxy, SOGo and mailcow, Blackboard, and China AI law briefs with new facts.
+
+- Added four news briefs dated 29 December on the Ansible Galaxy security incident, the mailcow mailbox flaw, the Nu Html Checker server flaw, and the draft AI law in China. Updated the PaperCut brief with the released fix and the Blackboard brief with the return of the service.
+
+- Added three news briefs dated 27 December on NemesIIS attacks on Windows web servers, the Adminer login page flaw, and the New York RAISE Act. Updated the Blackboard brief with the restoration plan.
+
 - Described in the news editorial policy how the scheduled tasks publish news and community project pages, and added nine official source sites approved by the maintainer.
 
 - Corrected the source for the ACME staging advice on the cert-manager page.

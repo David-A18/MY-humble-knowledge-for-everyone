@@ -18,7 +18,29 @@ after which it is history rather than current advice.
 
 ## Briefs
 
-### Latest week of 21 December 2026
+### Latest week of 28 December 2026
+
+- [US agencies name the cryptography to replace first, including P-256 and Ed25519](2027/01/us-agencies-name-cryptography-to-replace.md) - List where you use them; the first large NIST change is at the end of 2027.
+
+- [Anthropic sent Claude chat titles to an outside company by mistake](2027/01/claude-chat-titles-shared-with-sift.md) - Restart Claude Desktop, and check your titles for secrets.
+
+- [South Korea's chip exports reach a record as AI demand keeps memory expensive](2027/01/south-korea-record-chip-exports.md) - Ask for new prices before you fix a hardware budget.
+
+- [Flaw in the Nu Html Checker lets strangers run commands on servers that host it](2026/12/nu-html-checker-server-flaw.md) - Update to 26.12.22 if you run it as a web service.
+
+- [Ansible Galaxy is partly back after a security incident; check what you downloaded in December](2026/12/ansible-galaxy-security-incident.md) - List Galaxy downloads since 7 December and keep the evidence.
+
+- [Flaw in SOGo webmail can open mailboxes without a login; mailcow is affected too](2026/12/mailcow-sogo-mailbox-flaw.md) - Update mailcow to 2026-12c, or SOGo to 5.12.15.
+
+- [China's parliament starts work on a national AI law](2026/12/china-draft-ai-law.md) - The full draft is open for comments until 29 January.
+
+### Week of 21 December 2026
+
+- [NemesIIS attacks hit Windows web servers; some Hyper-V systems were not offered the fix](2026/12/nemesiis-net-framework-iis-attacks.md) - Check that the December updates are really installed.
+
+- [Adminer flaw lets strangers run code from the login page](2026/12/adminer-login-page-flaw.md) - Update to 6.3.4 and recreate Docker containers.
+
+- [New York's safety law for the largest AI models starts on 1 January](2026/12/new-york-raise-act-starts.md) - Look for transparency reports when you choose a model.
 
 - [Thousands of fake AI agent skills on skills.sh carried Windows malware](2026/12/fake-agent-skills-skills-sh.md) - Check where your installed skills came from.
 
@@ -28,11 +50,11 @@ after which it is history rather than current advice.
 
 - [Attackers put credential stealers in two Python AI packages, AdalFlow and PyMilvus](2026/12/pypi-attacks-adalflow-pymilvus.md) - Check lockfiles and images, and change exposed credentials.
 
-- [Blackboard takes its learning platform offline worldwide after a security incident](2026/12/blackboard-offline-security-incident.md) - Follow your institution and the status page.
+- [Blackboard is back for most customers after a worldwide security shutdown](2026/12/blackboard-offline-security-incident.md) - Check your single sign-on settings.
 
 - [Proxmox fixes flaws that let console users take over the host](2026/12/proxmox-console-root-flaws.md) - Update Proxmox VE 9 nodes, and plan to leave version 8.
 
-- [Attackers target PaperCut print servers; the fix arrives on 28 December](2026/12/papercut-attacks-before-fix.md) - Block internet access to the server now and plan the update.
+- [PaperCut releases the fix for print servers under attack](2026/12/papercut-attacks-before-fix.md) - Install 26.0.8 or 25.0.15, and look for signs of an attack.
 
 - [Hidden backdoor found in the anacron package for Debian and Ubuntu 26.10](2026/12/debian-ubuntu-anacron-backdoor.md) - Update Ubuntu 26.10 and Debian testing or unstable.
 
@@ -110,6 +132,7 @@ after which it is history rather than current advice.
 
 ### Archive
 
+- [2027](2027/index.md)
 - [2026](2026/index.md)
 
 ## Contribute a brief
